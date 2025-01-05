@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Hotel Miranda</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+      background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/621527730.jpg?k=5bb5b90cca7cb0b20a9b55ae1dd7e8c11fb5062cc1aa79af50fad9f919627279&o=&hp=1'); /* Background image */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+
+    form {
+      background-color: rgba(255, 255, 255, 0.8); /* Transparent form background */
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 600px; /* Ensures the form width doesn't stretch too much */
+      box-sizing: border-box;
+    }
+
+    div {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 5px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #3498db;
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button {
+      background-color: #3498db;
+      color: white;
+      font-size: 16px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px;
+      }
+      form {
+        width: 100%;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <form action="submit_form.php" method="POST">
+    
+    <div>
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+    </div>
+    
+    <div>
+      <label for="email">Your Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email address" required />
+    </div>
+    
+    <div>
+      <label for="roomType">Room Type</label>
+      <select id="roomType" name="roomType" required>
+        <option value="">Select a Room</option>
+        <option value="singleRoom">Single Room</option>
+        <option value="doubleRoom">Double Room</option>
+        <option value="suite">Suite</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="address">Address</label>
+      <textarea id="address" name="address" placeholder="Enter your Address here" required></textarea>
+    </div>
+    
+    <div>
+        <label for="specialRequests">Special Requests</label>
+        <textarea id="specialRequests" name="specialRequests"></textarea>
+      </div>
+    
+    <div>
+      <button type="submit">Submit Booking</button>
+    </div>
+  </form>
+
+</body>
+</html>
