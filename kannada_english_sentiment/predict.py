@@ -26,10 +26,6 @@ import joblib
 
 from preprocessing import preprocess_text
 
-# CombinedTfidf must be importable for joblib to unpickle the saved pipeline.
-# train.py is safe to import (its main() is guarded by __name__ == "__main__").
-from train import CombinedTfidf  # noqa: F401  (registers class in this module's namespace)
-
 logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parent

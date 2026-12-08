@@ -77,48 +77,34 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
-# Custom combined TF-IDF (word + char) via FeatureUnion
+# Combined TF-IDF (word + char) via scikit-learn FeatureUnion
 # ---------------------------------------------------------------------------
 
 
-class CombinedTfidf:
+def build_tfidf_union() -> FeatureUnion:
     """
-    Combines word-level and character-level TF-IDF using FeatureUnion.
+    Build a FeatureUnion combining word-level and character-level TF-IDF.
 
     Word TF-IDF: unigrams + bigrams, min_df=2.
     Character TF-IDF: character n-grams (2-5), helps with Kannada
     transliteration and spelling variations.
     """
-
-    def __init__(self):
-        self.word_tfidf = TfidfVectorizer(
+    return FeatureUnion([
+        ("word", TfidfVectorizer(
             analyzer="word",
             ngram_range=(1, 2),
             min_df=2,
             max_df=0.95,
             sublinear_tf=True,
-        )
-        self.char_tfidf = TfidfVectorizer(
+        )),
+        ("char", TfidfVectorizer(
             analyzer="char",
             ngram_range=(2, 5),
             min_df=2,
             max_df=0.95,
             sublinear_tf=True,
-        )
-        self.union = FeatureUnion([
-            ("word", self.word_tfidf),
-            ("char", self.char_tfidf),
-        ])
-
-    def fit_transform(self, texts, y=None):
-        return self.union.fit_transform(texts, y)
-
-    def transform(self, texts):
-        return self.union.transform(texts)
-
-    def fit(self, texts, y=None):
-        self.union.fit(texts, y)
-        return self
+        )),
+    ])
 
 
 # ---------------------------------------------------------------------------
@@ -130,9 +116,11 @@ def build_pipelines() -> Dict[str, Pipeline]:
     """Build scikit-learn pipelines for each model with word+char TF-IDF."""
     pipelines: Dict[str, Pipeline] = {}
 
+    tfidf_union = build_tfidf_union()
+
     # Logistic Regression — handles class imbalance via class_weight
     pipelines["logistic_regression"] = Pipeline([
-        ("tfidf", CombinedTfidf()),
+        ("tfidf", build_tfidf_union()),
         ("clf", LogisticRegression(
             max_iter=2000,
             class_weight="balanced",
@@ -142,13 +130,13 @@ def build_pipelines() -> Dict[str, Pipeline]:
 
     # Multinomial Naive Bayes
     pipelines["multinomial_nb"] = Pipeline([
-        ("tfidf", CombinedTfidf()),
+        ("tfidf", build_tfidf_union()),
         ("clf", MultinomialNB(alpha=1.0)),
     ])
 
     # Linear SVM — handles class imbalance via class_weight
     pipelines["linear_svm"] = Pipeline([
-        ("tfidf", CombinedTfidf()),
+        ("tfidf", build_tfidf_union()),
         ("clf", LinearSVC(
             class_weight="balanced",
             random_state=42,
