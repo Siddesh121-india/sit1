@@ -50,6 +50,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.svm import LinearSVC
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.preprocessing import FunctionTransformer
 from sklearn.metrics import (
     accuracy_score, precision_score, recall_score, f1_score,
@@ -134,13 +135,18 @@ def build_pipelines() -> Dict[str, Pipeline]:
         ("clf", MultinomialNB(alpha=1.0)),
     ])
 
-    # Linear SVM — handles class imbalance via class_weight
+    # Linear SVM with probability calibration — handles class imbalance
+    # and provides predict_proba for confidence scores
     pipelines["linear_svm"] = Pipeline([
         ("tfidf", build_tfidf_union()),
-        ("clf", LinearSVC(
-            class_weight="balanced",
-            random_state=42,
-            max_iter=5000,
+        ("clf", CalibratedClassifierCV(
+            estimator=LinearSVC(
+                class_weight="balanced",
+                random_state=42,
+                max_iter=5000,
+            ),
+            method="sigmoid",
+            cv=3,
         )),
     ])
 
