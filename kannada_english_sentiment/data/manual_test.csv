@@ -1,0 +1,44 @@
+text,sentiment
+"I loved this movie, it was fantastic!",Positive
+"This product is terrible, complete waste of money.",Negative
+"The food was okay, nothing special.",Neutral
+"Excellent acting and brilliant direction.",Positive
+"I hated the ending of the film.",Negative
+"It was an average movie, passable.",Neutral
+"Absolutely superb performance by the lead actor.",Positive
+"The service was very bad and slow.",Negative
+"The hotel was fine, nothing great.",Neutral
+"A wonderful experience overall.",Positive
+"This book is boring and poorly written.",Negative
+"The weather is pleasant today.",Neutral
+"Outstanding customer support, highly recommended.",Positive
+"I do not like this phone at all.",Negative
+"The laptop works fine for basic tasks.",Neutral
+"Movie tumba chennagide!",Positive
+"Ee product tumba worst ide.",Negative
+"Naanu tomorrow college ge hogtini.",Neutral
+"ನನಗೆ ಈ movie ತುಂಬಾ ಇಷ್ಟ ಆಯ್ತು.",Positive
+"ಈ product tumba worst ide.",Negative
+"ನಾನು college ge hogona.",Neutral
+"ಈ food ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ.",Positive
+"Service chennagilla, waste of money.",Negative
+"Super guru, excellent acting.",Positive
+"Nanage ee phone ishta illa.",Negative
+"Today college ide.",Neutral
+"The movie was not good at all.",Negative
+"This is not bad, actually quite good.",Positive
+"Illa, this is chennagide.",Positive
+"Beda, I dont want this product.",Negative
+"This movie gooood and amazing!!!",Positive
+"That was the worrst experience ever.",Negative
+"It is okay, nothing special about it.",Neutral
+"I really really loved this film!!!",Positive
+"This is absolutely horrible and awful.",Negative
+"The book was fine, I suppose.",Neutral
+"Not good, not bad, just average.",Neutral
+"Nanage ee cinema ishta illa.",Negative
+"❤️😍 this movie is amazing",Positive
+"😡😠 terrible service",Negative
+"😐 just another day",Neutral
+"This is a very long sentence that talks about how much I really enjoyed watching the movie last night with my friends and family",Positive
+"I cannot believe how bad this product really is and I want my money back immediately",Negative
