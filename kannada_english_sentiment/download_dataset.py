@@ -2,27 +2,31 @@
 download_dataset.py
 ====================
 
-Downloads the publicly available Kannada-English code-mixed sentiment analysis
-dataset from the DravidianCodeMix GitHub repository.
+Downloads a real, open-source Kannada sentiment dataset for training.
 
-Repository: https://github.com/Dravidian-NLP/DravidianCodeMix
+Primary source: AI4Bharat IndicSentiment (HuggingFace)
+  https://huggingface.co/datasets/ai4bharat/IndicSentiment
+  - data/test/kn.json  (1,000 Kannada sentiment records)
+  - data/validation/kn.json (156 Kannada sentiment records)
+  Each record has ENGLISH REVIEW, INDIC REVIEW (Kannada script), and LABEL
+  (Positive / Negative).  License: see the HF dataset card.
 
-License: The dataset is released under the terms of the DravidianCodeMix
-project. Users should review the LICENSE file in the repository before use.
+Fallback: tries the DravidianCodeMix GitHub URLs (no public sentiment
+dataset found there at time of writing), then a small built-in seed dataset
+clearly marked as seed data (NOT real training data).
 
-If automatic download fails, this script prints manual download instructions
-and falls back to a small built-in seed dataset so the rest of the pipeline
-can still be exercised (clearly marked as seed data, NOT real training data).
+Supports CSV and TSV manual placement in data/raw/ as well.
 """
 
 from __future__ import annotations
 
+import csv
+import json
+import logging
 import os
 import sys
-import csv
-import logging
 from pathlib import Path
-from typing import Optional, List, Dict
+from typing import List, Optional, Dict
 
 import requests
 from tqdm import tqdm
@@ -31,19 +35,25 @@ from tqdm import tqdm
 # Configuration
 # ---------------------------------------------------------------------------
 
-RAW_DIR = Path(__file__).resolve().parent / "data" / "raw"
+BASE_DIR = Path(__file__).resolve().parent
+RAW_DIR = BASE_DIR / "data" / "raw"
+PROCESSED_DIR = BASE_DIR / "data" / "processed"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
+PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
-# Candidate dataset URLs (tried in order).  The DravidianCodeMix repository
-# organises datasets by language/task; these are the most common locations
-# for the Kannada-English code-mixed sentiment TSV/CSV files.
-CANDIDATE_URLS: List[str] = [
-    # Kannada-English code-mixed sentiment (DravidianCodeMix main repo)
+# HuggingFace AI4Bharat IndicSentiment Kannada files (JSONL format)
+HF_KANNADA_URLS: List[str] = [
+    "https://huggingface.co/datasets/ai4bharat/IndicSentiment/resolve/main/data/test/kn.json",
+    "https://huggingface.co/datasets/ai4bharat/IndicSentiment/resolve/main/data/validation/kn.json",
+]
+
+# DravidianCodeMix candidate URLs (kept for reference; no public sentiment
+# dataset was found at these paths at the time of writing).
+DRAVIDIAN_URLS: List[str] = [
     "https://raw.githubusercontent.com/Dravidian-NLP/DravidianCodeMix/main/Kannada-English/train.tsv",
     "https://raw.githubusercontent.com/Dravidian-NLP/DravidianCodeMix/main/kannada-english/train.tsv",
     "https://raw.githubusercontent.com/Dravidian-NLP/DravidianCodeMix/main/Kannada-English/train.csv",
     "https://raw.githubusercontent.com/Dravidian-NLP/DravidianCodeMix/main/kannada-english/train.csv",
-    # Alternate sentiment-analysis subfolder
     "https://raw.githubusercontent.com/Dravidian-NLP/DravidianCodeMix/main/sentiment_analysis/kannada-english/train.tsv",
     "https://raw.githubusercontent.com/Dravidian-NLP/DravidianCodeMix/main/sentiment_analysis/kannada-english/train.csv",
 ]
@@ -79,17 +89,22 @@ SEED_DATA = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+
 def _looks_like_sentiment_file(path: Path) -> bool:
     """Heuristic: file has a text column and a sentiment/label column."""
     try:
         with path.open("r", encoding="utf-8", errors="replace") as f:
             sample = f.read(4096)
-        # detect delimiter
         sniffer = csv.Sniffer()
         try:
             dialect = sniffer.sniff(sample, delimiters="\t,")
         except csv.Error:
             dialect = csv.excel
+        f.seek(0)
         reader = csv.reader(f, dialect)
         header = next(reader, [])
         header_lower = [h.strip().lower() for h in header]
@@ -177,14 +192,11 @@ def normalize_labels(df) -> None:
     import pandas as pd
 
     mapping: Dict[str, str] = {}
-    # Positive variants
     for v in ["positive", "pos", "1", "good", "happy", "p", "+"]:
         mapping[v] = "Positive"
-    # Negative variants
     for v in ["negative", "neg", "0", "bad", "sad", "n", "-"]:
         mapping[v] = "Negative"
-    # Neutral variants
-    for v in ["neutral", "neu", "2", "okay", "ok", "average", "u", "0"]:
+    for v in ["neutral", "neu", "2", "okay", "ok", "average", "u"]:
         mapping[v] = "Neutral"
 
     def norm(val: str) -> str:
@@ -192,15 +204,14 @@ def normalize_labels(df) -> None:
         return mapping.get(key, val)
 
     df["sentiment"] = df["sentiment"].apply(norm)
-    # Keep only the three target categories; drop anything else
     valid = {"Positive", "Negative", "Neutral"}
     before = len(df)
     df[:] = df[df["sentiment"].isin(valid)].copy()
     dropped = before - len(df)
     if dropped:
         logging.info(
-            "Dropped %d records with non-target sentiment labels (kept Positive/Negative/Neutral only)",
-            dropped,
+            "Dropped %d records with non-target sentiment labels "
+            "(kept Positive/Negative/Neutral only)", dropped,
         )
 
 
@@ -209,10 +220,79 @@ def save_seed_dataset(path: Path) -> None:
     import pandas as pd
 
     df = pd.DataFrame(SEED_DATA, columns=["text", "sentiment"])
-    # Add a source column so it is unmistakably seed data
     df["source"] = "seed"
     df.to_csv(path, index=False, encoding="utf-8")
     print(f"[INFO] Saved built-in seed dataset to {path} ({len(df)} records)")
+
+
+def download_hf_kannada() -> Optional:
+    """
+    Download Kannada sentiment data from AI4Bharat IndicSentiment (HuggingFace).
+
+    Returns a pandas DataFrame with columns: text, sentiment, source
+    or None on failure.
+    """
+    import pandas as pd
+
+    rows: List[Dict] = []
+    for url in HF_KANNADA_URLS:
+        split = url.split("/")[-2]  # "test" or "validation"
+        try:
+            r = requests.get(url, timeout=60, headers={"User-Agent": "Mozilla/5.0"})
+            r.raise_for_status()
+        except Exception as exc:  # noqa: BLE001
+            logging.warning("Failed to download %s: %s", url, exc)
+            continue
+
+        # File is JSONL (one JSON object per line)
+        for line in r.text.strip().splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+
+            english = rec.get("ENGLISH REVIEW") or ""
+            english = english.strip()
+            indic = rec.get("INDIC REVIEW") or ""
+            indic = indic.strip()
+            label = rec.get("LABEL") or ""
+            label = label.strip()
+
+            if not label:
+                continue
+
+            # Normalize label
+            label_map = {
+                "positive": "Positive", "negative": "Negative", "neutral": "Neutral",
+            }
+            label = label_map.get(label.lower(), label)
+
+            if english:
+                rows.append({
+                    "text": english,
+                    "sentiment": label,
+                    "source": f"hf_indicsentiment_{split}_english",
+                })
+            if indic:
+                rows.append({
+                    "text": indic,
+                    "sentiment": label,
+                    "source": f"hf_indicsentiment_{split}_kannada",
+                })
+
+    if not rows:
+        return None
+
+    df = pd.DataFrame(rows)
+    df = df.dropna(subset=["text", "sentiment"])
+    df = df.drop_duplicates(subset=["text"])
+    df["text"] = df["text"].astype(str).str.strip()
+    df["sentiment"] = df["sentiment"].astype(str).str.strip()
+    df = df[df["text"] != ""]
+    return df
 
 
 def main() -> int:
@@ -224,55 +304,81 @@ def main() -> int:
     print(f"Raw data directory: {RAW_DIR}")
     print()
 
-    # Try automatic download from candidate URLs
-    downloaded_path: Optional[Path] = None
-    for url in CANDIDATE_URLS:
-        filename = url.split("/")[-1]
-        dest = RAW_DIR / filename
-        print(f"[TRY] {url}")
-        if download_file(url, dest):
-            if _looks_like_sentiment_file(dest):
-                print(f"[OK]  Valid dataset saved: {dest}")
-                downloaded_path = dest
-                break
+    df: Optional = None
+    source_name = ""
+
+    # 1. Try HuggingFace AI4Bharat IndicSentiment (real open-source Kannada data)
+    print("[TRY] HuggingFace AI4Bharat IndicSentiment (Kannada)")
+    df = download_hf_kannada()
+    if df is not None and len(df) > 0:
+        source_name = "HuggingFace AI4Bharat IndicSentiment (Kannada)"
+        print(f"[OK]  Downloaded {len(df)} records from {source_name}")
+    else:
+        print("[SKIP] No data from HuggingFace IndicSentiment")
+
+    # 2. Try DravidianCodeMix GitHub URLs (reference; likely 404)
+    if df is None or len(df) == 0:
+        for url in DRAVIDIAN_URLS:
+            filename = url.split("/")[-1]
+            dest = RAW_DIR / filename
+            print(f"[TRY] {url}")
+            if download_file(url, dest):
+                if _looks_like_sentiment_file(dest):
+                    print(f"[OK]  Valid dataset saved: {dest}")
+                    df = load_dataset(dest)
+                    source_name = "DravidianCodeMix GitHub"
+                    break
+                else:
+                    print(f"[SKIP] Not a sentiment dataset: {dest}")
+                    dest.unlink(missing_ok=True)
             else:
-                print(f"[SKIP] Downloaded file does not look like a sentiment dataset: {dest}")
                 dest.unlink(missing_ok=True)
-        else:
-            dest.unlink(missing_ok=True)
 
-    if downloaded_path is not None:
-        df = load_dataset(downloaded_path)
-        if df is not None:
-            normalize_labels(df)
-            processed_path = Path(__file__).resolve().parent / "data" / "processed" / "train_normalized.csv"
-            processed_path.parent.mkdir(parents=True, exist_ok=True)
-            df.to_csv(processed_path, index=False, encoding="utf-8")
-            print(f"\n[SUCCESS] Dataset ready: {processed_path}")
-            print(f"          Records: {len(df)}")
-            print(f"          Class distribution:\n{df['sentiment'].value_counts().to_string()}")
-            return 0
-        else:
-            print("[WARN] Downloaded file could not be parsed as a sentiment dataset.")
+    # 3. Check for manually placed CSV/TSV in data/raw/
+    if df is None or len(df) == 0:
+        for f in sorted(RAW_DIR.iterdir()):
+            if f.suffix.lower() in (".csv", ".tsv") and f.name != "seed_dataset.csv":
+                print(f"[TRY] Manual file: {f}")
+                candidate = load_dataset(f)
+                if candidate is not None and len(candidate) > 0:
+                    df = candidate
+                    source_name = f"Manual file: {f.name}"
+                    print(f"[OK]  Loaded {len(df)} records from {f.name}")
+                    break
 
-    # Automatic download failed — fall back to seed dataset
+    # 4. Normalize labels
+    if df is not None and len(df) > 0:
+        normalize_labels(df)
+        print(f"[INFO] Class distribution:\n{df['sentiment'].value_counts().to_string()}")
+
+        # Save processed dataset
+        processed_path = PROCESSED_DIR / "train_normalized.csv"
+        df.to_csv(processed_path, index=False, encoding="utf-8")
+        print(f"\n[SUCCESS] Dataset ready: {processed_path}")
+        print(f"          Source: {source_name}")
+        print(f"          Records: {len(df)}")
+        return 0
+
+    # 5. All automatic sources failed — fall back to seed dataset
     print("\n[INFO] Automatic download failed or no valid dataset found.")
     print("       Falling back to built-in seed dataset (for pipeline testing only).")
     print("       This seed data is NOT real training data.")
     print()
     print("MANUAL DOWNLOAD INSTRUCTIONS:")
-    print("  1. Visit: https://github.com/Dravidian-NLP/DravidianCodeMix")
-    print("  2. Locate the Kannada-English code-mixed sentiment dataset")
-    print("     (CSV or TSV format with text and sentiment/label columns).")
-    print("  3. Download the file and place it in:")
-    print(f"     {RAW_DIR}")
-    print("  4. Re-run this script, or point train.py at the file manually.")
+    print("  Option A (recommended): The script automatically downloads from")
+    print("      https://huggingface.co/datasets/ai4bharat/IndicSentiment")
+    print("      (Kannada test + validation splits). Re-run this script.")
     print()
+    print("  Option B: Place your own CSV/TSV file with text and sentiment/label")
+    print("      columns in:")
+    print(f"      {RAW_DIR}")
+    print("      Then re-run: python download_dataset.py")
+    print()
+    print("  Option C: Use the built-in seed dataset below (21 records, demo only).")
 
     seed_path = RAW_DIR / "seed_dataset.csv"
     save_seed_dataset(seed_path)
-    processed_path = Path(__file__).resolve().parent / "data" / "processed" / "train_normalized.csv"
-    processed_path.parent.mkdir(parents=True, exist_ok=True)
+    processed_path = PROCESSED_DIR / "train_normalized.csv"
     import pandas as pd
     df = pd.read_csv(seed_path)
     df.to_csv(processed_path, index=False, encoding="utf-8")

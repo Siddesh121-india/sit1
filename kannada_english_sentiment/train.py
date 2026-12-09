@@ -189,13 +189,20 @@ def per_class_metrics(y_true, y_pred, labels: List[str]) -> Dict[str, Dict[str, 
 def save_class_distribution_chart(df: pd.DataFrame) -> None:
     """Dataset sentiment distribution bar chart."""
     plt.figure(figsize=(8, 5))
-    counts = df["sentiment"].value_counts().reindex(["Positive", "Negative", "Neutral"])
+    counts = df["sentiment"].value_counts().reindex(["Positive", "Negative", "Neutral"]).fillna(0)
     colors = ["#22c55e", "#ef4444", "#94a3b8"]
-    bars = plt.bar(counts.index, counts.values, color=colors, edgecolor="white")
+    # Only show colors for classes that have records
+    present = [c for c in counts.index if counts[c] > 0]
+    bar_colors = []
+    color_map = {"Positive": "#22c55e", "Negative": "#ef4444", "Neutral": "#94a3b8"}
+    for c in counts.index:
+        bar_colors.append(color_map.get(c, "#94a3b8"))
+    bars = plt.bar(counts.index, counts.values, color=bar_colors, edgecolor="white")
     for bar in bars:
         height = bar.get_height()
-        plt.text(bar.get_x() + bar.get_width() / 2, height + 0.5, str(int(height)),
-                 ha="center", va="bottom", fontweight="bold")
+        if height > 0:
+            plt.text(bar.get_x() + bar.get_width() / 2, height + 0.5, str(int(height)),
+                     ha="center", va="bottom", fontweight="bold")
     plt.title("Dataset Sentiment Distribution", fontsize=14, fontweight="bold", color="#f8fafc")
     plt.xlabel("Sentiment", color="#f8fafc")
     plt.ylabel("Number of Records", color="#f8fafc")
@@ -343,7 +350,8 @@ def main() -> int:
 
     # 4. Train and compare models
     pipelines = build_pipelines()
-    labels = ["Positive", "Negative", "Neutral"]
+    # Use only labels present in the data (Neutral may be absent)
+    labels = sorted(y_train.unique().tolist())
 
     results: List[Dict] = []
     best_model_name = None
