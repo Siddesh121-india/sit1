@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "testAccuracy": 0.9994,
+  "trainAccuracy": 1.0,
+  "nImages": 42745,
+  "nUsable": 42364,
+  "nTrain": 33891,
+  "nTest": 8473,
+  "nDroppedNoHand": 381,
+  "nTwoHand": 19244,
+  "classes": 35,
+  "featureDim": 127,
+  "architecture": "MLP 127->256->128->35 (ReLU, softmax)",
+  "augmentation": "rotation\u00b118\u00b0, scale, jitter \u03c3=0.01 (x4 train rows)",
+  "split": "stratified random 80/20, seed 42; test never trained/augmented",
+  "dataset": "Hemg/Indian_sign_language_dataset (Hugging Face, open)",
+  "features": "MediaPipe 21 landmarks x<=2 hands, wrist-centred, wrist->middle-MCP scaled, +2nd-hand flag",
+  "worstClasses": [
+   [
+    "Q",
+    0.9863
+   ],
+   [
+    "B",
+    0.9958
+   ],
+   [
+    "C",
+    0.9963
+   ]
+  ],
+  "perClassRecall": {
+   "1": 1.0,
+   "2": 1.0,
+   "3": 1.0,
+   "4": 1.0,
+   "5": 1.0,
+   "6": 1.0,
+   "7": 1.0,
+   "8": 1.0,
+   "9": 1.0,
+   "A": 1.0,
+   "B": 0.9958,
+   "C": 0.9963,
+   "D": 1.0,
+   "E": 1.0,
+   "F": 1.0,
+   "G": 1.0,
+   "H": 1.0,
+   "I": 1.0,
+   "J": 1.0,
+   "K": 1.0,
+   "L": 1.0,
+   "M": 1.0,
+   "N": 1.0,
+   "O": 1.0,
+   "P": 1.0,
+   "Q": 0.9863,
+   "R": 1.0,
+   "S": 1.0,
+   "T": 1.0,
+   "U": 1.0,
+   "V": 1.0,
+   "W": 1.0,
+   "X": 1.0,
+   "Y": 1.0,
+   "Z": 1.0
+  },
+  "robustnessAugTestAccuracy": 0.999292,
+  "robustnessNote": "accuracy on strongly augmented (never-trained) copies of the held-out test set: 99.93% at \u00b125\u00b0 rotation, 99.34% at \u00b135\u00b0"
+ },
+ "report": {
+  "1": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "2": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "3": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "4": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "5": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "6": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "7": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "8": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "9": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "A": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "B": {
+   "precision": 1.0,
+   "recall": 0.9958333333333333,
+   "f1-score": 0.9979123173277662,
+   "support": 240.0
+  },
+  "C": {
+   "precision": 1.0,
+   "recall": 0.996309963099631,
+   "f1-score": 0.9981515711645101,
+   "support": 271.0
+  },
+  "D": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "E": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "F": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "G": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "H": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "I": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 276.0
+  },
+  "J": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "K": {
+   "precision": 0.995850622406639,
+   "recall": 1.0,
+   "f1-score": 0.997920997920998,
+   "support": 240.0
+  },
+  "L": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "M": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "N": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "O": {
+   "precision": 0.996415770609319,
+   "recall": 1.0,
+   "f1-score": 0.9982046678635548,
+   "support": 278.0
+  },
+  "P": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "Q": {
+   "precision": 1.0,
+   "recall": 0.9863013698630136,
+   "f1-score": 0.993103448275862,
+   "support": 219.0
+  },
+  "R": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "S": {
+   "precision": 0.9906542056074766,
+   "recall": 1.0,
+   "f1-score": 0.9953051643192489,
+   "support": 212.0
+  },
+  "T": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "U": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "V": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 257.0
+  },
+  "W": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "X": {
+   "precision": 0.995850622406639,
+   "recall": 1.0,
+   "f1-score": 0.997920997920998,
+   "support": 240.0
+  },
+  "Y": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "Z": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 240.0
+  },
+  "accuracy": 0.9994098902395846
+ },
+ "robustness": {
+  "aug25deg": 0.999292,
+  "aug35deg": 0.993391,
+  "note": "accuracy on strongly augmented (never-trained) copies of the held-out test set: 99.93% at \u00b125\u00b0 rotation, 99.34% at \u00b135\u00b0"
+ }
+}
