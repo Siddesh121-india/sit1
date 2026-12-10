@@ -15,7 +15,7 @@ const els = {
   startCam: $("startCamBtn"), startCam2: $("startCamBtn2"), stopCam: $("stopCamBtn"), mirrorCheck: $("mirrorCheck"),
   imgWrap: $("imgWrap"), uploadImg: $("uploadImg"), uploadCanvas: $("uploadCanvas"),
   uploadPlaceholder: $("uploadPlaceholder"), fileInput: $("fileInput"),
-  pick: $("pickBtn"), pick2: $("pickBtn2"), clearUpload: $("clearUploadBtn"),
+  pick: $("pickBtn"), pick2: $("pickBtn2"), clearUpload: $("clearUploadBtn"), resetCrop: $("resetCropBtn"),
   modelNote: $("modelNote"),
   predLetter: $("predLetter"), predConf: $("predConf"), confBarFill: $("confBarFill"),
   predStatus: $("predStatus"), top3: $("top3"),
@@ -32,8 +32,7 @@ const HAND_CONNECTIONS = [
 ];
 
 let model = null;              // {labels, layers, meta}
-let landmarkerVideo = null;    // MediaPipe Tasks HandLandmarker (VIDEO/live)
-let landmarkerImage = null;    // MediaPipe Tasks HandLandmarker (IMAGE/upload)
+let landmarkerImage = null;    // MediaPipe Tasks HandLandmarker (IMAGE mode; fresh detection every frame, live + upload)
 let mode = "live";             // "live" | "upload"
 let camStream = null, camRunning = false, sendBusy = false, rafId = null;
 let lastPrediction = null;     // {label, conf} of latest frame/image
@@ -239,7 +238,9 @@ function processResults(results) {
       els.predLetter.classList.remove("low");
       els.predConf.textContent = "—";
       els.confBarFill.style.width = "0%";
-      setStatus(els.predStatus, "No hand found — show your palm to the camera, well lit, fingers spread.");
+      setStatus(els.predStatus, isLive
+        ? "No hand found — bring your hand closer (fill half the frame), palm to camera, well lit."
+        : "No hand found in this photo. Whole alphabet charts are too small for the tracker — tap ONE symbol to zoom into it, or upload a photo of a single hand filling the frame.");
       setStatus(els.liveStatus, "No hand detected");
     }
     if (noHandFrames > 18) lastCommitted = null;   // hand lowered → next sign is new
@@ -301,8 +302,9 @@ async function initHandTracking() {
       baseOptions: base, numHands: 2,
       minHandDetectionConfidence: 0.3, minHandPresenceConfidence: 0.3,
     };
-    landmarkerVideo = await vision.HandLandmarker.createFromOptions(fileset,
-      { ...common, runningMode: "VIDEO" });
+    // IMAGE mode for both live and upload: a fresh palm detection on every
+    // frame matches how the training landmarks were extracted. (VIDEO-mode
+    // tracking can coast on stale ROIs and drift during fast hand moves.)
     landmarkerImage = await vision.HandLandmarker.createFromOptions(fileset,
       { ...common, runningMode: "IMAGE" });
     return true;
@@ -317,7 +319,7 @@ async function initHandTracking() {
 
 /* ---------- live camera ---------- */
 async function startCamera() {
-  if (!model || !landmarkerVideo) { toast("Model/hand tracker still loading — try again in a moment."); return; }
+  if (!model || !landmarkerImage) { toast("Model/hand tracker still loading — try again in a moment."); return; }
   if (!navigator.mediaDevices?.getUserMedia) {
     toast("Camera needs a secure context: open this page via http://localhost or HTTPS.", 6000);
     setStatus(els.liveStatus, "Camera unavailable (needs localhost/HTTPS)");
@@ -335,6 +337,8 @@ async function startCamera() {
   }
   els.cam.srcObject = camStream;
   await els.cam.play().catch(() => {});
+  if (els.cam.videoWidth && els.cam.videoHeight)
+    els.videoWrap.style.aspectRatio = `${els.cam.videoWidth} / ${els.cam.videoHeight}`;
   camRunning = true;
   els.camPlaceholder.style.display = "none";
   els.startCam.disabled = els.startCam2.disabled = true;
@@ -343,9 +347,9 @@ async function startCamera() {
   setStatus(els.predStatus, "Camera on. Sign a letter and hold it steady for a second.");
   const loop = () => {
     if (!camRunning) return;
-    if (!sendBusy && els.cam.readyState >= 2 && mode === "live" && landmarkerVideo) {
+    if (!sendBusy && els.cam.readyState >= 2 && mode === "live" && landmarkerImage) {
       sendBusy = true;
-      try { processResults(landmarkerVideo.detectForVideo(els.cam, performance.now())); }
+      try { processResults(landmarkerImage.detect(els.cam)); }
       catch (e) { /* transient frame errors are fine */ }
       sendBusy = false;
     }
@@ -360,6 +364,7 @@ function stopCamera() {
   camStream?.getTracks().forEach((t) => t.stop());
   camStream = null;
   els.cam.srcObject = null;
+  els.videoWrap.style.aspectRatio = "";
   els.camPlaceholder.style.display = "";
   els.startCam.disabled = els.startCam2.disabled = false;
   els.stopCam.disabled = true;
@@ -373,28 +378,74 @@ els.mirrorCheck.addEventListener("change", (e) => {
   els.cam.closest(".mirror").classList.toggle("nomirror", !e.target.checked);
 });
 
-/* ---------- image upload ---------- */
+/* ---------- image upload (with tap-to-zoom crop for chart photos) ---------- */
+let uploadFullImg = null;      // HTMLImageElement of the full uploaded photo
+let uploadRect = null;         // {x,y,w,h} region (original px) currently shown
+
+function detectUpload() {
+  setStatus(els.predStatus, "Analysing image…");
+  try { processResults(landmarkerImage.detect(els.uploadImg)); }
+  catch (e) { toast("Could not analyse that image — try a clearer photo."); }
+}
 function handleImageFile(file) {
   if (!file || !file.type.startsWith("image/")) { toast("Please choose an image file."); return; }
   if (!landmarkerImage) { toast("Hand tracker still loading — try again in a moment."); return; }
   const url = URL.createObjectURL(file);
-  els.uploadImg.onload = () => {
-    els.uploadPlaceholder.style.display = "none";
-    els.uploadImg.hidden = false;
-    els.clearUpload.disabled = false;
-    setStatus(els.predStatus, "Analysing image…");
-    try { processResults(landmarkerImage.detect(els.uploadImg)); }
-    catch (e) { toast("Could not analyse that image — try a clearer photo."); }
+  els.resetCrop.hidden = true;
+  const probe = new Image();
+  probe.onload = () => {
+    uploadFullImg = probe;
+    uploadRect = { x: 0, y: 0, w: probe.naturalWidth, h: probe.naturalHeight };
+    els.uploadImg.onload = () => {
+      els.uploadPlaceholder.style.display = "none";
+      els.uploadImg.hidden = false;
+      els.clearUpload.disabled = false;
+      els.imgWrap.style.aspectRatio =
+        `${els.uploadImg.naturalWidth} / ${els.uploadImg.naturalHeight}`;
+      detectUpload();
+    };
+    els.uploadImg.onerror = () => toast("Could not read that image file.");
+    els.uploadImg.src = url;
   };
-  els.uploadImg.onerror = () => toast("Could not read that image file.");
-  els.uploadImg.src = url;
+  probe.onerror = () => toast("Could not read that image file.");
+  probe.src = url;
 }
+/* Tap a symbol in the photo (e.g. one cell of an alphabet chart) to crop a
+   window around it and detect just that single hand — whole charts contain
+   dozens of tiny hands, which the palm detector cannot resolve. */
+els.uploadImg.addEventListener("click", (e) => {
+  if (!uploadFullImg || !uploadRect || !landmarkerImage) return;
+  const r = els.uploadImg.getBoundingClientRect();
+  const fx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  const fy = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+  const W = uploadFullImg.naturalWidth, H = uploadFullImg.naturalHeight;
+  const cx = uploadRect.x + fx * uploadRect.w, cy = uploadRect.y + fy * uploadRect.h;
+  const side = Math.min(W, H, Math.max(80, Math.round(0.38 * Math.min(W, H))));
+  const x = Math.min(Math.max(0, Math.round(cx - side / 2)), W - side);
+  const y = Math.min(Math.max(0, Math.round(cy - side / 2)), H - side);
+  const crop = document.createElement("canvas");
+  crop.width = crop.height = 512;
+  crop.getContext("2d").drawImage(uploadFullImg, x, y, side, side, 0, 0, 512, 512);
+  uploadRect = { x, y, w: side, h: side };
+  els.resetCrop.hidden = false;
+  els.uploadImg.src = crop.toDataURL("image/png");   // onload → detectUpload()
+  toast("Zoomed into tapped symbol — tap another spot to move, or “Full image” to reset.");
+});
+els.resetCrop.addEventListener("click", () => {
+  if (!uploadFullImg) return;
+  uploadRect = { x: 0, y: 0, w: uploadFullImg.naturalWidth, h: uploadFullImg.naturalHeight };
+  els.resetCrop.hidden = true;
+  els.uploadImg.src = uploadFullImg.src;
+});
 els.pick.addEventListener("click", () => els.fileInput.click());
 els.pick2.addEventListener("click", () => els.fileInput.click());
 els.fileInput.addEventListener("change", (e) => handleImageFile(e.target.files[0]));
 els.clearUpload.addEventListener("click", () => {
   els.uploadImg.hidden = true;
   els.uploadImg.removeAttribute("src");
+  uploadFullImg = null; uploadRect = null;
+  els.resetCrop.hidden = true;
+  els.imgWrap.style.aspectRatio = "";
   els.uploadPlaceholder.style.display = "";
   els.clearUpload.disabled = true;
   els.uploadCanvas.getContext("2d").clearRect(0, 0, els.uploadCanvas.width, els.uploadCanvas.height);

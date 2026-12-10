@@ -7,8 +7,9 @@ score, builds it into a sentence, and can speak the sentence aloud.
 Built for classrooms where deaf & mute students sign and hearing students/teachers
 can't yet follow — point the camera at a sign, get the letter instantly.
 
-> **Accuracy (measured, not claimed): 99.94%** on 8,473 held-out test images the
-> model never trained on — and 99.93% on strongly augmented copies of that test set.
+> **Accuracy (measured, not claimed): 99.95%** on 8,473 held-out test images the
+> model never trained on — 99.98% when those test signs are mirrored (shown with
+> the other hand), and 99.93% on strongly augmented copies of that test set.
 > Full report below; the app's *Model report* section shows the same numbers live
 > from `model.json`.
 
@@ -37,9 +38,16 @@ network — runs **100% in the browser**; no video or images ever leave the devi
 
 ### Tips for accurate reads
 Light the hand (no back-light) · palm facing camera, fingers spread · whole hand
-in frame (both hands for two-hand signs) · plain background · hold steady ~1 s ·
-if confidence stays low, adjust angle/distance and re-sign (low-confidence frames
-never enter the sentence).
+in frame, **filling about half the frame height** (both hands for two-hand signs) ·
+plain background · hold steady ~1 s · if confidence stays low, adjust
+angle/distance and re-sign (low-confidence frames never enter the sentence).
+Either hand works — the model is trained with mirrored copies.
+
+**Showing a printed/screen alphabet chart instead of a real hand?** The tracker
+cannot resolve dozens of tiny chart hands at once (a whole-chart photo detects
+~0 hands). In *Upload* mode, **tap one symbol** to zoom-detect just that hand —
+and expect best results when that single symbol fills the frame, ideally a
+clear photo of a real hand rather than a photo of a screen (glare/moiré).
 
 ---
 
@@ -73,18 +81,19 @@ random 80/20 (seed 42); the test fold was never trained on **or** augmented.
 
 | Metric | Value |
 |---|---|
-| **Held-out test accuracy** | **99.94%** (5 errors / 8,473) |
+| **Held-out test accuracy** | **99.95%** (4 errors / 8,473) |
+| Mirrored-test accuracy (signs shown with the other hand) | **99.98%** |
 | Train accuracy | 100.00% |
 | Augmented-test accuracy (±25° rotation, scale, jitter) | 99.93% |
-| Augmented-test accuracy (±35° rotation, stronger jitter) | 99.34% |
-| Weakest signs (recall) | Q 98.6% · B 99.6% · C 99.6% (all others 100%) |
+| Augmented-test accuracy (±35° rotation, stronger jitter) | 99.30% |
+| Weakest signs (recall) | Q 99.5% · A/B/C 99.6% (all others 100%) |
 | Images | 42,745 total · 42,364 usable (hand detected) · 33,891 train / 8,473 test |
 | Two-hand sign images | 19,244 (45%) |
 
 ### Honest limits
-- A random split over a photo dataset contains near-duplicate photos, so 99.94%
+- A random split over a photo dataset contains near-duplicate photos, so 99.95%
   is optimistic versus *brand-new signers in a new room*. The augmented-test
-  numbers (99.93% / 99.34%) probe robustness to pose changes, but your mileage
+  numbers (99.93% / 99.30%) probe robustness to pose changes, but your mileage
   depends on lighting/backgrounds/signing style — see the tips above.
 - ISL has regional/school variation and one- vs two-handed variants. This model
   covers the standard open dataset's alphabet & numbers. For *your* students
@@ -125,8 +134,9 @@ python3 -m http.server 8000        # serve the app
 ```
 
 Training details: scikit-learn `MLPClassifier(256,128)`, Adam, 70 epochs on
-135,564 rows (33,891 train images ×4 with landmark-space augmentation:
-±18° in-plane rotation, 0.85–1.15 scale, σ=0.01 jitter). Full extraction took
+203,346 rows (33,891 train images ×4 with landmark-space augmentation —
+±18° in-plane rotation, 0.85–1.15 scale, σ=0.01 jitter — plus mirrored
+copies so signs work with either hand / in mirrored selfie photos). Full extraction took
 ~10 min on 2 CPU cores; training <1 min. Options: `train.py --epochs 120 --augment 5`.
 
 **Fine-tune on your own students:** collect front-facing photos per sign into
