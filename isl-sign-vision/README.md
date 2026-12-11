@@ -1,7 +1,7 @@
 # SignVision — Indian Sign Language (ISL) Detector
 
 A web app that reads **Indian Sign Language alphabet signs (A–Z) and numbers (1–9)**
-from a **live camera** or an **uploaded photo**, shows the letter with a confidence
+from a **live camera**, shows the letter with a confidence
 score, builds it into a sentence, and can speak the sentence aloud.
 
 Built for classrooms where deaf & mute students sign and hearing students/teachers
@@ -28,12 +28,11 @@ python3 -m http.server 8000
 Requires internet on first load (the MediaPipe Tasks WASM runtime is loaded from
 the jsDelivr CDN; the hand-landmark model itself, `hand_landmarker.task`, is
 served locally with the app). Everything else — hand tracking and the neural
-network — runs **100% in the browser**; no video or images ever leave the device.
+network — runs **100% in the browser**; no video ever leaves the device.
 
 | Mode | How |
 |---|---|
 | 🎥 **Live camera** | *Start camera*, sign a letter, hold steady ~1 s. Confident, agreeing frames lock the letter into the sentence builder automatically. Lower your hand, then sign again to repeat a letter. |
-| 🖼️ **Upload image** | Click *Choose image*, or drag & drop / paste (Ctrl+V) a photo. Shows predicted letter + top-3 matches + the tracked hand landmarks. Press *Add current letter* to include it in the sentence. |
 | 🔊 **Speak** | *Speak it* reads the built sentence aloud (en-IN voice). Space / ⌫ / Clear edit it. |
 
 ### Tips for accurate reads
@@ -44,17 +43,17 @@ angle/distance and re-sign (low-confidence frames never enter the sentence).
 Either hand works — the model is trained with mirrored copies.
 
 **Showing a printed/screen alphabet chart instead of a real hand?** The tracker
-cannot resolve dozens of tiny chart hands at once (a whole-chart photo detects
-~0 hands). In *Upload* mode, **tap one symbol** to zoom-detect just that hand —
-and expect best results when that single symbol fills the frame, ideally a
-clear photo of a real hand rather than a photo of a screen (glare/moiré).
+cannot resolve dozens of tiny chart hands at once (a whole chart in frame detects
+~0 hands). Sign with a real hand held close to the camera, filling about half
+the frame, for a reliable read — ideally a real hand rather than a photo of a
+screen (glare/moiré).
 
 ---
 
 ## How it works
 
 ```
-video / photo
+live camera video
   └─ MediaPipe Hands ──► 21 landmarks per hand (x,y,z), up to 2 hands
        └─ Normalise: subtract wrist, divide by wrist→middle-finger distance
           (127-vector: 2×63 landmark coords + 2nd-hand flag)
@@ -164,7 +163,7 @@ dataset if you want to keep general coverage while specialising.
 
 ```
 isl-sign-vision/
-├── index.html        # UI: live camera, upload, sentence builder, model report
+├── index.html        # UI: live camera, sentence builder, model report
 ├── styles.css
 ├── app.js            # MediaPipe + feature extraction + MLP inference + TTS
 ├── model.json        # exported MLP weights + metadata (the shipped model, 1.5 MB)
@@ -181,5 +180,5 @@ isl-sign-vision/
 ## Tech
 MediaPipe Tasks HandLandmarker — the *same* `.task` model in the browser and in
 training (the legacy `@mediapipe/hands` JS model gives different landmarks and
-measured noticeably worse here: 3/5 vs 5/5 on test photos) · scikit-learn MLP ·
+measured noticeably worse here: 3/5 vs 5/5 on test images) · scikit-learn MLP ·
 vanilla JS inference (no TF.js needed) · Web Speech API for TTS · no backend.

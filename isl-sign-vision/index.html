@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SignVision — Indian Sign Language Detector</title>
-<meta name="description" content="Live-camera and image-upload Indian Sign Language (ISL) letter & number detector. MediaPipe hand landmarks + neural network, trained on 42,745 open-source ISL images." />
+<meta name="description" content="Live-camera Indian Sign Language (ISL) letter & number detector. MediaPipe hand landmarks + neural network, trained on 42,745 open-source ISL images." />
 <link rel="stylesheet" href="styles.css" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤟</text></svg>" />
 </head>
@@ -28,11 +28,11 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Indian Sign Language · A–Z + 1–9 · Live &amp; Photo</p>
+        <p class="eyebrow">Indian Sign Language · A–Z + 1–9 · Live Camera</p>
         <h1>See a sign.<br/>Read the letter.</h1>
         <p class="lede">
           For classrooms where deaf &amp; mute students sign and everyone else is guessing —
-          point the camera or upload a photo, and SignVision names the ISL sign instantly,
+          point the camera at a sign, and SignVision names the ISL letter instantly,
           builds your sentence, and speaks it aloud.
         </p>
         <div class="hero-actions">
@@ -58,12 +58,7 @@
   <section id="detector" class="section">
     <div class="wrap">
       <h2>Sign detector</h2>
-      <p class="sub">Two modes — same model. Hold each sign steady for about a second; the letter locks in when the model is confident.</p>
-
-      <div class="tabs" role="tablist">
-        <button class="tab active" id="tabLiveBtn" role="tab">🎥 Live camera</button>
-        <button class="tab" id="tabUploadBtn" role="tab">🖼️ Upload image</button>
-      </div>
+      <p class="sub">Live camera only. Hold each sign steady for about a second; the letter locks in when the model is confident.</p>
 
       <div class="detector-grid">
         <!-- Stage -->
@@ -90,26 +85,6 @@
             </div>
           </div>
 
-          <!-- Upload -->
-          <div id="uploadPane" hidden>
-            <div class="video-wrap" id="imgWrap">
-              <img id="uploadImg" alt="Uploaded sign-language image" hidden />
-              <canvas id="uploadCanvas"></canvas>
-              <div class="stage-placeholder" id="uploadPlaceholder">
-                <div class="big">🖼️</div>
-                <p>Drop an ISL hand-sign photo here</p>
-                <button class="btn primary" id="pickBtn">Choose image</button>
-                <p class="hint">JPG or PNG · palm facing the camera works best</p>
-              </div>
-            </div>
-            <input type="file" id="fileInput" accept="image/*" hidden />
-            <div class="row">
-              <button class="btn primary" id="pickBtn2">Choose / drop image</button>
-              <button class="btn ghost" id="clearUploadBtn" disabled>Clear</button>
-              <button class="btn ghost" id="resetCropBtn" hidden>← Full image</button>
-            </div>
-            <p class="hint">📋 Showing an alphabet <b>chart</b>? Tap any one symbol in the photo to zoom-detect just that hand — the tracker can't resolve dozens of tiny hands at once. For your own hand: one hand, filling half the frame.</p>
-          </div>
           <p class="model-note" id="modelNote">Loading model…</p>
         </div>
 
@@ -126,7 +101,7 @@
               <div class="conf-bar"><span id="confBarFill" style="width:0%"></span></div>
             </div>
           </div>
-          <p class="r-status" id="predStatus">Start the camera or upload an image to begin.</p>
+          <p class="r-status" id="predStatus">Start the camera to begin.</p>
 
           <h3 class="mini-h">Top matches</h3>
           <ol class="top3" id="top3"><li><span>—</span><b></b></li><li><span>—</span><b></b></li><li><span>—</span><b></b></li></ol>
@@ -189,7 +164,7 @@
             <li><b>Hand tracking</b> — MediaPipe finds up to 2 hands and 21 landmarks per hand (63 numbers/hand). Background, skin tone and clothing disappear from the input.</li>
             <li><b>Normalisation</b> — landmarks are centred on the wrist and scaled by hand size, so distance from camera and hand size don't matter.</li>
             <li><b>Neural network</b> — a small MLP (exported to <code>model.json</code>, runs entirely in your browser) classifies the normalised landmarks into 35 signs.</li>
-            <li><b>Temporal voting</b> — live mode only commits a letter to the sentence after repeated agreeing frames.</li>
+            <li><b>Temporal voting</b> — commits a letter to the sentence only after repeated agreeing frames.</li>
           </ol>
           <h3>Dataset</h3>
           <p class="small">Open-source Indian Sign Language dataset (<a href="https://huggingface.co/datasets/Hemg/Indian_sign_language_dataset" target="_blank" rel="noopener">Hemg/Indian_sign_language_dataset</a> on Hugging Face — 42,745 labelled ISL alphabet/number images, 35 classes). Full reproducible pipeline: <code>train/download_dataset.sh</code> → <code>train/train.py</code>. Landmark features make the model robust with far less data than a raw-image CNN, and training augmentation (rotation, scale, jitter, mirror) hardens it for real classrooms.</p>

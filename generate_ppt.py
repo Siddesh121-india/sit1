@@ -125,14 +125,14 @@ header(s, 2, "Introduction & Problem Statement", "Why SignVision? A communicatio
 bullets(s, 0.6, 1.75, 6.9, 3.2, [
     ("Problem: ", "deaf & mute students use ISL — most classmates and teachers cannot understand it."),
     ("Motivation: ", "everyday college interaction (questions, names, notes) becomes guesswork."),
-    ("Solution: ", "SignVision reads ISL signs (A–Z, 1–9) from camera/photo → builds a sentence → speaks it aloud."),
+    ("Solution: ", "SignVision reads ISL signs (A–Z, 1–9) from the live camera → builds a sentence → speaks it aloud."),
     ("Key idea: ", "classify hand-joint geometry, not pixels — background & lighting don't matter."),
 ], size=15.5, gap=8)
 chip(s, 0.6, 5.35, 2.15, "35 signs", "A–Z  +  1–9")
-chip(s, 2.9, 5.35, 2.15, "2 inputs", "Live camera · Photo")
+chip(s, 2.9, 5.35, 2.15, "Live camera", "Real-time detection")
 chip(s, 5.2, 5.35, 2.15, "100% private", "Runs in browser")
-pic(s, os.path.join(ASSETS, "screenshot_upload.png"), 7.85, 1.7, w=4.95)
-text(s, 7.85, 5.05, 4.95, 0.35, "Live app: sign photo → “B” at 100% with tracked landmarks",
+pic(s, os.path.join(ASSETS, "screenshot_live.png"), 8.0, 1.65, w=4.6)
+text(s, 8.0, 4.95, 4.6, 0.35, "Live app: hold a sign steady — the letter locks in automatically",
      size=11.5, italic=True, color=MUT, align=PP_ALIGN.CENTER)
 text(s, 0.6, 6.55, 12.1, 0.4, "Objective: accurate (>99% target), no special hardware, no data leaves the device.",
      size=15, bold=True, color=INDIGO, align=PP_ALIGN.CENTER)
@@ -170,8 +170,8 @@ text(s, 7.8, 4.12, 4.7, 2.2,
 # ================================================================ SLIDE 4 — System Flow
 s = prs.slides.add_slide(BLANK)
 rect(s, 0, 0, W, H, LIGHT)
-header(s, 4, "System Flow", "From camera/photo → landmarks → neural network → letter → speech")
-pic(s, os.path.join(ASSETS, "fig_system_architecture.png"), 1.15, 1.65, w=11.0)
+header(s, 4, "System Flow", "From live camera → landmarks → neural network → letter → speech")
+pic(s, os.path.join(ASSETS, "fig_system_live.png"), 1.15, 1.65, w=11.0)
 steps = ["1 · Input", "2 · Track hands", "3 · 127-D features", "4 · MLP predicts", "5 · Sentence + TTS"]
 x = 0.85
 for st in steps:
@@ -186,9 +186,9 @@ header(s, 5, "Implementation", "Offline training pipeline + browser inference (i
 bullets(s, 0.6, 1.7, 6.7, 4.9, [
     ("Offline (Train once): ", "extract.py extracts landmarks for all 42,745 images → train.py splits, augments ×6 (rotation ±18°, scale, jitter, mirror), trains MLP, exports model.json."),
     ("Feature vector (127): ", "sort ≤2 hands by wrist-x → centre on wrist → scale by wrist→middle-finger distance → flatten + 2nd-hand flag."),
-    ("Online (Live/Upload): ", "same MediaPipe model detects hands fresh every frame; JS runs the MLP (127→256→128→35); letters lock in after 12 agreeing frames (≥60% confidence)."),
-    ("Extras: ", "tap-to-zoom crop for chart photos · either-hand (mirrored) signs · top-3 matches · sentence builder + speak."),
-    ("Verified: ", "browser math = trained model (parity < 10⁻⁶); real Chromium tests 5/5 photos, mirrored 5/5."),
+    ("Online (Live camera): ", "same MediaPipe model detects hands fresh every frame; JS runs the MLP (127→256→128→35); letters lock in after 12 agreeing frames (≥60% confidence)."),
+    ("Extras: ", "either-hand (mirrored) signs · top-3 matches · sentence builder + speak."),
+    ("Verified: ", "browser math = trained model (parity < 10⁻⁶); real Chromium live-path tests pass, no page errors."),
 ], size=15.5)
 pic(s, os.path.join(ASSETS, "fig_model_architecture.png"), 7.65, 1.75, w=5.15)
 text(s, 7.65, 5.0, 5.15, 0.35, "MLP: 127 → 256 (ReLU) → 128 (ReLU) → 35 (softmax) · ≈70k weights in model.json (1.5 MB)",
@@ -215,7 +215,7 @@ for i, (t, d) in enumerate(cards):
     rect(s, x, y, 3.95, 0.12, SAFFRON if i % 2 == 0 else BRAND)
     text(s, x + 0.25, y + 0.3, 3.5, 0.45, t, size=17, bold=True, color=INDIGO)
     text(s, x + 0.25, y + 0.85, 3.5, 0.8, d, size=13.5, color=INK)
-text(s, 0.6, 6.35, 12.13, 0.4, "Privacy by design: video and photos never leave the user's device.",
+text(s, 0.6, 6.35, 12.13, 0.4, "Privacy by design: live video never leaves the user's device.",
      size=15, bold=True, color=GREEN, align=PP_ALIGN.CENTER)
 
 # ================================================================ SLIDE 7 — Experimental Setup
@@ -245,7 +245,7 @@ chip(s, 3.65, 1.65, 2.85, "99.98%", "Mirrored test\n(other hand)")
 chip(s, 0.6, 2.95, 2.85, "99.93%", "Augmented test\n(±25° rotation)")
 chip(s, 3.65, 2.95, 2.95, "99.30%", "Augmented test\n(±35°, strong jitter)")
 bullets(s, 0.6, 4.35, 6.0, 2.4, [
-    ("Every class ≥99.5% recall ", "(weakest: Q). Browser tests: photos 5/5, mirrored 5/5."),
+    ("Every class ≥99.5% recall ", "(weakest: Q). Browser live-path test: clean, no page errors."),
     ("Limits: ", "alphabet only (written words letter-by-letter) · needs a clearly visible hand · random-split optimism — fine-tuning on our own students is built in."),
     ("Future: ", "word-level continuous ISL (sequence models) · signer-disjoint tests · offline PWA."),
 ], size=14.5)
