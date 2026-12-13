@@ -1,566 +1,704 @@
-% ABL1_Report.tex -- ABL-1 Report (12 pages)
-% Kannada-English Code-Mixed Sentiment Analysis Using NLP
-\documentclass[12pt,letterpaper]{article}
+% Evalora template format - ABL-1 Microproject Report (Kannada-English project content)
+% Compile this file with pdfLaTeX.
 \input{preamble.tex}
-
-\setreporttag{ABL-1 Report}
-\setauthorslines{%
-  Siddesh V M \hfill [1SI24AD403]\\
-  & Chandan S \hfill [1SI24AD400]\\
-  & Kushal B G \hfill [1SI24AD402]\\
-  & Sathwik K L \hfill [1SI23AD042]}
-
 \begin{document}
 
-% ===================== PAGE 1 : COVER =====================
-\makecoverpage{ABL-1 REPORT}{ABL-1}
+% ==================== PAGE 1 ====================
+\begin{reportpage}
+\input{abl1/graphics/page01.tex}
+\Image{52.32}{27.12}{506.64}{4.8}{abl1/images/img01.png}
+\Image{52.32}{769.2}{506.64}{4.8}{abl1/images/img02.png}
+\Image{262}{150}{88}{110}{abl1/images/img03.png}
+\TextLine{56}{78}{500}{12.94}{\centering\textbf{SIDDAGANGA INSTITUTE OF TECHNOLOGY, TUMAKURU-{} 3}}
+\TextLine{56}{91.08}{500}{7.55}{\centering (An Autonomous institution affiliated to Visvesvaraya Technological University-{} Belagavi, Approved by AICTE, Accredited}
+\TextLine{56}{100.56}{500}{7.55}{\centering by NAAC with \textquoteleft{}A++\textquoteright{} Grade, Awarded Diamond College Rating by QS I-{}GAUGE \& ISO 9001:2015 certified )}
+\TextLine{56}{282.48}{500}{16.53}{\centering\textcolor[HTML]{445469}{\textbf{Natural Language Processing (S7CII01)}}}
+\TextLine{56}{311.4}{500}{16.53}{\centering\textcolor[HTML]{445469}{\textbf{ABL-{}1 Microproject Report}}}
+\TextLine{56}{333.6}{500}{8.98}{\centering\textcolor[HTML]{445469}{\textbf{ON}}}
+\TextLine{56}{355.08}{500}{14.97}{\centering\textcolor[HTML]{073763}{\textbf{\textquotedblleft{}KANNADA--ENGLISH CODE-MIXED SENTIMENT ANALYSIS}}}
+\TextLine{56}{381}{500}{14.97}{\centering\textcolor[HTML]{073763}{\textbf{USING NATURAL LANGUAGE PROCESSING\textquotedblright{}}}}
+\TextLine{56}{435}{500}{11.02}{\centering submitted in the partial fulfilment of the requirements for VII semester,}
+\TextLine{56}{447}{500}{9.94}{\centering Bachelor of Engineering in Artificial Intelligence and Data Science By}
+\TextLine{210}{473.4}{115}{11.02}{SIDDESH V M}
+\TextLine{330}{473.4}{75}{11.02}{1SI24AD403}
+\TextLine{210}{489.84}{115}{11.02}{CHANDAN S}
+\TextLine{330}{489.84}{75}{11.02}{1SI24AD400}
+\TextLine{210}{506.28}{115}{11.02}{KUSHAL B G}
+\TextLine{330}{506.28}{75}{11.02}{1SI24AD402}
+\TextLine{210}{522.72}{115}{11.02}{SATHWIK K L}
+\TextLine{330}{522.72}{75}{11.02}{1SI23AD042}
+\TextLine{56}{573.6}{500}{9.94}{\centering Under the guidance of}
+\TextLine{56}{593.28}{500}{13.53}{\centering\textbf{Dr. SHEELA S}}
+\TextLine{56}{608.16}{500}{11.02}{\centering Assistant Professor}
+\TextLine{56}{647.04}{500}{16.53}{\centering\textbf{Department of Computer Science and Engineering}}
+\TextLine{56}{684.48}{500}{14.97}{\centering\textbf{Academic Year: 2026-{}27 (Odd)}}
+\end{reportpage}
 
-% ===================== PAGE 2 : TABLE OF CONTENTS =====================
-\pagestyle{fancy}
-\setcounter{page}{1}
-\begin{center}
-  {\rmfamily\bfseries\Large\color{sitblue} TABLE OF CONTENTS}
-\end{center}
-\vspace{6pt}
-{\color{sitblue}\rule{\textwidth}{1.2pt}}
-\vspace{10pt}
+% ==================== PAGE 2 ====================
+\begin{reportpage}
+\input{abl1/graphics/page02.tex}
+\Image{52.32}{26.88}{506.64}{4.56}{abl1/images/img04.png}
+\Image{52.32}{768.96}{506.64}{4.56}{abl1/images/img05.png}
+\TextLine{455.52}{735.48}{29.94}{11.02}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 2}}
+\TextLine{56}{125.76}{500}{16.53}{\centering\textbf{Table of Contents}}
+\TextLine{253.2}{179.76}{57.48}{14.97}{\textbf{Contents}}
+\TextLine{478.98}{179.76}{50.32}{14.97}{\textbf{Page no}}
+\TextLine{100.08}{218.64}{330}{12.94}{\textbf{Abstract}}
+\TextLine{475.44}{218.64}{35}{12.94}{\textbf{3}}
+\TextLine{100.08}{237.48}{330}{12.94}{\textbf{Literature Survey}}
+\TextLine{475.44}{237.48}{35}{12.94}{\textbf{4-6}}
+\TextLine{100.08}{256.08}{330}{12.94}{\textbf{Limitations of the Existing Works}}
+\TextLine{475.44}{256.08}{35}{12.94}{\textbf{7}}
+\TextLine{100.08}{274.68}{330}{12.94}{\textbf{Novelty of the Proposed Work}}
+\TextLine{475.44}{274.68}{35}{12.94}{\textbf{8}}
+\TextLine{100.08}{293.64}{330}{12.94}{\textbf{Problem Statement}}
+\TextLine{475.44}{293.64}{35}{12.94}{\textbf{9}}
+\TextLine{100.08}{312.36}{330}{12.94}{\textbf{Objectives}}
+\TextLine{475.44}{312.36}{35}{12.94}{\textbf{10}}
+\TextLine{100.08}{330.96}{330}{12.94}{\textbf{Proposed Design}}
+\TextLine{475.44}{330.96}{35}{12.94}{\textbf{11-12}}
+\TextLine{93.6}{366.72}{424}{11.98}{Note: The abstract is written in original words in 10 sentences, and the}
+\TextLine{93.6}{384.0}{424}{11.98}{literature survey includes 12 verified research papers related to the project.}
+\TextLine{93.6}{410.28}{424}{11.98}{All results, screenshots and numerical values in this report are obtained by}
+\TextLine{93.6}{427.56}{424}{11.98}{executing the actual project implementation.}
+\end{reportpage}
 
-\noindent\begin{tabular}{@{}p{9.5cm}r@{}}
-\textbf{Section} & \textbf{Page} \\ \midrule
-\addlinespace[2pt]
-1.\quad Abstract & 3 \\
-2.\quad Literature Survey & 4 \\
-3.\quad Limitations of the Existing Works & 7 \\
-4.\quad Novelty of the Proposed Work & 8 \\
-5.\quad Problem Statement & 9 \\
-6.\quad Objectives & 10 \\
-7.\quad Proposed Design & 11 \\
-\bottomrule
-\end{tabular}
+% ==================== PAGE 3 ====================
+\begin{reportpage}
+\input{abl1/graphics/page03.tex}
+\Image{52.32}{26.88}{506.64}{4.56}{abl1/images/img04.png}
+\Image{52.32}{768.96}{506.64}{4.56}{abl1/images/img05.png}
+\TextLine{455.52}{735.48}{29.94}{11.02}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 3}}
+\TextLine{56}{57.6}{500}{13.53}{\centering\textbf{ABSTRACT}}
+\TextLine{94.08}{80.64}{422}{11.98}{Sentiment analysis determines the opinion polarity expressed in text, but most}
+\TextLine{94.08}{97.2}{422}{11.98}{tools are trained mainly on monolingual English and fail on the code-mixed}
+\TextLine{94.08}{113.76}{422}{11.98}{messages people actually write. In Karnataka, users routinely combine Kannada}
+\TextLine{94.08}{130.32}{422}{11.98}{in Kannada script, Romanized Kannada and English within a single sentence,}
+\TextLine{94.08}{146.88}{422}{11.98}{such as ``Movie tumba chennagide'' or ``Service chennagilla, waste of money''.}
+\TextLine{94.08}{163.44}{422}{11.98}{Such text is hard to classify because of code-switching, inconsistent}
+\TextLine{94.08}{180.0}{422}{11.98}{Romanized spelling, mixed scripts, and negation words such as not, illa, beda}
+\TextLine{94.08}{196.56}{422}{11.98}{and chennagilla that reverse polarity.}
+\TextLine{94.08}{223.08}{422}{11.98}{This project builds an NLP system that accepts Kannada Unicode, Romanized}
+\TextLine{94.08}{239.64}{422}{11.98}{Kannada, English and code-mixed sentences and classifies them as Positive,}
+\TextLine{94.08}{256.2}{422}{11.98}{Negative or Neutral. Input text is normalized through Unicode NFC}
+\TextLine{94.08}{272.76}{422}{11.98}{normalization, URL and HTML removal, emoji handling, English lower-casing with}
+\TextLine{94.08}{289.32}{422}{11.98}{the Kannada script preserved, repeated-character correction and negation}
+\TextLine{94.08}{305.88}{422}{11.98}{preservation. Sentiment cues are then represented with TF-IDF at the word}
+\TextLine{94.08}{322.44}{422}{11.98}{level (unigrams and bigrams) and at the character level (character 2-5 grams),}
+\TextLine{94.08}{339.0}{422}{11.98}{fused into one combined representation so that transliteration variants share}
+\TextLine{94.08}{355.56}{422}{11.98}{features. Three scikit-learn classifiers, Logistic Regression, Multinomial}
+\TextLine{94.08}{372.12}{422}{11.98}{Naive Bayes and a calibrated Linear Support Vector Machine, are trained in}
+\TextLine{94.08}{388.68}{422}{11.98}{leakage-free pipelines on a stratified 80:20 split, and the best model is}
+\TextLine{94.08}{405.24}{422}{11.98}{selected by validation macro F1.}
+\TextLine{94.08}{431.76}{422}{11.98}{A Streamlit dashboard provides live single-sentence analysis with confidence}
+\TextLine{94.08}{448.32}{422}{11.98}{scores and batch CSV/TSV analysis with downloadable predictions. On a held-out}
+\TextLine{94.08}{464.88}{422}{11.98}{manually labelled test set of 43 sentences the system achieves 65.1 percent}
+\TextLine{94.08}{481.44}{422}{11.98}{accuracy and a macro F1 of 0.66, measured from actual predictions rather than}
+\TextLine{94.08}{498.0}{422}{11.98}{training data. The complete system is zero-cost and CPU-only, requiring no}
+\TextLine{94.08}{514.56}{422}{11.98}{paid API, GPU or external language model, and it can support the analysis of}
+\TextLine{94.08}{531.12}{422}{11.98}{Kannada-English social media comments and customer feedback.}
+\TextLine{94.08}{557.64}{422}{11.98}{\textbf{Keywords:} Natural Language Processing, Sentiment Analysis, Code-Mixing,}
+\TextLine{94.08}{574.2}{422}{11.98}{Kannada, TF-IDF, Naive Bayes, Logistic Regression, Support Vector Machine,}
+\TextLine{94.08}{590.76}{422}{11.98}{Streamlit.}
+\end{reportpage}
 
-\vspace{18pt}
-\noindent\textbf{\color{sitblue}List of Tables}
-\vspace{4pt}
+% ==================== PAGE 4 ====================
+\begin{reportpage}
+\input{abl1/graphics/page04.tex}
+\Image{52.32}{26.88}{506.64}{4.56}{abl1/images/img04.png}
+\Image{52.32}{768.96}{506.64}{4.56}{abl1/images/img05.png}
+\TextLine{455.52}{735.48}{29.94}{11.02}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 4}}
+\TextLine{56}{57.6}{500}{13.53}{\centering\textbf{LITERATURE SURVEY}}
+\TextLine{104.04}{81.6}{12.98}{11.98}{\textbf{Sl.}}
+\TextLine{101.76}{95.4}{17.63}{11.98}{\textbf{No.}}
+\TextLine{140.04}{81.6}{61.82}{11.98}{\textbf{Name of the}}
+\TextLine{147.36}{95.4}{47.26}{11.98}{\textbf{Research}}
+\TextLine{155.76}{109.2}{30.59}{11.98}{\textbf{Paper}}
+\TextLine{220.92}{81.72}{25.14}{11.98}{\textbf{Year}}
+\TextLine{262.44}{81.72}{37.26}{11.98}{\textbf{Author}}
+\TextLine{320.64}{81.6}{80.84}{11.98}{\textbf{Research Paper}}
+\TextLine{348.72}{95.4}{24.8}{11.98}{\textbf{Link}}
+\TextLine{449.04}{81.72}{57.86}{11.98}{\textbf{Drawbacks}}
+\TextLine{107.52}{126.48}{14}{11.98}{1}
+\TextLine{130.8}{126.48}{82}{11.98}{Sentiment}
+\TextLine{130.8}{140.4}{82}{11.98}{Analysis for}
+\TextLine{130.8}{154.32}{82}{11.98}{Code-Mixed}
+\TextLine{130.8}{168.24}{82}{11.98}{Indian}
+\TextLine{130.8}{182.16}{82}{11.98}{Languages}
+\TextLine{221.52}{126.48}{24}{11.98}{2020}
+\TextLine{255.84}{126.48}{58}{11.98}{Chakravarth}
+\TextLine{255.84}{140.4}{58}{11.98}{i, B.R.}
+\TextLine{315.84}{126.48}{92}{11.98}{ICON-2020}
+\TextLine{315.84}{140.4}{92}{11.98}{proceedings}
+\TextLine{415.8}{126.48}{125}{11.98}{Studies code-mixed}
+\TextLine{415.8}{140.4}{125}{11.98}{sentiment with word and}
+\TextLine{415.8}{154.32}{125}{11.98}{character features and}
+\TextLine{415.8}{168.24}{125}{11.98}{SVM ensembles.}
+\TextLine{415.8}{182.16}{125}{11.98}{Corpus-specific results}
+\TextLine{415.8}{196.08}{125}{11.98}{and no Kannada-focused}
+\TextLine{415.8}{210.0}{125}{11.98}{evaluation; motivates}
+\TextLine{415.8}{223.92}{125}{11.98}{combined features here.}
+\TextLine{107.52}{267.96}{14}{11.98}{2}
+\TextLine{130.8}{267.96}{82}{11.98}{Language}
+\TextLine{130.8}{281.88}{82}{11.98}{Modeling for}
+\TextLine{130.8}{295.8}{82}{11.98}{Code-Mixing}
+\TextLine{221.52}{267.96}{24}{11.98}{2018}
+\TextLine{255.84}{267.96}{58}{11.98}{Pratapa, A.}
+\TextLine{315.84}{267.96}{92}{11.98}{ICLR 2018}
+\TextLine{315.84}{281.88}{92}{11.98}{workshop}
+\TextLine{415.8}{267.96}{125}{11.98}{Language-identification}
+\TextLine{415.8}{281.88}{125}{11.98}{features show}
+\TextLine{415.8}{295.8}{125}{11.98}{code-mixing raises}
+\TextLine{415.8}{309.72}{125}{11.98}{perplexity and script}
+\TextLine{415.8}{323.64}{125}{11.98}{mixing is hard. Focuses}
+\TextLine{415.8}{337.56}{125}{11.98}{on language modelling,}
+\TextLine{415.8}{351.48}{125}{11.98}{not sentiment}
+\TextLine{415.8}{365.4}{125}{11.98}{classification.}
+\TextLine{107.52}{409.44}{14}{11.98}{3}
+\TextLine{130.8}{409.44}{82}{11.98}{Estimating}
+\TextLine{130.8}{423.36}{82}{11.98}{Code-Mixing}
+\TextLine{221.52}{409.44}{24}{11.98}{2017}
+\TextLine{255.84}{409.44}{58}{11.98}{Rijhwani,}
+\TextLine{255.84}{423.36}{58}{11.98}{S.}
+\TextLine{315.84}{409.44}{92}{11.98}{EMNLP 2017}
+\TextLine{315.84}{423.36}{92}{11.98}{proceedings}
+\TextLine{415.8}{409.44}{125}{11.98}{Proposes Code-Mixing}
+\TextLine{415.8}{423.36}{125}{11.98}{Index and switch-point}
+\TextLine{415.8}{437.28}{125}{11.98}{measures to quantify}
+\TextLine{415.8}{451.2}{125}{11.98}{mixing. Provides}
+\TextLine{415.8}{465.12}{125}{11.98}{metrics only and does}
+\TextLine{415.8}{479.04}{125}{11.98}{not address sentiment}
+\TextLine{415.8}{492.96}{125}{11.98}{polarity of messages.}
+\TextLine{107.52}{537.12}{14}{11.98}{4}
+\TextLine{130.8}{537.12}{82}{11.98}{BERT:}
+\TextLine{130.8}{551.04}{82}{11.98}{Pre-training of}
+\TextLine{130.8}{564.96}{82}{11.98}{Deep}
+\TextLine{130.8}{578.88}{82}{11.98}{Bidirectional}
+\TextLine{130.8}{592.8}{82}{11.98}{Transformers}
+\TextLine{130.8}{606.72}{82}{11.98}{for Language}
+\TextLine{130.8}{620.64}{82}{11.98}{Understanding}
+\TextLine{221.52}{537.12}{24}{11.98}{2019}
+\TextLine{255.84}{537.12}{58}{11.98}{Devlin, J.}
+\TextLine{315.84}{537.12}{92}{11.98}{\textcolor[HTML]{0563C1}{https://doi.org/1}}
+\TextLine{315.84}{551.04}{92}{11.98}{0.18653/v1/N19-14}
+\TextLine{315.84}{564.96}{92}{11.98}{23}
+\TextLine{415.8}{537.12}{125}{11.98}{Pre-training with}
+\TextLine{415.8}{551.04}{125}{11.98}{masked language}
+\TextLine{415.8}{564.96}{125}{11.98}{modelling gives large}
+\TextLine{415.8}{578.88}{125}{11.98}{benchmark gains}
+\TextLine{415.8}{592.8}{125}{11.98}{including sentiment.}
+\TextLine{415.8}{606.72}{125}{11.98}{Needs GPU-scale compute}
+\TextLine{415.8}{620.64}{125}{11.98}{and large corpora;}
+\TextLine{415.8}{634.56}{125}{11.98}{impractical zero-cost.}
+\end{reportpage}
 
-\noindent\begin{tabular}{@{}p{9.5cm}r@{}}
-Table 1: Summary of Literature Survey & 4 \\
-Table 2: Comparison of Existing Approaches with the Proposed Work & 8 \\
-\bottomrule
-\end{tabular}
+% ==================== PAGE 5 ====================
+\begin{reportpage}
+\input{abl1/graphics/page05.tex}
+\Image{52.32}{26.88}{506.64}{4.56}{abl1/images/img04.png}
+\Image{52.32}{768.96}{506.64}{4.56}{abl1/images/img05.png}
+\TextLine{455.52}{735.48}{29.94}{11.02}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 5}}
+\TextLine{56}{57.6}{500}{13.53}{\centering\textbf{LITERATURE SURVEY (Contd.)}}
+\TextLine{104.04}{81.6}{12.98}{11.98}{\textbf{Sl.}}
+\TextLine{101.76}{95.4}{17.63}{11.98}{\textbf{No.}}
+\TextLine{140.04}{81.6}{61.82}{11.98}{\textbf{Name of the}}
+\TextLine{147.36}{95.4}{47.26}{11.98}{\textbf{Research}}
+\TextLine{155.76}{109.2}{30.59}{11.98}{\textbf{Paper}}
+\TextLine{220.92}{81.72}{25.14}{11.98}{\textbf{Year}}
+\TextLine{262.44}{81.72}{37.26}{11.98}{\textbf{Author}}
+\TextLine{320.64}{81.6}{80.84}{11.98}{\textbf{Research Paper}}
+\TextLine{348.72}{95.4}{24.8}{11.98}{\textbf{Link}}
+\TextLine{449.04}{81.72}{57.86}{11.98}{\textbf{Drawbacks}}
+\TextLine{107.52}{126.48}{14}{11.98}{5}
+\TextLine{130.8}{126.48}{82}{11.98}{Attention Is}
+\TextLine{130.8}{140.4}{82}{11.98}{All You Need}
+\TextLine{221.52}{126.48}{24}{11.98}{2017}
+\TextLine{255.84}{126.48}{58}{11.98}{Vaswani, A.}
+\TextLine{315.84}{126.48}{92}{11.98}{\textcolor[HTML]{0563C1}{https://arxiv.org}}
+\TextLine{315.84}{140.4}{92}{11.98}{/abs/1706.03762}
+\TextLine{415.8}{126.48}{125}{11.98}{Introduces the}
+\TextLine{415.8}{140.4}{125}{11.98}{Transformer}
+\TextLine{415.8}{154.32}{125}{11.98}{self-attention}
+\TextLine{415.8}{168.24}{125}{11.98}{architecture behind}
+\TextLine{415.8}{182.16}{125}{11.98}{modern NLP. Full}
+\TextLine{415.8}{196.08}{125}{11.98}{training is}
+\TextLine{415.8}{210.0}{125}{11.98}{resource-intensive and}
+\TextLine{415.8}{223.92}{125}{11.98}{is not used here.}
+\TextLine{107.52}{240.36}{14}{11.98}{6}
+\TextLine{130.8}{240.36}{82}{11.98}{Distributed}
+\TextLine{130.8}{254.28}{82}{11.98}{Representations}
+\TextLine{130.8}{268.2}{82}{11.98}{of Words and}
+\TextLine{130.8}{282.12}{82}{11.98}{Phrases and}
+\TextLine{130.8}{296.04}{82}{11.98}{Their}
+\TextLine{130.8}{309.96}{82}{11.98}{Compositionality}
+\TextLine{221.52}{240.36}{24}{11.98}{2013}
+\TextLine{255.84}{240.36}{58}{11.98}{Mikolov, T.}
+\TextLine{315.84}{240.36}{92}{11.98}{\textcolor[HTML]{0563C1}{https://arxiv.org}}
+\TextLine{315.84}{254.28}{92}{11.98}{/abs/1310.4546}
+\TextLine{415.8}{240.36}{125}{11.98}{Word2Vec skip-gram and}
+\TextLine{415.8}{254.28}{125}{11.98}{CBOW embeddings learn}
+\TextLine{415.8}{268.2}{125}{11.98}{dense word}
+\TextLine{415.8}{282.12}{125}{11.98}{representations.}
+\TextLine{415.8}{296.04}{125}{11.98}{Fixed-vocabulary}
+\TextLine{415.8}{309.96}{125}{11.98}{vectors can miss script}
+\TextLine{415.8}{323.88}{125}{11.98}{and negation cues in}
+\TextLine{415.8}{337.8}{125}{11.98}{short messages.}
+\TextLine{107.52}{354.24}{14}{11.98}{7}
+\TextLine{130.8}{354.24}{82}{11.98}{Scikit-learn:}
+\TextLine{130.8}{368.16}{82}{11.98}{Machine}
+\TextLine{130.8}{382.08}{82}{11.98}{Learning in}
+\TextLine{130.8}{396.0}{82}{11.98}{Python}
+\TextLine{221.52}{354.24}{24}{11.98}{2011}
+\TextLine{255.84}{354.24}{58}{11.98}{Pedregosa,}
+\TextLine{255.84}{368.16}{58}{11.98}{F.}
+\TextLine{315.84}{354.24}{92}{11.98}{\textcolor[HTML]{0563C1}{https://www.jmlr.}}
+\TextLine{315.84}{368.16}{92}{11.98}{org/papers/v12/pe}
+\TextLine{315.84}{382.08}{92}{11.98}{dregosa11a.html}
+\TextLine{415.8}{354.24}{125}{11.98}{Scikit-learn provides}
+\TextLine{415.8}{368.16}{125}{11.98}{pipelines,}
+\TextLine{415.8}{382.08}{125}{11.98}{cross-validation and}
+\TextLine{415.8}{396.0}{125}{11.98}{metrics used for}
+\TextLine{415.8}{409.92}{125}{11.98}{leakage-free modelling}
+\TextLine{415.8}{423.84}{125}{11.98}{here. It is a toolkit,}
+\TextLine{415.8}{437.76}{125}{11.98}{not a sentiment method}
+\TextLine{415.8}{451.68}{125}{11.98}{by itself.}
+\TextLine{107.52}{481.92}{14}{11.98}{8}
+\TextLine{130.8}{481.92}{82}{11.98}{A Vector Space}
+\TextLine{130.8}{495.84}{82}{11.98}{Model for}
+\TextLine{130.8}{509.76}{82}{11.98}{Automatic}
+\TextLine{130.8}{523.68}{82}{11.98}{Indexing}
+\TextLine{221.52}{481.92}{24}{11.98}{1975}
+\TextLine{255.84}{481.92}{58}{11.98}{Salton, G.}
+\TextLine{315.84}{481.92}{92}{11.98}{\textcolor[HTML]{0563C1}{https://doi.org/1}}
+\TextLine{315.84}{495.84}{92}{11.98}{0.1145/361219.361}
+\TextLine{315.84}{509.76}{92}{11.98}{220}
+\TextLine{415.8}{481.92}{125}{11.98}{Vector-space model}
+\TextLine{415.8}{495.84}{125}{11.98}{establishes TF-IDF}
+\TextLine{415.8}{509.76}{125}{11.98}{sparse weighting for}
+\TextLine{415.8}{523.68}{125}{11.98}{text. Classical}
+\TextLine{415.8}{537.6}{125}{11.98}{retrieval method;}
+\TextLine{415.8}{551.52}{125}{11.98}{combined here at word}
+\TextLine{415.8}{565.44}{125}{11.98}{and character level for}
+\TextLine{415.8}{579.36}{125}{11.98}{sentiment.}
+\end{reportpage}
 
-\vspace{18pt}
-\noindent\textbf{\color{sitblue}List of Figures}
-\vspace{4pt}
+% ==================== PAGE 6 ====================
+\begin{reportpage}
+\input{abl1/graphics/page06.tex}
+\Image{52.32}{26.88}{506.64}{4.56}{abl1/images/img04.png}
+\Image{52.32}{768.96}{506.64}{4.56}{abl1/images/img05.png}
+\TextLine{455.52}{735.48}{29.94}{11.02}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 6}}
+\TextLine{56}{57.6}{500}{13.53}{\centering\textbf{LITERATURE SURVEY (Contd.)}}
+\TextLine{104.04}{81.6}{12.98}{11.98}{\textbf{Sl.}}
+\TextLine{101.76}{95.4}{17.63}{11.98}{\textbf{No.}}
+\TextLine{140.04}{81.6}{61.82}{11.98}{\textbf{Name of the}}
+\TextLine{147.36}{95.4}{47.26}{11.98}{\textbf{Research}}
+\TextLine{155.76}{109.2}{30.59}{11.98}{\textbf{Paper}}
+\TextLine{220.92}{81.72}{25.14}{11.98}{\textbf{Year}}
+\TextLine{262.44}{81.72}{37.26}{11.98}{\textbf{Author}}
+\TextLine{320.64}{81.6}{80.84}{11.98}{\textbf{Research Paper}}
+\TextLine{348.72}{95.4}{24.8}{11.98}{\textbf{Link}}
+\TextLine{449.04}{81.72}{57.86}{11.98}{\textbf{Drawbacks}}
+\TextLine{107.52}{126.48}{14}{11.98}{9}
+\TextLine{130.8}{126.48}{82}{11.98}{A Statistical}
+\TextLine{130.8}{140.4}{82}{11.98}{Interpretation}
+\TextLine{130.8}{154.32}{82}{11.98}{of Term}
+\TextLine{130.8}{168.24}{82}{11.98}{Specificity and}
+\TextLine{130.8}{182.16}{82}{11.98}{Its Application}
+\TextLine{130.8}{196.08}{82}{11.98}{in Retrieval}
+\TextLine{221.52}{126.48}{24}{11.98}{1972}
+\TextLine{255.84}{126.48}{58}{11.98}{Jones, K.S.}
+\TextLine{315.84}{126.48}{92}{11.98}{\textcolor[HTML]{0563C1}{https://doi.org/1}}
+\TextLine{315.84}{140.4}{92}{11.98}{0.1108/eb026526}
+\TextLine{415.8}{126.48}{125}{11.98}{Defines inverse}
+\TextLine{415.8}{140.4}{125}{11.98}{document frequency,}
+\TextLine{415.8}{154.32}{125}{11.98}{down-weighting frequent}
+\TextLine{415.8}{168.24}{125}{11.98}{terms. Theoretical}
+\TextLine{415.8}{182.16}{125}{11.98}{basis only; no}
+\TextLine{415.8}{196.08}{125}{11.98}{sentiment method is}
+\TextLine{415.8}{210.0}{125}{11.98}{proposed.}
+\TextLine{104.52}{240.36}{14}{11.98}{10}
+\TextLine{130.8}{240.36}{82}{11.98}{Natural}
+\TextLine{130.8}{254.28}{82}{11.98}{Language}
+\TextLine{130.8}{268.2}{82}{11.98}{Processing with}
+\TextLine{130.8}{282.12}{82}{11.98}{Python}
+\TextLine{221.52}{240.36}{24}{11.98}{2009}
+\TextLine{255.84}{240.36}{58}{11.98}{Bird, S.}
+\TextLine{315.84}{240.36}{92}{11.98}{ISBN}
+\TextLine{315.84}{254.28}{92}{11.98}{978-0-596-51649-7}
+\TextLine{315.84}{268.2}{92}{11.98}{(O'Reilly)}
+\TextLine{415.8}{240.36}{125}{11.98}{NLTK book gives}
+\TextLine{415.8}{254.28}{125}{11.98}{standard tokenisation}
+\TextLine{415.8}{268.2}{125}{11.98}{and preprocessing}
+\TextLine{415.8}{282.12}{125}{11.98}{practice. Examples are}
+\TextLine{415.8}{296.04}{125}{11.98}{English-centric, so}
+\TextLine{415.8}{309.96}{125}{11.98}{Kannada-script}
+\TextLine{415.8}{323.88}{125}{11.98}{preservation is added}
+\TextLine{415.8}{337.8}{125}{11.98}{in this work.}
+\TextLine{104.52}{368.04}{14}{11.98}{11}
+\TextLine{130.8}{368.04}{82}{11.98}{Speech and}
+\TextLine{130.8}{381.96}{82}{11.98}{Language}
+\TextLine{130.8}{395.88}{82}{11.98}{Processing}
+\TextLine{221.52}{368.04}{24}{11.98}{2024}
+\TextLine{255.84}{368.04}{58}{11.98}{Jurafsky,}
+\TextLine{255.84}{381.96}{58}{11.98}{D.}
+\TextLine{315.84}{368.04}{92}{11.98}{\textcolor[HTML]{0563C1}{https://web.stanf}}
+\TextLine{315.84}{381.96}{92}{11.98}{ord.edu/~jurafsky}
+\TextLine{315.84}{395.88}{92}{11.98}{/slp3/}
+\TextLine{415.8}{368.04}{125}{11.98}{Textbook survey of}
+\TextLine{415.8}{381.96}{125}{11.98}{Naive Bayes, logistic}
+\TextLine{415.8}{395.88}{125}{11.98}{regression and SVM for}
+\TextLine{415.8}{409.8}{125}{11.98}{sentiment. General}
+\TextLine{415.8}{423.72}{125}{11.98}{reference; informs the}
+\TextLine{415.8}{437.64}{125}{11.98}{three-model comparison}
+\TextLine{415.8}{451.56}{125}{11.98}{implemented here.}
+\TextLine{104.52}{481.92}{14}{11.98}{12}
+\TextLine{130.8}{481.92}{82}{11.98}{IndicSentiment:}
+\TextLine{130.8}{495.84}{82}{11.98}{A Multilingual}
+\TextLine{130.8}{509.76}{82}{11.98}{Sentiment}
+\TextLine{130.8}{523.68}{82}{11.98}{Dataset for}
+\TextLine{130.8}{537.6}{82}{11.98}{Indian}
+\TextLine{130.8}{551.52}{82}{11.98}{Languages}
+\TextLine{221.52}{481.92}{24}{11.98}{2022}
+\TextLine{255.84}{481.92}{58}{11.98}{AI4Bharat}
+\TextLine{315.84}{481.92}{92}{11.98}{\textcolor[HTML]{0563C1}{https://huggingfa}}
+\TextLine{315.84}{495.84}{92}{11.98}{ce.co/datasets/ai}
+\TextLine{315.84}{509.76}{92}{11.98}{4bharat/IndicSent}
+\TextLine{315.84}{523.68}{92}{11.98}{iment}
+\TextLine{415.8}{481.92}{125}{11.98}{IndicSentiment provides}
+\TextLine{415.8}{495.84}{125}{11.98}{verified Kannada}
+\TextLine{415.8}{509.76}{125}{11.98}{sentiment labels across}
+\TextLine{415.8}{523.68}{125}{11.98}{Indian languages.}
+\TextLine{415.8}{537.6}{125}{11.98}{Monolingual splits}
+\TextLine{415.8}{551.52}{125}{11.98}{only; Romanized}
+\TextLine{415.8}{565.44}{125}{11.98}{code-mixed Kannada}
+\TextLine{415.8}{579.36}{125}{11.98}{remains scarce.}
+\end{reportpage}
 
-\noindent\begin{tabular}{@{}p{9.5cm}r@{}}
-Figure 1: Dataset Sentiment Distribution & 7 \\
-Figure 2: System Architecture of the Proposed Work & 11 \\
-Figure 3: Data Preprocessing and Training Workflow & 12 \\
-\bottomrule
-\end{tabular}
+% ==================== PAGE 7 ====================
+\begin{reportpage}
+\input{abl1/graphics/page07.tex}
+\Image{52.32}{26.88}{506.64}{4.56}{abl1/images/img04.png}
+\Image{52.32}{768.96}{506.64}{4.56}{abl1/images/img05.png}
+\TextLine{455.52}{735.48}{29.94}{11.02}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 7}}
+\TextLine{56}{57.6}{500}{13.53}{\centering\textbf{LIMITATIONS OF EXISTING WORKS}}
+\TextLine{110.52}{76.68}{8.98}{11.98}{1.}
+\TextLine{127.32}{76.68}{355}{11.98}{\textbf{Monolingual Bias in Existing Tools}}
+\TextLine{144.36}{92.4}{9.98}{11.98}{a)}
+\TextLine{161.16}{92.4}{355}{11.98}{Most sentiment systems are trained and evaluated mainly on English}
+\TextLine{161.16}{106.8}{355}{11.98}{or a single Indian language text.}
+\TextLine{144.36}{123.24}{9.98}{11.98}{b)}
+\TextLine{161.16}{123.24}{355}{11.98}{They fail on Kannada-English code-mixed sentences where polarity}
+\TextLine{161.16}{137.64}{355}{11.98}{words appear in both languages and scripts.}
+\TextLine{110.52}{156.96}{8.98}{11.98}{2.}
+\TextLine{127.32}{156.96}{355}{11.98}{\textbf{Script and Transliteration Variation}}
+\TextLine{144.36}{172.68}{9.98}{11.98}{a)}
+\TextLine{161.16}{172.68}{355}{11.98}{Romanized Kannada has no standard spelling, so the same word}
+\TextLine{161.16}{187.08}{355}{11.98}{appears in many written forms.}
+\TextLine{144.36}{203.52}{9.98}{11.98}{b)}
+\TextLine{161.16}{203.52}{355}{11.98}{Word-only features fragment across variants such as chennagide,}
+\TextLine{161.16}{217.92}{355}{11.98}{chennagidhe and chennaagide.}
+\TextLine{110.52}{237.24}{8.98}{11.98}{3.}
+\TextLine{127.32}{237.24}{355}{11.98}{\textbf{Weak Handling of Negation}}
+\TextLine{144.36}{252.96}{9.98}{11.98}{a)}
+\TextLine{161.16}{252.96}{355}{11.98}{Stopword removal in many pipelines deletes words such as not,}
+\TextLine{161.16}{267.36}{355}{11.98}{illa, beda and chennagilla.}
+\TextLine{144.36}{283.8}{9.98}{11.98}{b)}
+\TextLine{161.16}{283.8}{355}{11.98}{Deleting a negation reverses polarity, for example in the sentence}
+\TextLine{161.16}{298.2}{355}{11.98}{the movie was not good.}
+\TextLine{110.52}{317.52}{8.98}{11.98}{4.}
+\TextLine{127.32}{317.52}{355}{11.98}{\textbf{High Compute and Cost Requirements}}
+\TextLine{144.36}{333.24}{9.98}{11.98}{a)}
+\TextLine{161.16}{333.24}{355}{11.98}{Transformer models need GPU hardware and very large pre-training}
+\TextLine{161.16}{347.64}{355}{11.98}{corpora for good results.}
+\TextLine{144.36}{364.08}{9.98}{11.98}{b)}
+\TextLine{161.16}{364.08}{355}{11.98}{Paid cloud APIs need API keys, internet access and recurring cost,}
+\TextLine{161.16}{378.48}{355}{11.98}{limiting college use.}
+\TextLine{110.52}{397.92}{8.98}{11.98}{5.}
+\TextLine{127.32}{397.92}{355}{11.98}{\textbf{Dataset Scarcity and Imbalance}}
+\TextLine{144.36}{413.64}{9.98}{11.98}{a)}
+\TextLine{161.16}{413.64}{355}{11.98}{Public Kannada-English code-mixed sentiment corpora are scarce and}
+\TextLine{161.16}{428.04}{355}{11.98}{often class-imbalanced.}
+\TextLine{144.36}{444.48}{9.98}{11.98}{b)}
+\TextLine{161.16}{444.48}{355}{11.98}{Benchmarking is difficult; for example DravidianCodeMix provides}
+\TextLine{161.16}{458.88}{355}{11.98}{Kannada offensive data, not sentiment labels.}
+\TextLine{110.52}{478.2}{8.98}{11.98}{6.}
+\TextLine{127.32}{478.2}{355}{11.98}{\textbf{Difficulty in Probability Estimation}}
+\TextLine{144.36}{493.92}{9.98}{11.98}{a)}
+\TextLine{161.16}{493.92}{355}{11.98}{Linear SVM margins are not calibrated probabilities, so confidence}
+\TextLine{161.16}{508.32}{355}{11.98}{cannot be reported directly.}
+\TextLine{144.36}{524.76}{9.98}{11.98}{b)}
+\TextLine{161.16}{524.76}{355}{11.98}{Additional calibration is needed before a confidence score can be}
+\TextLine{161.16}{539.16}{355}{11.98}{shown to users.}
+\TextLine{110.52}{558.48}{8.98}{11.98}{7.}
+\TextLine{127.32}{558.48}{355}{11.98}{\textbf{Limited Deployment Accessibility}}
+\TextLine{144.36}{574.2}{9.98}{11.98}{a)}
+\TextLine{161.16}{574.2}{355}{11.98}{Research prototypes often lack a usable interface for students and}
+\TextLine{161.16}{588.6}{355}{11.98}{non-technical users.}
+\TextLine{144.36}{605.04}{9.98}{11.98}{b)}
+\TextLine{161.16}{605.04}{355}{11.98}{Without live and batch tools, results cannot be checked easily on}
+\TextLine{161.16}{619.44}{355}{11.98}{real feedback text.}
+\TextLine{110.52}{638.76}{8.98}{11.98}{8.}
+\TextLine{127.32}{638.76}{355}{11.98}{\textbf{Evaluation and Generalisation Gaps}}
+\TextLine{144.36}{654.48}{9.98}{11.98}{a)}
+\TextLine{161.16}{654.48}{355}{11.98}{Some systems report accuracy on tuning data, which overstates}
+\TextLine{161.16}{668.88}{355}{11.98}{real-world performance.}
+\TextLine{144.36}{685.32}{9.98}{11.98}{b)}
+\TextLine{161.16}{685.32}{355}{11.98}{Small or imbalanced corpora also make model comparison and}
+\TextLine{161.16}{699.72}{355}{11.98}{generalisation unreliable.}
+\end{reportpage}
 
-\vfill
-\begin{center}
-\small\itshape Note: Page numbers refer to the printed page numbering of this report.
-All experimental graphs, screenshots and numerical results in this report are
-produced by executing the actual project implementation.
-\end{center}
-\clearpage
+% ==================== PAGE 8 ====================
+\begin{reportpage}
+\input{abl1/graphics/page08.tex}
+\Image{52.32}{26.88}{506.64}{4.56}{abl1/images/img04.png}
+\Image{52.32}{768.96}{506.64}{4.56}{abl1/images/img05.png}
+\TextLine{455.52}{735.48}{29.94}{11.02}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 8}}
+\TextLine{56}{57.6}{500}{13.53}{\centering\textbf{NOVELTY OF THE PROPOSED WORK}}
+\TextLine{110.52}{76.68}{8.98}{11.98}{1.}
+\TextLine{127.32}{76.68}{355}{11.98}{\textbf{Unified Kannada Script Handling}}
+\TextLine{144.36}{92.4}{9.98}{11.98}{a)}
+\TextLine{161.16}{92.4}{355}{11.98}{One preprocessing pipeline preserves Kannada Unicode while}
+\TextLine{161.16}{106.8}{355}{11.98}{lower-casing English text only.}
+\TextLine{144.36}{123.24}{9.98}{11.98}{b)}
+\TextLine{161.16}{123.24}{355}{11.98}{Kannada script, Romanized Kannada, English and code-mixed input}
+\TextLine{161.16}{137.64}{355}{11.98}{all pass through one model.}
+\TextLine{110.52}{156.96}{8.98}{11.98}{2.}
+\TextLine{127.32}{156.96}{355}{11.98}{\textbf{Explicit Negation Preservation}}
+\TextLine{144.36}{172.68}{9.98}{11.98}{a)}
+\TextLine{161.16}{172.68}{355}{11.98}{Sentiment-bearing negations not, illa, beda and chennagilla are}
+\TextLine{161.16}{187.08}{355}{11.98}{protected from stopword removal.}
+\TextLine{144.36}{203.52}{9.98}{11.98}{b)}
+\TextLine{161.16}{203.52}{355}{11.98}{This prevents a common polarity-reversal failure identified in}
+\TextLine{161.16}{217.92}{355}{11.98}{existing pipelines.}
+\TextLine{110.52}{237.24}{8.98}{11.98}{3.}
+\TextLine{127.32}{237.24}{355}{11.98}{\textbf{Combined Word and Character TF-IDF}}
+\TextLine{144.36}{252.96}{9.98}{11.98}{a)}
+\TextLine{161.16}{252.96}{355}{11.98}{Word unigrams and bigrams are fused with character 2-5 grams using}
+\TextLine{161.16}{267.36}{355}{11.98}{FeatureUnion.}
+\TextLine{144.36}{283.8}{9.98}{11.98}{b)}
+\TextLine{161.16}{283.8}{355}{11.98}{Transliteration variants share sub-word features, improving}
+\TextLine{161.16}{298.2}{355}{11.98}{robustness to spelling variation.}
+\TextLine{110.52}{317.52}{8.98}{11.98}{4.}
+\TextLine{127.32}{317.52}{355}{11.98}{\textbf{Calibrated SVM with Confidence Scores}}
+\TextLine{144.36}{333.24}{9.98}{11.98}{a)}
+\TextLine{161.16}{333.24}{355}{11.98}{Linear SVM is wrapped in CalibratedClassifierCV to give usable}
+\TextLine{161.16}{347.64}{355}{11.98}{probability estimates.}
+\TextLine{144.36}{364.08}{9.98}{11.98}{b)}
+\TextLine{161.16}{364.08}{355}{11.98}{The strongest margin model can therefore display prediction}
+\TextLine{161.16}{378.48}{355}{11.98}{confidence like other classifiers.}
+\TextLine{110.52}{397.92}{8.98}{11.98}{5.}
+\TextLine{127.32}{397.92}{355}{11.98}{\textbf{Leakage-Free Pipeline Methodology}}
+\TextLine{144.36}{413.64}{9.98}{11.98}{a)}
+\TextLine{161.16}{413.64}{355}{11.98}{TF-IDF statistics are fitted only on training data inside}
+\TextLine{161.16}{428.04}{355}{11.98}{scikit-learn pipelines.}
+\TextLine{144.36}{444.48}{9.98}{11.98}{b)}
+\TextLine{161.16}{444.48}{355}{11.98}{The best model is selected by validation macro F1, never by test}
+\TextLine{161.16}{458.88}{355}{11.98}{performance.}
+\TextLine{110.52}{478.2}{8.98}{11.98}{6.}
+\TextLine{127.32}{478.2}{355}{11.98}{\textbf{Zero-Cost CPU-Only Delivery}}
+\TextLine{144.36}{493.92}{9.98}{11.98}{a)}
+\TextLine{161.16}{493.92}{355}{11.98}{The complete system runs locally with scikit-learn and Streamlit}
+\TextLine{161.16}{508.32}{355}{11.98}{on any modern CPU.}
+\TextLine{144.36}{524.76}{9.98}{11.98}{b)}
+\TextLine{161.16}{524.76}{355}{11.98}{No paid API, API key, GPU or external large language model is}
+\TextLine{161.16}{539.16}{355}{11.98}{required at any stage.}
+\TextLine{110.52}{558.48}{8.98}{11.98}{7.}
+\TextLine{127.32}{558.48}{355}{11.98}{\textbf{Working Live and Batch Prototype}}
+\TextLine{144.36}{574.2}{9.98}{11.98}{a)}
+\TextLine{161.16}{574.2}{355}{11.98}{The Streamlit dashboard supports live sentence analysis and batch}
+\TextLine{161.16}{588.6}{355}{11.98}{CSV/TSV analysis.}
+\TextLine{144.36}{605.04}{9.98}{11.98}{b)}
+\TextLine{161.16}{605.04}{355}{11.98}{Predictions can be downloaded, and a model-performance page shows}
+\TextLine{161.16}{619.44}{355}{11.98}{verified metrics.}
+\TextLine{110.52}{638.76}{8.98}{11.98}{8.}
+\TextLine{127.32}{638.76}{355}{11.98}{\textbf{Genuine Held-Out Evaluation}}
+\TextLine{144.36}{654.48}{9.98}{11.98}{a)}
+\TextLine{161.16}{654.48}{355}{11.98}{Accuracy is measured on an independent manually labelled test set}
+\TextLine{161.16}{668.88}{355}{11.98}{of 43 sentences.}
+\TextLine{144.36}{685.32}{9.98}{11.98}{b)}
+\TextLine{161.16}{685.32}{355}{11.98}{This gives an honest 65.1 percent accuracy estimate instead of a}
+\TextLine{161.16}{699.72}{355}{11.98}{training score.}
+\end{reportpage}
 
-% ===================== PAGE 3 : ABSTRACT =====================
-\section*{Abstract}
-\addcontentsline{toc}{section}{Abstract}
+% ==================== PAGE 9 ====================
+\begin{reportpage}
+\input{abl1/graphics/page09.tex}
+\Image{52.32}{26.88}{506.64}{4.56}{abl1/images/img04.png}
+\Image{52.32}{768.96}{506.64}{4.56}{abl1/images/img05.png}
+\TextLine{455.52}{735.48}{29.94}{11.02}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 9}}
+\TextLine{56}{57.6}{500}{13.53}{\centering\textbf{PROBLEM STATEMENT}}
+\TextLine{94.08}{79.68}{422}{11.98}{Social-media comments, product reviews, app feedback and chat messages from}
+\TextLine{94.08}{96.96}{422}{11.98}{Karnataka are very often written in a mixture of Kannada and English. A}
+\TextLine{94.08}{114.24}{422}{11.98}{typical comment may be in Kannada script, in Romanized Kannada, in English, or}
+\TextLine{94.08}{131.52}{422}{11.98}{in any combination within one sentence. Organisations, researchers and}
+\TextLine{94.08}{148.8}{422}{11.98}{students who wish to understand public opinion from such text need a tool that}
+\TextLine{94.08}{166.08}{422}{11.98}{can read all these forms and report whether the opinion is positive, negative}
+\TextLine{94.08}{183.36}{422}{11.98}{or neutral.}
+\TextLine{94.08}{211.68}{422}{11.98}{The problem is technically hard for four reasons. First, code-switching means}
+\TextLine{94.08}{228.96}{422}{11.98}{the sentiment-bearing word may appear in either language, as in super guru or}
+\TextLine{94.08}{246.24}{422}{11.98}{service chennagilla. Second, Romanized Kannada has no standard spelling, so}
+\TextLine{94.08}{263.52}{422}{11.98}{the same word appears as chennagide, chennagidhe or chennaagide. Third, two}
+\TextLine{94.08}{280.8}{422}{11.98}{scripts co-occur, Kannada Unicode and the Latin alphabet, so a pipeline that}
+\TextLine{94.08}{298.08}{422}{11.98}{strips non-English characters destroys the signal. Fourth, negation reverses}
+\TextLine{94.08}{315.36}{422}{11.98}{polarity: not, illa, beda and chennagilla must be retained, yet standard}
+\TextLine{94.08}{332.64}{422}{11.98}{stopword lists remove them.}
+\TextLine{94.08}{360.96}{422}{11.98}{Existing solutions are inadequate. Cloud sentiment APIs are paid, require API}
+\TextLine{94.08}{378.24}{422}{11.98}{keys and internet access, and are optimised for English. Large transformer}
+\TextLine{94.08}{395.52}{422}{11.98}{models need GPU hardware and pre-training resources that are unrealistic for a}
+\TextLine{94.08}{412.8}{422}{11.98}{zero-cost college micro-project. Monolingual Indic models generally accept}
+\TextLine{94.08}{430.08}{422}{11.98}{only one script and do not address Romanized code-mixing.}
+\TextLine{94.08}{458.4}{422}{11.98}{This project therefore builds a zero-cost, CPU-only NLP system that accepts}
+\TextLine{94.08}{475.68}{422}{11.98}{Kannada Unicode, Romanized Kannada, English and Kannada-English code-mixed}
+\TextLine{94.08}{492.96}{422}{11.98}{sentences, preprocesses them without destroying sentiment cues, represents}
+\TextLine{94.08}{510.24}{422}{11.98}{them with word- and character-level TF-IDF, classifies them with models}
+\TextLine{94.08}{527.52}{422}{11.98}{selected by macro F1, and presents predictions with confidence through an}
+\TextLine{94.08}{544.8}{422}{11.98}{accessible web dashboard, while reporting genuine accuracy measured on a}
+\TextLine{94.08}{562.08}{422}{11.98}{held-out labelled test set.}
+\end{reportpage}
 
-Sentiment analysis is a core task in Natural Language Processing (NLP) that
-determines the opinion polarity expressed in text. In multilingual societies
-such as Karnataka, people routinely communicate in **code-mixed** text, where
-Kannada (in Kannada script or in Romanized form) and English are combined
-within a single sentence, for example ``\textit{Movie tumba chennagide}'' or
-``\textit{Service chennagilla, waste of money}''. Predicting sentiment from
-such text is difficult because of code-switching, transliteration-variation in
-Romanized Kannada, mixed scripts, and negation words such as \textit{not},
-\textit{illa}, \textit{beda} and \textit{chennagilla} that reverse polarity.
-Most existing sentiment tools are trained mainly on monolingual English and
-perform poorly on Kannada--English code-mixed input.
+% ==================== PAGE 10 ====================
+\begin{reportpage}
+\input{abl1/graphics/page10.tex}
+\Image{52.32}{26.88}{506.64}{4.56}{abl1/images/img04.png}
+\Image{52.32}{768.96}{506.64}{4.56}{abl1/images/img05.png}
+\TextLine{455.52}{735.48}{35.34}{11.02}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 10}}
+\TextLine{56}{57.6}{500}{13.53}{\centering\textbf{OBJECTIVES}}
+\TextLine{110.4}{83.64}{17}{11.98}{1.}
+\TextLine{127.44}{83.64}{388}{11.98}{To build an NLP system that classifies Kannada, English and}
+\TextLine{127.44}{100.2}{388}{11.98}{Kannada-English code-mixed sentences as Positive, Negative or Neutral.}
+\TextLine{110.4}{128.76}{17}{11.98}{2.}
+\TextLine{127.44}{128.76}{388}{11.98}{To accept Kannada Unicode script, Romanized Kannada and English input}
+\TextLine{127.44}{145.32}{388}{11.98}{through a single pipeline that preserves the Kannada script.}
+\TextLine{110.4}{173.88}{17}{11.98}{3.}
+\TextLine{127.44}{173.88}{388}{11.98}{To implement Unicode NFC normalization, URL and HTML removal, emoji}
+\TextLine{127.44}{190.44}{388}{11.98}{handling and English lower-casing in preprocessing.}
+\TextLine{110.4}{219.0}{17}{11.98}{4.}
+\TextLine{127.44}{219.0}{388}{11.98}{To preserve negation words such as not, illa, beda and chennagilla so}
+\TextLine{127.44}{235.56}{388}{11.98}{that polarity is not reversed.}
+\TextLine{110.4}{264.12}{17}{11.98}{5.}
+\TextLine{127.44}{264.12}{388}{11.98}{To extract word-level and character-level TF-IDF features and combine}
+\TextLine{127.44}{280.68}{388}{11.98}{them for code-mixed text.}
+\TextLine{110.4}{309.24}{17}{11.98}{6.}
+\TextLine{127.44}{309.24}{388}{11.98}{To train Logistic Regression, Multinomial Naive Bayes and calibrated}
+\TextLine{127.44}{325.8}{388}{11.98}{Linear SVM in leakage-free pipelines.}
+\TextLine{110.4}{354.36}{17}{11.98}{7.}
+\TextLine{127.44}{354.36}{388}{11.98}{To use a stratified 80:20 split with random\_state=42 and select the best}
+\TextLine{127.44}{370.92}{388}{11.98}{model by validation macro F1.}
+\TextLine{110.4}{399.48}{17}{11.98}{8.}
+\TextLine{127.44}{399.48}{388}{11.98}{To save the selected pipeline with Joblib so that serving uses exactly}
+\TextLine{127.44}{416.04}{388}{11.98}{the training representation.}
+\TextLine{110.4}{444.6}{17}{11.98}{9.}
+\TextLine{127.44}{444.6}{388}{11.98}{To measure genuine accuracy, precision, recall and F1 on a held-out}
+\TextLine{127.44}{461.16}{388}{11.98}{labelled test set with graphs.}
+\TextLine{110.4}{489.72}{17}{11.98}{10.}
+\TextLine{127.44}{489.72}{388}{11.98}{To provide live single-sentence analysis with confidence through an}
+\TextLine{127.44}{506.28}{388}{11.98}{accessible Streamlit dashboard.}
+\TextLine{110.4}{534.84}{17}{11.98}{11.}
+\TextLine{127.44}{534.84}{388}{11.98}{To support batch CSV/TSV analysis with downloadable prediction results}
+\TextLine{127.44}{551.4}{388}{11.98}{for feedback datasets.}
+\TextLine{110.4}{579.96}{17}{11.98}{12.}
+\TextLine{127.44}{579.96}{388}{11.98}{To deliver a zero-cost CPU-only system needing no paid API, API key or}
+\TextLine{127.44}{596.52}{388}{11.98}{external language model.}
+\end{reportpage}
 
-This project develops an NLP-based system that accepts Kannada Unicode,
-Romanized Kannada, English and code-mixed sentences and classifies them as
-\textbf{Positive}, \textbf{Negative} or \textbf{Neutral}. Text is first
-preprocessed (Unicode NFC normalization, URL and HTML removal, whitespace
-normalization, English lower-casing while preserving the Kannada script,
-emoji handling, repeated-character normalization and negation preservation).
-Features are extracted with TF-IDF at the word level (unigrams and bigrams)
-and at the character level (character $n$-grams), and the two representations
-are combined. Three scikit-learn classifiers---Logistic Regression, Multinomial
-Naive Bayes and a calibrated Linear Support Vector Machine---are trained inside
-pipelines (to prevent data leakage) on a stratified 80:20 split with
-\texttt{random\_state=42}; the best model is selected by validation macro
-F1-score and stored with Joblib. A Streamlit dashboard provides live
-single-sentence analysis and batch CSV/TSV analysis.
+% ==================== PAGE 11 ====================
+\begin{reportpage}
+\input{abl1/graphics/page11.tex}
+\Image{52.32}{26.88}{506.64}{4.56}{abl1/images/img04.png}
+\Image{52.32}{768.96}{506.64}{4.56}{abl1/images/img05.png}
+\TextLine{455.52}{735.48}{35.34}{11.02}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 11}}
+\TextLine{56}{57.6}{500}{13.53}{\centering\textbf{PROPOSED DESIGN}}
+\TextLine{94.08}{76.68}{422}{11.98}{The proposed system is organized as eight logical layers. Each layer receives}
+\TextLine{94.08}{91.32}{422}{11.98}{the output of the previous one, so that a raw code-mixed sentence flows}
+\TextLine{94.08}{105.96}{422}{11.98}{through preprocessing, feature extraction, classification, evaluation and}
+\TextLine{94.08}{120.6}{422}{11.98}{presentation.}
+\TextLine{110.52}{126.84}{8.98}{11.98}{1.}
+\TextLine{127.32}{126.84}{355}{11.98}{\textbf{Text Preprocessing Layer}}
+\TextLine{144.36}{142.56}{9.98}{11.98}{a)}
+\TextLine{161.16}{142.56}{355}{11.98}{Unicode NFC normalization with URL and HTML removal keeps the}
+\TextLine{161.16}{156.96}{355}{11.98}{Kannada script intact.}
+\TextLine{144.36}{173.4}{9.98}{11.98}{b)}
+\TextLine{161.16}{173.4}{355}{11.98}{Emojis become tokens, English is lower-cased, repeated characters}
+\TextLine{161.16}{187.8}{355}{11.98}{and whitespace are normalized, and negations are retained.}
+\TextLine{110.52}{222.48}{8.98}{11.98}{2.}
+\TextLine{127.32}{222.48}{355}{11.98}{\textbf{Feature Extraction Layer}}
+\TextLine{144.36}{238.2}{9.98}{11.98}{a)}
+\TextLine{161.16}{238.2}{355}{11.98}{Word TF-IDF uses unigrams and bigrams to capture whole sentiment}
+\TextLine{161.16}{252.6}{355}{11.98}{words.}
+\TextLine{144.36}{269.04}{9.98}{11.98}{b)}
+\TextLine{161.16}{269.04}{355}{11.98}{Character TF-IDF (character 2-5 grams) captures sub-word patterns}
+\TextLine{161.16}{283.44}{355}{11.98}{across transliteration variants; FeatureUnion fuses both.}
+\TextLine{110.52}{303.72}{8.98}{11.98}{3.}
+\TextLine{127.32}{303.72}{355}{11.98}{\textbf{Model Training Layer}}
+\TextLine{144.36}{319.44}{9.98}{11.98}{a)}
+\TextLine{161.16}{319.44}{355}{11.98}{Logistic Regression, Multinomial Naive Bayes and calibrated Linear}
+\TextLine{161.16}{333.84}{355}{11.98}{SVM are trained inside pipelines.}
+\TextLine{144.36}{350.28}{9.98}{11.98}{b)}
+\TextLine{161.16}{350.28}{355}{11.98}{A stratified 80:20 split with random\_state=42 is used, and macro}
+\TextLine{161.16}{364.68}{355}{11.98}{F1 selects the best model.}
+\TextLine{110.52}{385.08}{8.98}{11.98}{4.}
+\TextLine{127.32}{385.08}{355}{11.98}{\textbf{Prediction Layer}}
+\TextLine{144.36}{400.8}{9.98}{11.98}{a)}
+\TextLine{161.16}{400.8}{355}{11.98}{The Joblib-saved pipeline is loaded once and reused for every new}
+\TextLine{161.16}{415.2}{355}{11.98}{sentence.}
+\TextLine{144.36}{431.64}{9.98}{11.98}{b)}
+\TextLine{161.16}{431.64}{355}{11.98}{Calibrated probabilities provide a confidence score when the}
+\TextLine{161.16}{446.04}{355}{11.98}{classifier supports predict\_proba.}
+\TextLine{110.52}{466.32}{8.98}{11.98}{5.}
+\TextLine{127.32}{466.32}{355}{11.98}{\textbf{Evaluation Layer}}
+\TextLine{144.36}{482.04}{9.98}{11.98}{a)}
+\TextLine{161.16}{482.04}{355}{11.98}{The held-out manual test set of 43 sentences gives genuine}
+\TextLine{161.16}{496.44}{355}{11.98}{accuracy and F1 scores.}
+\TextLine{144.36}{512.88}{9.98}{11.98}{b)}
+\TextLine{161.16}{512.88}{355}{11.98}{Confusion matrices and metric graphs are generated from actual}
+\TextLine{161.16}{527.28}{355}{11.98}{predictions.}
+\TextLine{144.36}{543.72}{9.98}{11.98}{c)}
+\TextLine{161.16}{543.72}{355}{11.98}{Per-class results show Positive, Negative and Neutral behaviour}
+\TextLine{161.16}{558.12}{355}{11.98}{separately.}
+\TextLine{94.08}{590.0}{422}{11.98}{Together, these layers separate text normalization (preprocessing.py),}
+\TextLine{94.08}{606.56}{422}{11.98}{training (train.py), inference (predict.py), evaluation (evaluate.py) and}
+\TextLine{94.08}{623.12}{422}{11.98}{presentation (app.py) into independent modules.}
+\end{reportpage}
 
-The model is evaluated on a held-out manually labelled test set of 43
-sentences, achieving an accuracy of \textbf{65.1\%} and macro F1-score of
-\textbf{0.66}, with probability-based confidence whenever the classifier
-supports it. The solution is entirely CPU-based and zero-cost, requiring no
-paid API or external language model, and is suitable for analysing social-media
-comments and customer feedback written in Kannada--English code-mixed form.
-
-\noindent\textbf{Keywords:} Natural Language Processing; Sentiment Analysis;
-Code-Mixing; Kannada; TF-IDF; Naive Bayes; Logistic Regression; Support Vector
-Machine; Streamlit.
-
-\clearpage
-
-% ===================== PAGES 4--6 : LITERATURE SURVEY =====================
-\section{Literature Survey}
-
-The literature survey examines prior work on sentiment analysis for
-code-mixed Indian language text, classical feature representations, and
-machine-learning classifiers. Table~1 summarises twelve verified studies.
-Collectively they show that (i) code-mixed text is pervasive in Indian social
-media, (ii) character-level features improve robustness to transliteration and
-spelling variation, and (iii) classical TF-IDF classifiers remain competitive
-when labelled data and compute are limited.
-
-\footnotesize
-\begin{longtable}{@{}C{0.7cm} L{3.1cm} L{3.4cm} L{3.4cm} L{3.4cm}@{}}
-\caption{Summary of Literature Survey}\label{tab:lit}\\
-\toprule
-\textbf{Sl.} & \textbf{Paper (Authors, Year) \& Source} & \textbf{Methodology / Algorithm} &
-\textbf{Findings} & \textbf{Limitations \& Relevance} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{Sl.} & \textbf{Paper (Authors, Year) \& Source} & \textbf{Methodology / Algorithm} &
-\textbf{Findings} & \textbf{Limitations \& Relevance} \\
-\midrule
-\endhead
-1 & Sentiment Analysis for Code-Mixed Indian Languages
-    (Chakravarthi et al., 2020), ICON.
-    [1] &
-    TF-IDF with word and character $n$-grams; SVM and ensemble classifiers on
-    Hindi--English and other code-mixed corpora. &
-    Character $n$-grams improved robustness to spelling variation in
-    transliterated code-mixed text. &
-    Results are corpus-specific; no Kannada-focused evaluation.
-    Directly relevant: motivates combined word+character TF-IDF. \\
-2 & Language Modeling for Code-Mixing (Pratapa et al., 2018),
-    ICLR Workshop.
-    [2] &
-    Language-identification-based features and perplexity analysis of mixed
-    language text. &
-    Code-mixed LM is harder than monolingual LM; script mixing increases
-    perplexity significantly. &
-    Focuses on language modelling, not sentiment classification. \\
-3 & Estimating Code-Mixing (Rijhwani et al., 2017), EMNLP.
-    [3] &
-    Code-Mixing Index (CMI) and Switch-Point Fraction metrics. &
-    Proposed standard quantitative measures of code-mixing degree. &
-    Metrics only; does not address sentiment polarity. \\
-4 & BERT: Pre-training of Deep Bidirectional Transformers
-    (Devlin et al., 2019), NAACL-HLT.
-    [4] &
-    Masked-language-model pre-training and fine-tuning. &
-    Large gains on many NLP benchmarks including sentiment. &
-    Requires GPU-scale compute and large pre-training corpora;
-    impractical for zero-cost CPU academic deployment. \\
-5 & Attention Is All You Need (Vaswani et al., 2017), NeurIPS.
-    [5] &
-    Transformer self-attention architecture. &
-    Foundation of modern NLP models. &
-    Full transformer training is resource-intensive; not used here. \\
-6 & Distributed Representations of Words and Phrases (Mikolov et al.,
-    2013), arXiv.
-    [6] &
-    Word2Vec (skip-gram / CBOW) embeddings. &
-    Dense embeddings capture semantic similarity. &
-    Static embeddings can miss script and negation cues in short text. \\
-7 & Scikit-learn: Machine Learning in Python (Pedregosa et al., 2011),
-    JMLR.
-    [7] &
-    Unified Python ML library; pipelines, cross-validation, metrics. &
-    De-facto standard toolkit enabling leakage-free TF-IDF pipelines. &
-    Tooling library; directly used for all modelling in this project. \\
-8 & A Vector Space Model for Automatic Indexing (Salton et al., 1975),
-    CACM.
-    [8] &
-    TF-IDF term weighting in a vector-space model. &
-    Established TF-IDF as an effective sparse text representation. &
-    Classical IR method; combined here at word and character level. \\
-9 & A Statistical Interpretation of Term Specificity (Jones, 1972),
-    Journal of Documentation.
-    [9] &
-    Inverse document frequency (IDF) weighting. &
-    IDF down-weights frequent, non-discriminative terms. &
-    Theoretical grounding for the TF-IDF used in this project. \\
-10 & Natural Language Processing with Python (Bird, Klein \& Loper,
-     2009), O'Reilly.
-     [10] &
-     NLTK-based NLP pipeline design and tokenisation. &
-     Standard reference for tokenisation and preprocessing practice. &
-     English-centric examples; Kannada handling added in this work. \\
-11 & Speech and Language Processing (Jurafsky \& Martin, 2024),
-     Draft/Stanford.
-     [11] &
-     Comprehensive treatment of text classification and sentiment. &
-     Review of Naive Bayes, logistic regression and SVM for sentiment. &
-     General textbook; informs the three-model comparison here. \\
-12 & IndicSentiment Dataset (AI4Bharat, 2022), Hugging Face.
-     [12] &
-     Multilingual sentiment dataset for Indian languages including Kannada. &
-     Verified open-source Kannada sentiment labels used to study the task. &
-     Monolingual splits; code-mixed Kannada remains under-resourced. \\
-\bottomrule
-\end{longtable}
-\normalsize
-
-\noindent\textbf{Discussion.} The surveyed works converge on three
-conclusions. First, code-mixed Indian language text is the norm rather than the
-exception on social media, and its sentiment cannot be read reliably by
-monolingual English models. Second, character-level $n$-grams are consistently
-helpful because Romanized Kannada has inconsistent spelling (e.g.,
-\emph{chennagide / chennagidhe / chennaagide}). Third, when labelled data and
-compute are limited, well-regularised classical classifiers with TF-IDF remain
-strong, interpretable and reproducible [1, 7]. These findings directly motivate the design choices of
-the proposed system described in Section~7.
-
-\subsection{Critical Synthesis and Research Gaps}
-
-Synthesising the twelve studies highlights several gaps that shape the
-proposed design. \textbf{Script coverage} is the most immediate gap: most
-Indic sentiment resources are monolingual and provide either native-script or
-Roman text, but rarely both together with code-mixed examples
-[12]. A practical system must therefore accept
-Kannada Unicode and Romanized Kannada through one representation rather than
-two separate models. \textbf{Character-level modelling} is the second gap.
-Word2Vec-style embeddings [6] assume a fixed vocabulary
-and degrade under the spelling variation typical of Romanized Kannada, whereas
-character $n$-grams share statistics across variants; the literature on
-code-mixing confirms that sub-word units are essential when orthography is
-unstable [2]. \textbf{Negation} is the third gap.
-Classical TF-IDF pipelines frequently remove stopwords, which deletes exactly
-the tokens---\textit{not}, \textit{illa}, \textit{beda},
-\textit{chennagilla}---that flip polarity; none of the surveyed classical
-works reports explicit negation preservation for Kannada.
-
-A further observation concerns \textbf{evaluation honesty}. Several surveyed
-systems report accuracy on the same distribution used for tuning, which
-overstates real-world performance. Transformer models
-[4, 5] set high benchmarks but require
-GPU-scale resources and large pre-training corpora, placing them out of reach
-for many academic settings. The proposed work therefore adopts the
-leakage-free pipeline discipline of [7]---fit TF-IDF
-only on training data, select by macro F1---and reports accuracy on an
-independent, manually labelled test set. The vector-space foundation
-[8, 9] and the practical guidance of
-[10, 11] complete the methodological basis. Table~1
-thus serves not as a catalogue but as evidence for the design decisions
-implemented in this project.
-
-\clearpage
-
-% ===================== PAGE 7 : LIMITATIONS =====================
-\section{Limitations of the Existing Works}
-
-Analysis of the literature reveals the following limitations that the present
-work seeks to address:
-
-\begin{itemize}
-  \item \textbf{Monolingual bias.} Most sentiment systems are trained and
-  evaluated on English (or a single Indian language). They fail on
-  Kannada--English code-mixed sentences where polarity words appear in both
-  languages and in both Kannada script and Romanized form.
-  \item \textbf{Script and transliteration variation.} Romanized Kannada has
-  no standard spelling, so word-level features fragment across variants.
-  Word-only models therefore miss sentiment cues in informal text
-  [2].
-  \item \textbf{Negation handling.} Stopword removal in many pipelines deletes
-  words such as \textit{not}, \textit{illa}, \textit{beda} and
-  \textit{chennagilla}, reversing the predicted polarity
-  (e.g.\ ``the movie was \textbf{not} good'').
-  \item \textbf{Compute and cost.} Transformer models
-  [4, 5] achieve strong results but need
-  GPU hardware and large pre-training corpora, which are unavailable in a
-  zero-cost academic setting.
-  \item \textbf{Dataset scarcity and imbalance.} Public Kannada--English
-  code-mixed sentiment corpora are scarce and often imbalanced, making
-  reliable benchmarking difficult. The DravidianCodeMix repository, for
-  example, provides Kannada offensive-language data rather than a labelled
-  sentiment corpus [12].
-  \item \textbf{Probability estimation.} Linear SVM margins are not
-  calibrated probabilities, so confidence cannot be reported directly for
-  such models without additional calibration.
-  \item \textbf{Deployment accessibility.} Research prototypes frequently lack
-  a usable interface for non-technical users, limiting practical adoption in
-  classrooms, local businesses and citizen feedback analysis.
-\end{itemize}
-
-Figure~1 shows the class distribution of the labelling used for evaluation in
-this project, illustrating the mild imbalance that motivates macro-averaged
-metrics and balanced class weights.
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=0.55\textwidth]{abl1/graphics/dataset_distribution.png}
-  \caption{Dataset Sentiment Distribution}
-  \label{fig:dist}
-\end{figure}
-
-\clearpage
-
-% ===================== PAGE 8 : NOVELTY =====================
-\section{Novelty of the Proposed Work}
-
-The novelty of this work is practical and methodological rather than a claim
-of a fundamentally new algorithm. Its contributions are:
-
-\begin{enumerate}
-  \item \textbf{Unified Kannada handling.} A single preprocessing pipeline
-  preserves Kannada Unicode script while lower-casing English, keeping emojis
-  as tokens, and treating Romanized Kannada as first-class text, so one model
-  accepts Kannada script, Romanized Kannada, English and code-mixed input.
-  \item \textbf{Negation preservation.} Sentiment-bearing negations
-  (\textit{not}, \textit{illa}, \textit{beda}, \textit{chennagilla}) are
-  explicitly protected from stopword removal, addressing a common failure mode
-  identified in the literature.
-  \item \textbf{Combined word + character TF-IDF.} Word unigrams/bigrams are
-  fused with character $n$-grams (2--5) through a \texttt{FeatureUnion},
-  directly targeting transliteration and spelling variation.
-  \item \textbf{Calibrated SVM with probability estimates.} Linear SVM is
-  wrapped in \texttt{Calibrated\-ClassifierCV}, giving both the strongest macro
-  F1 and usable prediction confidence.
-  \item \textbf{Zero-cost, CPU-only delivery.} The complete system runs
-  locally with scikit-learn and Streamlit, with no paid API, GPU or external
-  language model.
-  \item \textbf{Working academic prototype.} Live and batch (CSV/TSV)
-  analysis, downloadable predictions, and a model-performance dashboard make
-  the research reproducible and demonstrable.
-\end{enumerate}
-
-\begin{table}[h]
-  \centering
-  \footnotesize
-  \caption{Comparison of Existing Approaches with the Proposed Work}
-  \label{tab:compare}
-  \begin{tabular}{@{}L{3.4cm} C{2.2cm} C{2.2cm} C{2.2cm} C{2.2cm}@{}}
-    \toprule
-    \textbf{Aspect} & \textbf{English-only tools} & \textbf{Transformer APIs} &
-    \textbf{Monolingual Indic models} & \textbf{Proposed work} \\
-    \midrule
-    Kannada Unicode & No & Partial & Yes & \textbf{Yes} \\
-    Romanized Kannada & No & Partial & No & \textbf{Yes} \\
-    Code-mixed input & No & Partial & No & \textbf{Yes} \\
-    Negation preservation & Rarely & Partial & Rarely & \textbf{Yes} \\
-    GPU required & No & Yes & Usually & \textbf{No} \\
-    Paid API/key & Often & Yes & No & \textbf{No} \\
-    Confidence score & Sometimes & Yes & Sometimes & \textbf{Yes} \\
-    Batch CSV analysis & Rarely & No & No & \textbf{Yes} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\clearpage
-
-% ===================== PAGE 9 : PROBLEM STATEMENT =====================
-\section{Problem Statement}
-
-Social-media comments, product reviews, app feedback and chat messages from
-Karnataka are very often written in a mixture of Kannada and English. A typical
-comment may be in Kannada script, in Romanized Kannada, in English, or in any
-combination within one sentence. Organisations, researchers and students who
-wish to understand public opinion from such text need a tool that can read all
-these forms and report whether the opinion is positive, negative or neutral.
-
-The problem is technically hard for four reasons. First, \textbf{code-switching}
-means the sentiment-bearing word may appear in either language
-(\emph{super} in ``super guru'', \emph{chennagilla} in ``service
-chennagilla''). Second, \textbf{Romanized Kannada has no standard spelling}, so
-the same word appears as \emph{chennagide}, \emph{chennagidhe} or
-\emph{chennaagide}. Third, \textbf{two scripts co-occur}---Kannada Unicode and
-the Latin alphabet---so a pipeline that strips non-English characters destroys
-the signal. Fourth, \textbf{negation reverses polarity}: \textit{not},
-\textit{illa}, \textit{beda} and \textit{chennagilla} must be retained, yet
-standard stopword lists remove them.
-
-Existing solutions are inadequate. Cloud sentiment APIs are paid, require API
-keys and internet access, and are optimised for English. Large transformer
-models need GPU hardware and pre-training resources that are unrealistic for a
-zero-cost college micro-project. Monolingual Indic models generally accept only
-one script and do not address Romanized code-mixing.
-
-The problem addressed by this project is therefore: \textit{to build a
-zero-cost, CPU-only NLP system that accepts Kannada Unicode, Romanized Kannada,
-English and Kannada--English code-mixed sentences; preprocesses them without
-destroying sentiment cues; represents them with word- and character-level TF-IDF;
-classifies them with classical machine-learning models selected by macro F1; and
-presents predictions with confidence through an accessible web dashboard, while
-reporting genuine accuracy measured on a held-out labelled test set.}
-
-The target users are students, researchers and small organisations in Karnataka
-who need to analyse Kannada--English feedback but cannot use paid services.
-The scope of the project covers three-way sentiment classification, single and
-batch prediction, model comparison, and performance visualisation.
-
-\clearpage
-
-% ===================== PAGE 10 : OBJECTIVES =====================
-\section{Objectives}
-
-The objectives of the project are as follows:
-
-\begin{enumerate}
-  \item To build an NLP system that classifies Kannada, English and
-  Kannada--English code-mixed sentences into Positive, Negative and Neutral
-  sentiment.
-  \item To support three input forms---Kannada Unicode script, Romanized
-  Kannada and English---within a single pipeline that preserves the Kannada
-  script during preprocessing.
-  \item To implement robust preprocessing: Unicode NFC normalization, URL and
-  HTML removal, whitespace normalization, English lower-casing, emoji handling,
-  repeated-character normalization, and preservation of negation words
-  (\textit{not}, \textit{illa}, \textit{beda}, \textit{chennagilla}).
-  \item To extract features with word-level TF-IDF (unigrams and bigrams),
-  character-level TF-IDF (character $n$-grams) and a combined word+character
-  representation, and compare their suitability for code-mixed text.
-  \item To train and compare Logistic Regression, Multinomial Naive Bayes and
-  a calibrated Linear SVM inside leakage-free scikit-learn pipelines using a
-  stratified 80:20 split with \texttt{random\_state=42}.
-  \item To select the best model by validation macro F1-score (not test
-  performance) and persist it with Joblib for deployment.
-  \item To calculate genuine accuracy, precision, recall and F1-score on a
-  held-out labelled test set and generate performance graphs and a confusion
-  matrix from actual predictions.
-  \item To provide an accessible Streamlit dashboard supporting live
-  single-sentence analysis with confidence, batch CSV/TSV analysis with
-  downloadable results, and a model-performance page.
-  \item To deliver the system as a zero-cost, CPU-only application requiring
-  no paid API, API key or external large language model, suitable for an
-  academic demonstration.
-\end{enumerate}
-
-\noindent All objectives listed above correspond to functionality implemented
-and evaluated in this project; items requiring larger labelled corpora or
-GPU-based transformer models are identified as future scope in ABL-2.
-
-\clearpage
-
-% ===================== PAGE 11 : PROPOSED DESIGN (ARCHITECTURE) =====================
-\section{Proposed Design}
-
-\subsection{System Architecture}
-
-The proposed system (Figure~\ref{fig:arch}) is organised as a modular pipeline.
-Raw text enters the \textbf{preprocessing module}, which normalizes Unicode,
-removes URLs and HTML, handles emojis, lower-cases English, collapses repeated
-characters and whitespace, and preserves negations and the Kannada script. The
-cleaned text is vectorised by TF-IDF feature extraction: a word-level vectoriser
-(unigrams + bigrams) is fused with a character-level vectoriser
-(character 2--5-grams) using scikit-learn's \texttt{FeatureUnion}, so that
-transliteration variants share sub-word features. The resulting sparse vector
-is classified by the best of three models---Logistic Regression, Multinomial
-Naive Bayes, or calibrated Linear SVM---selected by validation macro F1. The
-trained pipeline is serialised with Joblib and loaded by the Streamlit
-interface, which provides live analysis, batch CSV/TSV analysis and a
-model-performance dashboard.
-
-\begin{figure}[!htbp]
-  \centering
-  \resizebox{\textwidth}{!}{%
-  \begin{tikzpicture}[node distance=6mm and 7mm, font=\rmfamily\footnotesize]
-    \node[sitinput, text width=2.5cm] (u) {User Input\\Kannada / English / Code-Mixed};
-    \node[sitbox, text width=2.5cm, right=of u] (pre) {Preprocessing\\Unicode, URL/HTML, emoji, negation};
-    \node[sitbox, text width=2.5cm, right=of pre] (tf) {TF-IDF Features\\Word (1--2) + Char (2--5)};
-    \node[sitbox, text width=2.5cm, right=of tf] (clf) {Classifier\\LR / NB / Calibrated SVM};
-    \node[sitinput, text width=2.5cm, right=of clf] (out) {Sentiment\\+ Confidence};
-    \draw[sitarrow] (u) -- (pre);
-    \draw[sitarrow] (pre) -- (tf);
-    \draw[sitarrow] (tf) -- (clf);
-    \draw[sitarrow] (clf) -- (out);
-    \node[sitboxalt, text width=3.2cm, below=of tf] (train) {Training Pipeline\\Stratified 80:20, Macro-F1 Selection, Joblib};
-    \draw[sitarrow] (train) -- (tf);
-    \node[sitboxalt, text width=3.2cm, below=of clf] (eval) {Evaluation\\Accuracy, F1, Confusion Matrix};
-    \draw[sitarrow] (eval) -- (clf);
-  \end{tikzpicture}}
-  \caption{System Architecture of the Proposed Work}
-  \label{fig:arch}
-\end{figure}
-
-The design separates concerns cleanly: \texttt{preprocessing.py} owns text
-normalization, \texttt{train.py} owns model selection, \texttt{predict.py}
-loads the Joblib pipeline for inference, \texttt{evaluate.py} measures genuine
-accuracy on a held-out test set, and \texttt{app.py} presents five Streamlit
-pages (Home, Live Analysis, Batch Analysis, Model Performance, About).
-
-\clearpage
-
-% ===================== PAGE 12 : PROPOSED DESIGN CONTINUED =====================
-\subsection{Data Flow and Working Principle}
-
-Figure~\ref{fig:flow} summarises the preprocessing-to-prediction flow.
-During training, TF-IDF statistics are fitted \emph{only} on the training
-split inside a scikit-learn \texttt{Pipeline}, preventing data leakage. The
-classifier with the highest macro F1 on validation is retained. At inference,
-a new sentence follows the identical preprocessing and vectorisation path, so
-training and serving share exactly the same representation.
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{tikzpicture}[node distance=3mm, font=\rmfamily\footnotesize]
-    \node[sitinput] (a) {Raw Sentence};
-    \node[sitbox, below=of a] (b) {Unicode NFC Normalize\\+ HTML/URL Removal};
-    \node[sitbox, below=of b] (c) {Emoji Padding, English Lower-case\\Repeated-char + Whitespace Fix};
-    \node[sitbox, below=of c] (d) {Tokenization\\(Kannada preserved, negations kept)};
-    \node[sitbox, below=of d] (e) {Word TF-IDF (1--2) $\oplus$ Char TF-IDF (2--5)};
-    \node[sitbox, below=of e] (f) {Best Classifier (by Macro F1)};
-    \node[sitinput, below=of f] (g) {Positive / Negative / Neutral};
-    \draw[sitarrow] (a) -- (b);
-    \draw[sitarrow] (b) -- (c);
-    \draw[sitarrow] (c) -- (d);
-    \draw[sitarrow] (d) -- (e);
-    \draw[sitarrow] (e) -- (f);
-    \draw[sitarrow] (f) -- (g);
-  \end{tikzpicture}
-  \caption{Data Preprocessing and Training Workflow}
-  \label{fig:flow}
-\end{figure}
-
-\textbf{Working principle.} TF-IDF weights a term by its frequency in the
-sentence and rarity across the corpus, yielding a sparse vector [8, 9]. Word
-features capture whole sentiment words; character features capture sub-word
-patterns shared across transliteration variants. Logistic Regression learns a
-linear boundary, Multinomial Naive Bayes models class-conditional term
-distributions, and the calibrated Linear SVM gives a maximum-margin separator
-with sigmoid probabilities. Macro F1 over the shared representation gives a
-fair, leakage-free comparison.
-
-% ---------- Compact bibliography (kept within page limit) ----------
-\vspace{2pt}
-{\color{sitblue}\rule{\textwidth}{0.8pt}}
-\vspace{2pt}
-
-{\scriptsize
-\textbf{\color{sitblue}References}
-\vspace{2pt}
-
-\noindent[1] B.~R. Chakravarthi et al., ``Sentiment Analysis for Code-Mixed
-Indian Languages,'' \emph{ICON}, 2020.
-[2] A.~Pratapa et al., ``Language Modeling for Code-Mixing,'' \emph{ICLR
-Workshop}, 2018.
-[3] S.~Rijhwani et al., ``Estimating Code-Mixing,'' \emph{EMNLP}, 2017.
-[4] J.~Devlin et al., ``BERT,'' \emph{NAACL-HLT}, 2019.
-[5] A.~Vaswani et al., ``Attention Is All You Need,'' \emph{NeurIPS}, 2017.
-[6] T.~Mikolov et al., ``Distributed Representations of Words and Phrases,''
-\emph{arXiv:1310.4546}, 2013.
-[7] F.~Pedregosa et al., ``Scikit-learn,'' \emph{JMLR} 12:2825--2830, 2011.
-[8] G.~Salton, A.~Wong, C.-S. Yang, ``A Vector Space Model,'' \emph{CACM}
-18(11), 1975.
-[9] K.~S. Jones, ``A Statistical Interpretation of Term Specificity,''
-\emph{J. Documentation} 28(1), 1972.
-[10] S.~Bird, E.~Klein, E.~Loper, \emph{Natural Language Processing with
-Python}, O'Reilly, 2009.
-[11] D.~Jurafsky, J.~H.~Martin, \emph{Speech and Language Processing},
-Stanford, 2024.
-[12] AI4Bharat, \emph{IndicSentiment Dataset}, Hugging Face, 2022.
-}
+% ==================== PAGE 12 ====================
+\begin{reportpage}
+\input{abl1/graphics/page12.tex}
+\Image{52.32}{26.88}{506.64}{4.56}{abl1/images/img04.png}
+\Image{52.32}{768.96}{506.64}{4.56}{abl1/images/img05.png}
+\TextLine{455.52}{735.48}{35.34}{11.02}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 12}}
+\TextLine{110.52}{55.2}{8.98}{11.98}{6.}
+\TextLine{127.32}{55.2}{355}{11.98}{\textbf{User Interface Layer}}
+\TextLine{144.36}{70.92}{9.98}{11.98}{a)}
+\TextLine{161.16}{70.92}{355}{11.98}{A Streamlit dashboard provides Home, Live Analysis, Batch}
+\TextLine{161.16}{85.32}{355}{11.98}{Analysis, Model Performance and About pages.}
+\TextLine{144.36}{101.76}{9.98}{11.98}{b)}
+\TextLine{161.16}{101.76}{355}{11.98}{Original and preprocessed text are shown with the prediction so}
+\TextLine{161.16}{116.16}{355}{11.98}{users can verify processing.}
+\TextLine{110.52}{135.48}{8.98}{11.98}{7.}
+\TextLine{127.32}{135.48}{355}{11.98}{\textbf{Batch Analysis Layer}}
+\TextLine{144.36}{151.2}{9.98}{11.98}{a)}
+\TextLine{161.16}{151.2}{355}{11.98}{CSV or TSV files are uploaded, each row is classified, and}
+\TextLine{161.16}{165.6}{355}{11.98}{summaries are displayed.}
+\TextLine{144.36}{182.04}{9.98}{11.98}{b)}
+\TextLine{161.16}{182.04}{355}{11.98}{Prediction results can be downloaded for further analysis by}
+\TextLine{161.16}{196.44}{355}{11.98}{students and researchers.}
+\TextLine{110.52}{215.76}{8.98}{11.98}{8.}
+\TextLine{127.32}{215.76}{355}{11.98}{\textbf{Result Presentation Layer}}
+\TextLine{144.36}{231.48}{9.98}{11.98}{a)}
+\TextLine{161.16}{231.48}{355}{11.98}{Sentiment labels, confidence values and probability charts are}
+\TextLine{161.16}{245.88}{355}{11.98}{presented to the user.}
+\TextLine{144.36}{262.32}{9.98}{11.98}{b)}
+\TextLine{161.16}{262.32}{355}{11.98}{Model comparison tables and graphs make the verified performance}
+\TextLine{161.16}{276.72}{355}{11.98}{transparent.}
+\TextLine{94.08}{299.04}{422}{11.98}{\textbf{System Workflow: }Raw Sentence $\rightarrow$ Preprocessing $\rightarrow$ Word + Char TF-IDF $\rightarrow$}
+\TextLine{94.08}{313.68}{422}{11.98}{Classifier $\rightarrow$ Sentiment + Confidence $\rightarrow$ Streamlit Dashboard $\rightarrow$ Final Result}
+\TextLine{94.08}{328.44}{422}{11.98}{Publication.}
+\Image{66}{380}{480}{140}{abl1/images/img06.png}
+\TextLine{56}{540}{500}{11.98}{\centering Fig. 1: Architecture and Workflow of the Proposed Work}
+\TextLine{94.08}{575.0}{422}{11.98}{The diagram summarises the eight layers described above: preprocessing,}
+\TextLine{94.08}{591.56}{422}{11.98}{features, training, prediction, evaluation, interface, batch analysis and}
+\TextLine{94.08}{608.12}{422}{11.98}{presentation.}
+\end{reportpage}
 
 \end{document}

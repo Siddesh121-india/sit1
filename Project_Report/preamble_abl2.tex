@@ -1,0 +1,175 @@
+% preamble.tex -- Shared formatting for ABL-1 and ABL-2 reports
+% Siddaganga Institute of Technology, Tumakuru
+% US Letter (612 x 792 bp) academic report style.
+% The official SIT logo (SIT_Logo.png) sits beside this file and is used
+% on the cover page by \makecoverpage.
+% NOTE: Evalora_Template.zip was not present in this workspace (searched
+% all folders and git branches), so the layout below is a recreated
+% SIT-style template matching the specified structure. Replace this file
+% with the template's preamble.tex if exact borders/fonts are required.
+
+\usepackage[letterpaper,left=2.2cm,right=2.2cm,top=2.4cm,bottom=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% Standard font: Times New Roman equivalent for pdfLaTeX (URW Times via
+% mathptmx). Body, headings, covers and headers all render in Times.
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% ---------- Colours ----------
+\definecolor{sitblue}{HTML}{1F3864}
+\definecolor{sitaccent}{HTML}{2E75B6}
+\definecolor{sitlight}{HTML}{D9E2F3}
+\definecolor{darkgrey}{HTML}{333333}
+
+\hypersetup{colorlinks=true, linkcolor=sitblue, urlcolor=sitaccent,
+            citecolor=sitblue, pdfborder={0 0 0}}
+
+% ---------- Header / footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\rmfamily\textbf{Siddaganga Institute of Technology, Tumakuru}}
+\fancyhead[R]{\small\rmfamily\reptag}
+\fancyfoot[C]{\small\rmfamily Page \thepage}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ---------- Section styling ----------
+\titleformat{\section}{\normalfont\Large\bfseries\color{sitblue}}
+  {\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{sitblue}}
+  {\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}
+  {\thesubsubsection}{0.8em}{}
+
+\captionsetup{font=small, labelfont={bf,color=sitblue}, margin=5pt}
+\setlist[itemize]{leftmargin=*, itemsep=2pt, topsep=4pt}
+\setlist[enumerate]{leftmargin=*, itemsep=2pt, topsep=4pt}
+\setstretch{1.12}
+\setlength{\parskip}{4pt}
+
+% ---------- Table column types ----------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% ---------- Listings (pseudocode / code) ----------
+\lstdefinestyle{srclisting}{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{sitblue}\bfseries,
+  commentstyle=\color{gray},
+  stringstyle=\color{sitaccent},
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  rulecolor=\color{sitlight},
+  showstringspaces=false,
+  tabsize=4,
+}
+
+% ---------- Cover page macro ----------
+\newcommand{\reptag}{ABL Report}
+\newcommand{\setreporttag}[1]{\renewcommand{\reptag}{#1}}
+\newcommand{\authorslinesdata}{}
+\newcommand{\setauthorslines}[1]{\renewcommand{\authorslinesdata}{#1}}
+
+\newcommand{\makecoverpage}[2]{%
+  \thispagestyle{empty}%
+  \singlespacing
+  \begin{center}
+    \includegraphics[width=1.8cm]{SIT_Logo.png}\\[4pt]
+    {\rmfamily\bfseries\fontsize{16}{19}\selectfont\color{sitblue}
+      SIDDAGANGA INSTITUTE OF TECHNOLOGY}\\[2pt]
+    {\small (An Autonomous Institution under VTU, Belagavi)}\\[1pt]
+    {\small\itshape Approved by AICTE, New Delhi \textbar\ Affiliated to Visvesvaraya Technological University, Belagavi}\\[1pt]
+    {\small Tumakuru -- 572 103, Karnataka}\\[5pt]
+    {\rmfamily\bfseries\large
+      DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING}\\[3pt]
+    {\small Bachelor of Engineering in Artificial Intelligence and Data Science}
+  \end{center}
+
+  \vspace{4pt}
+  {\color{sitblue}\rule{\textwidth}{1.6pt}}
+  \vspace{2pt}
+  {\color{sitaccent}\rule{\textwidth}{0.6pt}}
+
+  \vspace{8pt}
+  \begin{center}
+    {\rmfamily\bfseries\fontsize{15}{18}\selectfont #1}\\[10pt]
+    {\rmfamily\bfseries\fontsize{16}{20}\selectfont\color{sitblue}
+      KANNADA--ENGLISH CODE-MIXED\\[3pt] SENTIMENT ANALYSIS USING\\[3pt] NATURAL LANGUAGE PROCESSING}\\[10pt]
+    {\large\rmfamily\itshape (A Micro-Project Report)}
+  \end{center}
+
+  \vspace{8pt}
+  \begin{center}
+    {\rmfamily\small Submitted in partial fulfilment of the requirements for the award of\\[2pt]
+    the degree of Bachelor of Engineering\\[2pt]
+    in \textbf{Artificial Intelligence and Data Science}}\\[5pt]
+    {\rmfamily\small of the}
+  \end{center}
+
+  \vspace{4pt}
+  \begin{center}
+    \begin{tabular}{@{}l@{\hspace{8pt}}l@{}}
+      \rmfamily\textbf{Submitted by:} & \rmfamily\authorslinesdata \\
+    \end{tabular}
+  \end{center}
+
+  \vspace{6pt}
+  \begin{center}
+    \begin{tabular}{@{}l@{\hspace{8pt}}l@{}}
+      \rmfamily\textbf{Under the guidance of:} &
+        \rmfamily \textbf{Dr. Sheela S}\\
+        & \rmfamily Assistant Professor\\
+        & \rmfamily Department of Computer Science and Engineering\\
+        & \rmfamily Siddaganga Institute of Technology, Tumakuru
+    \end{tabular}
+  \end{center}
+
+  \vfill
+  \begin{center}
+    {\color{sitblue}\rule{\textwidth}{0.6pt}}\\[3pt]
+    {\color{sitaccent}\rule{\textwidth}{1.6pt}}\\[6pt]
+    {\rmfamily\bfseries\small VII Semester \textbar\ Academic Year 2026--27 (Odd Semester)}\\[3pt]
+    {\rmfamily\small Subject: Natural Language Processing \quad\textbar\quad Subject Code: S7CII01}
+  \end{center}
+  \clearpage
+}
+
+% ---------- TikZ box styles for diagrams ----------
+\tikzset{
+  sitarrow/.style={-{Stealth[length=3mm]}, line width=0.9pt, color=sitblue},
+  sitbox/.style={rectangle, rounded corners=3pt, draw=sitblue, fill=sitlight!45,
+                 line width=0.9pt, align=center, font=\rmfamily\small,
+                 inner sep=5pt, minimum height=11mm},
+  sitboxalt/.style={rectangle, rounded corners=3pt, draw=sitblue, fill=white,
+                 line width=0.9pt, align=center, font=\rmfamily\small,
+                 inner sep=5pt, minimum height=11mm},
+  sitinput/.style={rectangle, rounded corners=3pt, draw=sitaccent, fill=sitaccent!12,
+                 line width=0.9pt, align=center, font=\rmfamily\small\bfseries,
+                 inner sep=5pt},
+}
