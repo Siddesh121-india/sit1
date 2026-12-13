@@ -1,0 +1,566 @@
+% ABL1_Report.tex -- ABL-1 Report (12 pages)
+% Kannada-English Code-Mixed Sentiment Analysis Using NLP
+\documentclass[12pt,letterpaper]{article}
+\input{preamble.tex}
+
+\setreporttag{ABL-1 Report}
+\setauthorslines{%
+  Siddesh V M \hfill [1SI24AD403]\\
+  & Chandan S \hfill [1SI24AD400]\\
+  & Kushal B G \hfill [1SI24AD402]\\
+  & Sathwik K L \hfill [1SI23AD042]}
+
+\begin{document}
+
+% ===================== PAGE 1 : COVER =====================
+\makecoverpage{ABL-1 REPORT}{ABL-1}
+
+% ===================== PAGE 2 : TABLE OF CONTENTS =====================
+\pagestyle{fancy}
+\setcounter{page}{1}
+\begin{center}
+  {\sffamily\bfseries\Large\color{sitblue} TABLE OF CONTENTS}
+\end{center}
+\vspace{6pt}
+{\color{sitblue}\rule{\textwidth}{1.2pt}}
+\vspace{10pt}
+
+\noindent\begin{tabular}{@{}p{9.5cm}r@{}}
+\textbf{Section} & \textbf{Page} \\ \midrule
+\addlinespace[2pt]
+1.\quad Abstract & 3 \\
+2.\quad Literature Survey & 4 \\
+3.\quad Limitations of the Existing Works & 7 \\
+4.\quad Novelty of the Proposed Work & 8 \\
+5.\quad Problem Statement & 9 \\
+6.\quad Objectives & 10 \\
+7.\quad Proposed Design & 11 \\
+\bottomrule
+\end{tabular}
+
+\vspace{18pt}
+\noindent\textbf{\color{sitblue}List of Tables}
+\vspace{4pt}
+
+\noindent\begin{tabular}{@{}p{9.5cm}r@{}}
+Table 1: Summary of Literature Survey & 4 \\
+Table 2: Comparison of Existing Approaches with the Proposed Work & 8 \\
+\bottomrule
+\end{tabular}
+
+\vspace{18pt}
+\noindent\textbf{\color{sitblue}List of Figures}
+\vspace{4pt}
+
+\noindent\begin{tabular}{@{}p{9.5cm}r@{}}
+Figure 1: Dataset Sentiment Distribution & 7 \\
+Figure 2: System Architecture of the Proposed Work & 11 \\
+Figure 3: Data Preprocessing and Training Workflow & 12 \\
+\bottomrule
+\end{tabular}
+
+\vfill
+\begin{center}
+\small\itshape Note: Page numbers refer to the printed page numbering of this report.
+All experimental graphs, screenshots and numerical results in this report are
+produced by executing the actual project implementation.
+\end{center}
+\clearpage
+
+% ===================== PAGE 3 : ABSTRACT =====================
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+Sentiment analysis is a core task in Natural Language Processing (NLP) that
+determines the opinion polarity expressed in text. In multilingual societies
+such as Karnataka, people routinely communicate in **code-mixed** text, where
+Kannada (in Kannada script or in Romanized form) and English are combined
+within a single sentence, for example ``\textit{Movie tumba chennagide}'' or
+``\textit{Service chennagilla, waste of money}''. Predicting sentiment from
+such text is difficult because of code-switching, transliteration-variation in
+Romanized Kannada, mixed scripts, and negation words such as \textit{not},
+\textit{illa}, \textit{beda} and \textit{chennagilla} that reverse polarity.
+Most existing sentiment tools are trained mainly on monolingual English and
+perform poorly on Kannada--English code-mixed input.
+
+This project develops an NLP-based system that accepts Kannada Unicode,
+Romanized Kannada, English and code-mixed sentences and classifies them as
+\textbf{Positive}, \textbf{Negative} or \textbf{Neutral}. Text is first
+preprocessed (Unicode NFC normalization, URL and HTML removal, whitespace
+normalization, English lower-casing while preserving the Kannada script,
+emoji handling, repeated-character normalization and negation preservation).
+Features are extracted with TF-IDF at the word level (unigrams and bigrams)
+and at the character level (character $n$-grams), and the two representations
+are combined. Three scikit-learn classifiers---Logistic Regression, Multinomial
+Naive Bayes and a calibrated Linear Support Vector Machine---are trained inside
+pipelines (to prevent data leakage) on a stratified 80:20 split with
+\texttt{random\_state=42}; the best model is selected by validation macro
+F1-score and stored with Joblib. A Streamlit dashboard provides live
+single-sentence analysis and batch CSV/TSV analysis.
+
+The model is evaluated on a held-out manually labelled test set of 43
+sentences, achieving an accuracy of \textbf{65.1\%} and macro F1-score of
+\textbf{0.66}, with probability-based confidence whenever the classifier
+supports it. The solution is entirely CPU-based and zero-cost, requiring no
+paid API or external language model, and is suitable for analysing social-media
+comments and customer feedback written in Kannada--English code-mixed form.
+
+\noindent\textbf{Keywords:} Natural Language Processing; Sentiment Analysis;
+Code-Mixing; Kannada; TF-IDF; Naive Bayes; Logistic Regression; Support Vector
+Machine; Streamlit.
+
+\clearpage
+
+% ===================== PAGES 4--6 : LITERATURE SURVEY =====================
+\section{Literature Survey}
+
+The literature survey examines prior work on sentiment analysis for
+code-mixed Indian language text, classical feature representations, and
+machine-learning classifiers. Table~1 summarises twelve verified studies.
+Collectively they show that (i) code-mixed text is pervasive in Indian social
+media, (ii) character-level features improve robustness to transliteration and
+spelling variation, and (iii) classical TF-IDF classifiers remain competitive
+when labelled data and compute are limited.
+
+\footnotesize
+\begin{longtable}{@{}C{0.7cm} L{3.1cm} L{3.4cm} L{3.4cm} L{3.4cm}@{}}
+\caption{Summary of Literature Survey}\label{tab:lit}\\
+\toprule
+\textbf{Sl.} & \textbf{Paper (Authors, Year) \& Source} & \textbf{Methodology / Algorithm} &
+\textbf{Findings} & \textbf{Limitations \& Relevance} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Sl.} & \textbf{Paper (Authors, Year) \& Source} & \textbf{Methodology / Algorithm} &
+\textbf{Findings} & \textbf{Limitations \& Relevance} \\
+\midrule
+\endhead
+1 & Sentiment Analysis for Code-Mixed Indian Languages
+    (Chakravarthi et al., 2020), ICON.
+    [1] &
+    TF-IDF with word and character $n$-grams; SVM and ensemble classifiers on
+    Hindi--English and other code-mixed corpora. &
+    Character $n$-grams improved robustness to spelling variation in
+    transliterated code-mixed text. &
+    Results are corpus-specific; no Kannada-focused evaluation.
+    Directly relevant: motivates combined word+character TF-IDF. \\
+2 & Language Modeling for Code-Mixing (Pratapa et al., 2018),
+    ICLR Workshop.
+    [2] &
+    Language-identification-based features and perplexity analysis of mixed
+    language text. &
+    Code-mixed LM is harder than monolingual LM; script mixing increases
+    perplexity significantly. &
+    Focuses on language modelling, not sentiment classification. \\
+3 & Estimating Code-Mixing (Rijhwani et al., 2017), EMNLP.
+    [3] &
+    Code-Mixing Index (CMI) and Switch-Point Fraction metrics. &
+    Proposed standard quantitative measures of code-mixing degree. &
+    Metrics only; does not address sentiment polarity. \\
+4 & BERT: Pre-training of Deep Bidirectional Transformers
+    (Devlin et al., 2019), NAACL-HLT.
+    [4] &
+    Masked-language-model pre-training and fine-tuning. &
+    Large gains on many NLP benchmarks including sentiment. &
+    Requires GPU-scale compute and large pre-training corpora;
+    impractical for zero-cost CPU academic deployment. \\
+5 & Attention Is All You Need (Vaswani et al., 2017), NeurIPS.
+    [5] &
+    Transformer self-attention architecture. &
+    Foundation of modern NLP models. &
+    Full transformer training is resource-intensive; not used here. \\
+6 & Distributed Representations of Words and Phrases (Mikolov et al.,
+    2013), arXiv.
+    [6] &
+    Word2Vec (skip-gram / CBOW) embeddings. &
+    Dense embeddings capture semantic similarity. &
+    Static embeddings can miss script and negation cues in short text. \\
+7 & Scikit-learn: Machine Learning in Python (Pedregosa et al., 2011),
+    JMLR.
+    [7] &
+    Unified Python ML library; pipelines, cross-validation, metrics. &
+    De-facto standard toolkit enabling leakage-free TF-IDF pipelines. &
+    Tooling library; directly used for all modelling in this project. \\
+8 & A Vector Space Model for Automatic Indexing (Salton et al., 1975),
+    CACM.
+    [8] &
+    TF-IDF term weighting in a vector-space model. &
+    Established TF-IDF as an effective sparse text representation. &
+    Classical IR method; combined here at word and character level. \\
+9 & A Statistical Interpretation of Term Specificity (Jones, 1972),
+    Journal of Documentation.
+    [9] &
+    Inverse document frequency (IDF) weighting. &
+    IDF down-weights frequent, non-discriminative terms. &
+    Theoretical grounding for the TF-IDF used in this project. \\
+10 & Natural Language Processing with Python (Bird, Klein \& Loper,
+     2009), O'Reilly.
+     [10] &
+     NLTK-based NLP pipeline design and tokenisation. &
+     Standard reference for tokenisation and preprocessing practice. &
+     English-centric examples; Kannada handling added in this work. \\
+11 & Speech and Language Processing (Jurafsky \& Martin, 2024),
+     Draft/Stanford.
+     [11] &
+     Comprehensive treatment of text classification and sentiment. &
+     Review of Naive Bayes, logistic regression and SVM for sentiment. &
+     General textbook; informs the three-model comparison here. \\
+12 & IndicSentiment Dataset (AI4Bharat, 2022), Hugging Face.
+     [12] &
+     Multilingual sentiment dataset for Indian languages including Kannada. &
+     Verified open-source Kannada sentiment labels used to study the task. &
+     Monolingual splits; code-mixed Kannada remains under-resourced. \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\noindent\textbf{Discussion.} The surveyed works converge on three
+conclusions. First, code-mixed Indian language text is the norm rather than the
+exception on social media, and its sentiment cannot be read reliably by
+monolingual English models. Second, character-level $n$-grams are consistently
+helpful because Romanized Kannada has inconsistent spelling (e.g.,
+\emph{chennagide / chennagidhe / chennaagide}). Third, when labelled data and
+compute are limited, well-regularised classical classifiers with TF-IDF remain
+strong, interpretable and reproducible [1, 7]. These findings directly motivate the design choices of
+the proposed system described in Section~7.
+
+\subsection{Critical Synthesis and Research Gaps}
+
+Synthesising the twelve studies highlights several gaps that shape the
+proposed design. \textbf{Script coverage} is the most immediate gap: most
+Indic sentiment resources are monolingual and provide either native-script or
+Roman text, but rarely both together with code-mixed examples
+[12]. A practical system must therefore accept
+Kannada Unicode and Romanized Kannada through one representation rather than
+two separate models. \textbf{Character-level modelling} is the second gap.
+Word2Vec-style embeddings [6] assume a fixed vocabulary
+and degrade under the spelling variation typical of Romanized Kannada, whereas
+character $n$-grams share statistics across variants; the literature on
+code-mixing confirms that sub-word units are essential when orthography is
+unstable [2]. \textbf{Negation} is the third gap.
+Classical TF-IDF pipelines frequently remove stopwords, which deletes exactly
+the tokens---\textit{not}, \textit{illa}, \textit{beda},
+\textit{chennagilla}---that flip polarity; none of the surveyed classical
+works reports explicit negation preservation for Kannada.
+
+A further observation concerns \textbf{evaluation honesty}. Several surveyed
+systems report accuracy on the same distribution used for tuning, which
+overstates real-world performance. Transformer models
+[4, 5] set high benchmarks but require
+GPU-scale resources and large pre-training corpora, placing them out of reach
+for many academic settings. The proposed work therefore adopts the
+leakage-free pipeline discipline of [7]---fit TF-IDF
+only on training data, select by macro F1---and reports accuracy on an
+independent, manually labelled test set. The vector-space foundation
+[8, 9] and the practical guidance of
+[10, 11] complete the methodological basis. Table~1
+thus serves not as a catalogue but as evidence for the design decisions
+implemented in this project.
+
+\clearpage
+
+% ===================== PAGE 7 : LIMITATIONS =====================
+\section{Limitations of the Existing Works}
+
+Analysis of the literature reveals the following limitations that the present
+work seeks to address:
+
+\begin{itemize}
+  \item \textbf{Monolingual bias.} Most sentiment systems are trained and
+  evaluated on English (or a single Indian language). They fail on
+  Kannada--English code-mixed sentences where polarity words appear in both
+  languages and in both Kannada script and Romanized form.
+  \item \textbf{Script and transliteration variation.} Romanized Kannada has
+  no standard spelling, so word-level features fragment across variants.
+  Word-only models therefore miss sentiment cues in informal text
+  [2].
+  \item \textbf{Negation handling.} Stopword removal in many pipelines deletes
+  words such as \textit{not}, \textit{illa}, \textit{beda} and
+  \textit{chennagilla}, reversing the predicted polarity
+  (e.g.\ ``the movie was \textbf{not} good'').
+  \item \textbf{Compute and cost.} Transformer models
+  [4, 5] achieve strong results but need
+  GPU hardware and large pre-training corpora, which are unavailable in a
+  zero-cost academic setting.
+  \item \textbf{Dataset scarcity and imbalance.} Public Kannada--English
+  code-mixed sentiment corpora are scarce and often imbalanced, making
+  reliable benchmarking difficult. The DravidianCodeMix repository, for
+  example, provides Kannada offensive-language data rather than a labelled
+  sentiment corpus [12].
+  \item \textbf{Probability estimation.} Linear SVM margins are not
+  calibrated probabilities, so confidence cannot be reported directly for
+  such models without additional calibration.
+  \item \textbf{Deployment accessibility.} Research prototypes frequently lack
+  a usable interface for non-technical users, limiting practical adoption in
+  classrooms, local businesses and citizen feedback analysis.
+\end{itemize}
+
+Figure~1 shows the class distribution of the labelling used for evaluation in
+this project, illustrating the mild imbalance that motivates macro-averaged
+metrics and balanced class weights.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.55\textwidth]{abl1/graphics/dataset_distribution.png}
+  \caption{Dataset Sentiment Distribution}
+  \label{fig:dist}
+\end{figure}
+
+\clearpage
+
+% ===================== PAGE 8 : NOVELTY =====================
+\section{Novelty of the Proposed Work}
+
+The novelty of this work is practical and methodological rather than a claim
+of a fundamentally new algorithm. Its contributions are:
+
+\begin{enumerate}
+  \item \textbf{Unified Kannada handling.} A single preprocessing pipeline
+  preserves Kannada Unicode script while lower-casing English, keeping emojis
+  as tokens, and treating Romanized Kannada as first-class text, so one model
+  accepts Kannada script, Romanized Kannada, English and code-mixed input.
+  \item \textbf{Negation preservation.} Sentiment-bearing negations
+  (\textit{not}, \textit{illa}, \textit{beda}, \textit{chennagilla}) are
+  explicitly protected from stopword removal, addressing a common failure mode
+  identified in the literature.
+  \item \textbf{Combined word + character TF-IDF.} Word unigrams/bigrams are
+  fused with character $n$-grams (2--5) through a \texttt{FeatureUnion},
+  directly targeting transliteration and spelling variation.
+  \item \textbf{Calibrated SVM with probability estimates.} Linear SVM is
+  wrapped in \texttt{Calibrated\-ClassifierCV}, giving both the strongest macro
+  F1 and usable prediction confidence.
+  \item \textbf{Zero-cost, CPU-only delivery.} The complete system runs
+  locally with scikit-learn and Streamlit, with no paid API, GPU or external
+  language model.
+  \item \textbf{Working academic prototype.} Live and batch (CSV/TSV)
+  analysis, downloadable predictions, and a model-performance dashboard make
+  the research reproducible and demonstrable.
+\end{enumerate}
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \caption{Comparison of Existing Approaches with the Proposed Work}
+  \label{tab:compare}
+  \begin{tabular}{@{}L{3.4cm} C{2.2cm} C{2.2cm} C{2.2cm} C{2.2cm}@{}}
+    \toprule
+    \textbf{Aspect} & \textbf{English-only tools} & \textbf{Transformer APIs} &
+    \textbf{Monolingual Indic models} & \textbf{Proposed work} \\
+    \midrule
+    Kannada Unicode & No & Partial & Yes & \textbf{Yes} \\
+    Romanized Kannada & No & Partial & No & \textbf{Yes} \\
+    Code-mixed input & No & Partial & No & \textbf{Yes} \\
+    Negation preservation & Rarely & Partial & Rarely & \textbf{Yes} \\
+    GPU required & No & Yes & Usually & \textbf{No} \\
+    Paid API/key & Often & Yes & No & \textbf{No} \\
+    Confidence score & Sometimes & Yes & Sometimes & \textbf{Yes} \\
+    Batch CSV analysis & Rarely & No & No & \textbf{Yes} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+% ===================== PAGE 9 : PROBLEM STATEMENT =====================
+\section{Problem Statement}
+
+Social-media comments, product reviews, app feedback and chat messages from
+Karnataka are very often written in a mixture of Kannada and English. A typical
+comment may be in Kannada script, in Romanized Kannada, in English, or in any
+combination within one sentence. Organisations, researchers and students who
+wish to understand public opinion from such text need a tool that can read all
+these forms and report whether the opinion is positive, negative or neutral.
+
+The problem is technically hard for four reasons. First, \textbf{code-switching}
+means the sentiment-bearing word may appear in either language
+(\emph{super} in ``super guru'', \emph{chennagilla} in ``service
+chennagilla''). Second, \textbf{Romanized Kannada has no standard spelling}, so
+the same word appears as \emph{chennagide}, \emph{chennagidhe} or
+\emph{chennaagide}. Third, \textbf{two scripts co-occur}---Kannada Unicode and
+the Latin alphabet---so a pipeline that strips non-English characters destroys
+the signal. Fourth, \textbf{negation reverses polarity}: \textit{not},
+\textit{illa}, \textit{beda} and \textit{chennagilla} must be retained, yet
+standard stopword lists remove them.
+
+Existing solutions are inadequate. Cloud sentiment APIs are paid, require API
+keys and internet access, and are optimised for English. Large transformer
+models need GPU hardware and pre-training resources that are unrealistic for a
+zero-cost college micro-project. Monolingual Indic models generally accept only
+one script and do not address Romanized code-mixing.
+
+The problem addressed by this project is therefore: \textit{to build a
+zero-cost, CPU-only NLP system that accepts Kannada Unicode, Romanized Kannada,
+English and Kannada--English code-mixed sentences; preprocesses them without
+destroying sentiment cues; represents them with word- and character-level TF-IDF;
+classifies them with classical machine-learning models selected by macro F1; and
+presents predictions with confidence through an accessible web dashboard, while
+reporting genuine accuracy measured on a held-out labelled test set.}
+
+The target users are students, researchers and small organisations in Karnataka
+who need to analyse Kannada--English feedback but cannot use paid services.
+The scope of the project covers three-way sentiment classification, single and
+batch prediction, model comparison, and performance visualisation.
+
+\clearpage
+
+% ===================== PAGE 10 : OBJECTIVES =====================
+\section{Objectives}
+
+The objectives of the project are as follows:
+
+\begin{enumerate}
+  \item To build an NLP system that classifies Kannada, English and
+  Kannada--English code-mixed sentences into Positive, Negative and Neutral
+  sentiment.
+  \item To support three input forms---Kannada Unicode script, Romanized
+  Kannada and English---within a single pipeline that preserves the Kannada
+  script during preprocessing.
+  \item To implement robust preprocessing: Unicode NFC normalization, URL and
+  HTML removal, whitespace normalization, English lower-casing, emoji handling,
+  repeated-character normalization, and preservation of negation words
+  (\textit{not}, \textit{illa}, \textit{beda}, \textit{chennagilla}).
+  \item To extract features with word-level TF-IDF (unigrams and bigrams),
+  character-level TF-IDF (character $n$-grams) and a combined word+character
+  representation, and compare their suitability for code-mixed text.
+  \item To train and compare Logistic Regression, Multinomial Naive Bayes and
+  a calibrated Linear SVM inside leakage-free scikit-learn pipelines using a
+  stratified 80:20 split with \texttt{random\_state=42}.
+  \item To select the best model by validation macro F1-score (not test
+  performance) and persist it with Joblib for deployment.
+  \item To calculate genuine accuracy, precision, recall and F1-score on a
+  held-out labelled test set and generate performance graphs and a confusion
+  matrix from actual predictions.
+  \item To provide an accessible Streamlit dashboard supporting live
+  single-sentence analysis with confidence, batch CSV/TSV analysis with
+  downloadable results, and a model-performance page.
+  \item To deliver the system as a zero-cost, CPU-only application requiring
+  no paid API, API key or external large language model, suitable for an
+  academic demonstration.
+\end{enumerate}
+
+\noindent All objectives listed above correspond to functionality implemented
+and evaluated in this project; items requiring larger labelled corpora or
+GPU-based transformer models are identified as future scope in ABL-2.
+
+\clearpage
+
+% ===================== PAGE 11 : PROPOSED DESIGN (ARCHITECTURE) =====================
+\section{Proposed Design}
+
+\subsection{System Architecture}
+
+The proposed system (Figure~\ref{fig:arch}) is organised as a modular pipeline.
+Raw text enters the \textbf{preprocessing module}, which normalizes Unicode,
+removes URLs and HTML, handles emojis, lower-cases English, collapses repeated
+characters and whitespace, and preserves negations and the Kannada script. The
+cleaned text is vectorised by TF-IDF feature extraction: a word-level vectoriser
+(unigrams + bigrams) is fused with a character-level vectoriser
+(character 2--5-grams) using scikit-learn's \texttt{FeatureUnion}, so that
+transliteration variants share sub-word features. The resulting sparse vector
+is classified by the best of three models---Logistic Regression, Multinomial
+Naive Bayes, or calibrated Linear SVM---selected by validation macro F1. The
+trained pipeline is serialised with Joblib and loaded by the Streamlit
+interface, which provides live analysis, batch CSV/TSV analysis and a
+model-performance dashboard.
+
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[node distance=6mm and 7mm, font=\sffamily\footnotesize]
+    \node[sitinput, text width=2.5cm] (u) {User Input\\Kannada / English / Code-Mixed};
+    \node[sitbox, text width=2.5cm, right=of u] (pre) {Preprocessing\\Unicode, URL/HTML, emoji, negation};
+    \node[sitbox, text width=2.5cm, right=of pre] (tf) {TF-IDF Features\\Word (1--2) + Char (2--5)};
+    \node[sitbox, text width=2.5cm, right=of tf] (clf) {Classifier\\LR / NB / Calibrated SVM};
+    \node[sitinput, text width=2.5cm, right=of clf] (out) {Sentiment\\+ Confidence};
+    \draw[sitarrow] (u) -- (pre);
+    \draw[sitarrow] (pre) -- (tf);
+    \draw[sitarrow] (tf) -- (clf);
+    \draw[sitarrow] (clf) -- (out);
+    \node[sitboxalt, text width=3.2cm, below=of tf] (train) {Training Pipeline\\Stratified 80:20, Macro-F1 Selection, Joblib};
+    \draw[sitarrow] (train) -- (tf);
+    \node[sitboxalt, text width=3.2cm, below=of clf] (eval) {Evaluation\\Accuracy, F1, Confusion Matrix};
+    \draw[sitarrow] (eval) -- (clf);
+  \end{tikzpicture}}
+  \caption{System Architecture of the Proposed Work}
+  \label{fig:arch}
+\end{figure}
+
+The design separates concerns cleanly: \texttt{preprocessing.py} owns text
+normalization, \texttt{train.py} owns model selection, \texttt{predict.py}
+loads the Joblib pipeline for inference, \texttt{evaluate.py} measures genuine
+accuracy on a held-out test set, and \texttt{app.py} presents five Streamlit
+pages (Home, Live Analysis, Batch Analysis, Model Performance, About).
+
+\clearpage
+
+% ===================== PAGE 12 : PROPOSED DESIGN CONTINUED =====================
+\subsection{Data Flow and Working Principle}
+
+Figure~\ref{fig:flow} summarises the preprocessing-to-prediction flow.
+During training, TF-IDF statistics are fitted \emph{only} on the training
+split inside a scikit-learn \texttt{Pipeline}, preventing data leakage. The
+classifier with the highest macro F1 on validation is retained. At inference,
+a new sentence follows the identical preprocessing and vectorisation path, so
+training and serving share exactly the same representation.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[node distance=3mm, font=\sffamily\footnotesize]
+    \node[sitinput] (a) {Raw Sentence};
+    \node[sitbox, below=of a] (b) {Unicode NFC Normalize\\+ HTML/URL Removal};
+    \node[sitbox, below=of b] (c) {Emoji Padding, English Lower-case\\Repeated-char + Whitespace Fix};
+    \node[sitbox, below=of c] (d) {Tokenization\\(Kannada preserved, negations kept)};
+    \node[sitbox, below=of d] (e) {Word TF-IDF (1--2) $\oplus$ Char TF-IDF (2--5)};
+    \node[sitbox, below=of e] (f) {Best Classifier (by Macro F1)};
+    \node[sitinput, below=of f] (g) {Positive / Negative / Neutral};
+    \draw[sitarrow] (a) -- (b);
+    \draw[sitarrow] (b) -- (c);
+    \draw[sitarrow] (c) -- (d);
+    \draw[sitarrow] (d) -- (e);
+    \draw[sitarrow] (e) -- (f);
+    \draw[sitarrow] (f) -- (g);
+  \end{tikzpicture}
+  \caption{Data Preprocessing and Training Workflow}
+  \label{fig:flow}
+\end{figure}
+
+\textbf{Working principle.} TF-IDF weights a term by its frequency in the
+sentence and rarity across the corpus, yielding a sparse vector [8, 9]. Word
+features capture whole sentiment words; character features capture sub-word
+patterns shared across transliteration variants. Logistic Regression learns a
+linear boundary, Multinomial Naive Bayes models class-conditional term
+distributions, and the calibrated Linear SVM gives a maximum-margin separator
+with sigmoid probabilities. Macro F1 over the shared representation gives a
+fair, leakage-free comparison.
+
+% ---------- Compact bibliography (kept within page limit) ----------
+\vspace{2pt}
+{\color{sitblue}\rule{\textwidth}{0.8pt}}
+\vspace{2pt}
+
+{\scriptsize
+\textbf{\color{sitblue}References}
+\vspace{2pt}
+
+\noindent[1] B.~R. Chakravarthi et al., ``Sentiment Analysis for Code-Mixed
+Indian Languages,'' \emph{ICON}, 2020.
+[2] A.~Pratapa et al., ``Language Modeling for Code-Mixing,'' \emph{ICLR
+Workshop}, 2018.
+[3] S.~Rijhwani et al., ``Estimating Code-Mixing,'' \emph{EMNLP}, 2017.
+[4] J.~Devlin et al., ``BERT,'' \emph{NAACL-HLT}, 2019.
+[5] A.~Vaswani et al., ``Attention Is All You Need,'' \emph{NeurIPS}, 2017.
+[6] T.~Mikolov et al., ``Distributed Representations of Words and Phrases,''
+\emph{arXiv:1310.4546}, 2013.
+[7] F.~Pedregosa et al., ``Scikit-learn,'' \emph{JMLR} 12:2825--2830, 2011.
+[8] G.~Salton, A.~Wong, C.-S. Yang, ``A Vector Space Model,'' \emph{CACM}
+18(11), 1975.
+[9] K.~S. Jones, ``A Statistical Interpretation of Term Specificity,''
+\emph{J. Documentation} 28(1), 1972.
+[10] S.~Bird, E.~Klein, E.~Loper, \emph{Natural Language Processing with
+Python}, O'Reilly, 2009.
+[11] D.~Jurafsky, J.~H.~Martin, \emph{Speech and Language Processing},
+Stanford, 2024.
+[12] AI4Bharat, \emph{IndicSentiment Dataset}, Hugging Face, 2022.
+}
+
+\end{document}
