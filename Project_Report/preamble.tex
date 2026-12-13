@@ -1,8 +1,12 @@
 % preamble.tex -- Shared formatting for ABL-1 and ABL-2 reports
 % Siddaganga Institute of Technology, Tumakuru
 % US Letter (612 x 792 bp) academic report style.
-% If the official SIT logo file (e.g. logo.png) is available, place it next
-% to this file and uncomment the \includegraphics line in \makecoverpage.
+% The official SIT logo (SIT_Logo.png) sits beside this file and is used
+% on the cover page by \makecoverpage.
+% NOTE: Evalora_Template.zip was not present in this workspace (searched
+% all folders and git branches), so the layout below is a recreated
+% SIT-style template matching the specified structure. Replace this file
+% with the template's preamble.tex if exact borders/fonts are required.
 
 \usepackage[letterpaper,left=2.2cm,right=2.2cm,top=2.4cm,bottom=2.2cm]{geometry}
 \usepackage[T1]{fontenc}
@@ -94,12 +98,12 @@
   \thispagestyle{empty}%
   \singlespacing
   \begin{center}
-    % \includegraphics[width=2.6cm]{logo.png} % --- official SIT logo (uncomment if available)
+    \includegraphics[width=1.8cm]{SIT_Logo.png}\\[4pt]
     {\sffamily\bfseries\fontsize{16}{19}\selectfont\color{sitblue}
       SIDDAGANGA INSTITUTE OF TECHNOLOGY}\\[2pt]
     {\small (An Autonomous Institution under VTU, Belagavi)}\\[1pt]
     {\small\itshape Approved by AICTE, New Delhi \textbar\ Affiliated to Visvesvaraya Technological University, Belagavi}\\[1pt]
-    {\small Tumakuru -- 572 103, Karnataka}\\[8pt]
+    {\small Tumakuru -- 572 103, Karnataka}\\[5pt]
     {\sffamily\bfseries\large
       DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING}\\[3pt]
     {\small Bachelor of Engineering in Artificial Intelligence and Data Science}
@@ -110,19 +114,19 @@
   \vspace{2pt}
   {\color{sitaccent}\rule{\textwidth}{0.6pt}}
 
-  \vspace{14pt}
+  \vspace{8pt}
   \begin{center}
-    {\sffamily\bfseries\fontsize{15}{18}\selectfont #1}\\[14pt]
+    {\sffamily\bfseries\fontsize{15}{18}\selectfont #1}\\[10pt]
     {\sffamily\bfseries\fontsize{16}{20}\selectfont\color{sitblue}
-      KANNADA--ENGLISH CODE-MIXED\\[3pt] SENTIMENT ANALYSIS USING\\[3pt] NATURAL LANGUAGE PROCESSING}\\[16pt]
+      KANNADA--ENGLISH CODE-MIXED\\[3pt] SENTIMENT ANALYSIS USING\\[3pt] NATURAL LANGUAGE PROCESSING}\\[10pt]
     {\large\sffamily\itshape (A Micro-Project Report)}
   \end{center}
 
-  \vspace{14pt}
+  \vspace{8pt}
   \begin{center}
     {\sffamily\small Submitted in partial fulfilment of the requirements for the award of\\[2pt]
     the degree of Bachelor of Engineering\\[2pt]
-    in \textbf{Artificial Intelligence and Data Science}}\\[8pt]
+    in \textbf{Artificial Intelligence and Data Science}}\\[5pt]
     {\sffamily\small of the}
   \end{center}
 
@@ -133,7 +137,7 @@
     \end{tabular}
   \end{center}
 
-  \vspace{10pt}
+  \vspace{6pt}
   \begin{center}
     \begin{tabular}{@{}l@{\hspace{8pt}}l@{}}
       \sffamily\textbf{Under the guidance of:} &

@@ -43,9 +43,11 @@ NOTES
 -----
 * Page size is US Letter (612 x 792 bp), matching the reference template.
 * Each report is exactly 12 pages; the combined report is 24 pages.
-* The official SIT logo is not embedded (the reference template ZIP was not
-  available in the workspace). To add it, save the logo as "logo.png" next
-  to preamble.tex and uncomment the \includegraphics line in \makecoverpage.
+* The official SIT logo (SIT_Logo.png, included in this folder) is embedded
+  on both cover pages via preamble.tex. NOTE: Evalora_Template.zip was not
+  present in the workspace at build time (searched all folders/branches);
+  if you add it, its original preamble.tex/borders can replace the recreated
+  SIT-style layout in preamble.tex while keeping the same content.
 * Subject code is set to 21AD745 -- please verify against college records /
   the reference template and update in preamble.tex if required.
 * All screenshots are genuine captures of the running Streamlit application
