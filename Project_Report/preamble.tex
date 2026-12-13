@@ -11,7 +11,9 @@
 \usepackage[letterpaper,left=2.2cm,right=2.2cm,top=2.4cm,bottom=2.2cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
+% Standard font: Times New Roman equivalent for pdfLaTeX (URW Times via
+% mathptmx). Body, headings, covers and headers all render in Times.
+\usepackage{mathptmx}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
@@ -48,9 +50,9 @@
 % ---------- Header / footer ----------
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\textbf{Siddaganga Institute of Technology, Tumakuru}}
-\fancyhead[R]{\small\sffamily\reptag}
-\fancyfoot[C]{\small\sffamily Page \thepage}
+\fancyhead[L]{\small\rmfamily\textbf{Siddaganga Institute of Technology, Tumakuru}}
+\fancyhead[R]{\small\rmfamily\reptag}
+\fancyfoot[C]{\small\rmfamily Page \thepage}
 \renewcommand{\headrulewidth}{0.8pt}
 \renewcommand{\footrulewidth}{0.4pt}
 
@@ -99,12 +101,12 @@
   \singlespacing
   \begin{center}
     \includegraphics[width=1.8cm]{SIT_Logo.png}\\[4pt]
-    {\sffamily\bfseries\fontsize{16}{19}\selectfont\color{sitblue}
+    {\rmfamily\bfseries\fontsize{16}{19}\selectfont\color{sitblue}
       SIDDAGANGA INSTITUTE OF TECHNOLOGY}\\[2pt]
     {\small (An Autonomous Institution under VTU, Belagavi)}\\[1pt]
     {\small\itshape Approved by AICTE, New Delhi \textbar\ Affiliated to Visvesvaraya Technological University, Belagavi}\\[1pt]
     {\small Tumakuru -- 572 103, Karnataka}\\[5pt]
-    {\sffamily\bfseries\large
+    {\rmfamily\bfseries\large
       DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING}\\[3pt]
     {\small Bachelor of Engineering in Artificial Intelligence and Data Science}
   \end{center}
@@ -116,35 +118,35 @@
 
   \vspace{8pt}
   \begin{center}
-    {\sffamily\bfseries\fontsize{15}{18}\selectfont #1}\\[10pt]
-    {\sffamily\bfseries\fontsize{16}{20}\selectfont\color{sitblue}
+    {\rmfamily\bfseries\fontsize{15}{18}\selectfont #1}\\[10pt]
+    {\rmfamily\bfseries\fontsize{16}{20}\selectfont\color{sitblue}
       KANNADA--ENGLISH CODE-MIXED\\[3pt] SENTIMENT ANALYSIS USING\\[3pt] NATURAL LANGUAGE PROCESSING}\\[10pt]
-    {\large\sffamily\itshape (A Micro-Project Report)}
+    {\large\rmfamily\itshape (A Micro-Project Report)}
   \end{center}
 
   \vspace{8pt}
   \begin{center}
-    {\sffamily\small Submitted in partial fulfilment of the requirements for the award of\\[2pt]
+    {\rmfamily\small Submitted in partial fulfilment of the requirements for the award of\\[2pt]
     the degree of Bachelor of Engineering\\[2pt]
     in \textbf{Artificial Intelligence and Data Science}}\\[5pt]
-    {\sffamily\small of the}
+    {\rmfamily\small of the}
   \end{center}
 
   \vspace{4pt}
   \begin{center}
     \begin{tabular}{@{}l@{\hspace{8pt}}l@{}}
-      \sffamily\textbf{Submitted by:} & \sffamily\authorslinesdata \\
+      \rmfamily\textbf{Submitted by:} & \rmfamily\authorslinesdata \\
     \end{tabular}
   \end{center}
 
   \vspace{6pt}
   \begin{center}
     \begin{tabular}{@{}l@{\hspace{8pt}}l@{}}
-      \sffamily\textbf{Under the guidance of:} &
-        \sffamily \textbf{Dr. Sheela S}\\
-        & \sffamily Assistant Professor\\
-        & \sffamily Department of Computer Science and Engineering\\
-        & \sffamily Siddaganga Institute of Technology, Tumakuru
+      \rmfamily\textbf{Under the guidance of:} &
+        \rmfamily \textbf{Dr. Sheela S}\\
+        & \rmfamily Assistant Professor\\
+        & \rmfamily Department of Computer Science and Engineering\\
+        & \rmfamily Siddaganga Institute of Technology, Tumakuru
     \end{tabular}
   \end{center}
 
@@ -152,8 +154,8 @@
   \begin{center}
     {\color{sitblue}\rule{\textwidth}{0.6pt}}\\[3pt]
     {\color{sitaccent}\rule{\textwidth}{1.6pt}}\\[6pt]
-    {\sffamily\bfseries\small VII Semester \textbar\ Academic Year 2026--27 (Odd Semester)}\\[3pt]
-    {\sffamily\small Subject: Natural Language Processing \quad\textbar\quad Subject Code: 21AD745}
+    {\rmfamily\bfseries\small VII Semester \textbar\ Academic Year 2026--27 (Odd Semester)}\\[3pt]
+    {\rmfamily\small Subject: Natural Language Processing \quad\textbar\quad Subject Code: 21AD745}
   \end{center}
   \clearpage
 }
@@ -162,12 +164,12 @@
 \tikzset{
   sitarrow/.style={-{Stealth[length=3mm]}, line width=0.9pt, color=sitblue},
   sitbox/.style={rectangle, rounded corners=3pt, draw=sitblue, fill=sitlight!45,
-                 line width=0.9pt, align=center, font=\sffamily\small,
+                 line width=0.9pt, align=center, font=\rmfamily\small,
                  inner sep=5pt, minimum height=11mm},
   sitboxalt/.style={rectangle, rounded corners=3pt, draw=sitblue, fill=white,
-                 line width=0.9pt, align=center, font=\sffamily\small,
+                 line width=0.9pt, align=center, font=\rmfamily\small,
                  inner sep=5pt, minimum height=11mm},
   sitinput/.style={rectangle, rounded corners=3pt, draw=sitaccent, fill=sitaccent!12,
-                 line width=0.9pt, align=center, font=\sffamily\small\bfseries,
+                 line width=0.9pt, align=center, font=\rmfamily\small\bfseries,
                  inner sep=5pt},
 }

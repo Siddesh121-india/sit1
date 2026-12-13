@@ -19,7 +19,7 @@
 \pagestyle{fancy}
 \setcounter{page}{1}
 \begin{center}
-  {\sffamily\bfseries\Large\color{sitblue} TABLE OF CONTENTS}
+  {\rmfamily\bfseries\Large\color{sitblue} TABLE OF CONTENTS}
 \end{center}
 \vspace{6pt}
 {\color{sitblue}\rule{\textwidth}{1.2pt}}
@@ -466,7 +466,7 @@ model-performance dashboard.
 \begin{figure}[!htbp]
   \centering
   \resizebox{\textwidth}{!}{%
-  \begin{tikzpicture}[node distance=6mm and 7mm, font=\sffamily\footnotesize]
+  \begin{tikzpicture}[node distance=6mm and 7mm, font=\rmfamily\footnotesize]
     \node[sitinput, text width=2.5cm] (u) {User Input\\Kannada / English / Code-Mixed};
     \node[sitbox, text width=2.5cm, right=of u] (pre) {Preprocessing\\Unicode, URL/HTML, emoji, negation};
     \node[sitbox, text width=2.5cm, right=of pre] (tf) {TF-IDF Features\\Word (1--2) + Char (2--5)};
@@ -505,7 +505,7 @@ training and serving share exactly the same representation.
 
 \begin{figure}[!htbp]
   \centering
-  \begin{tikzpicture}[node distance=3mm, font=\sffamily\footnotesize]
+  \begin{tikzpicture}[node distance=3mm, font=\rmfamily\footnotesize]
     \node[sitinput] (a) {Raw Sentence};
     \node[sitbox, below=of a] (b) {Unicode NFC Normalize\\+ HTML/URL Removal};
     \node[sitbox, below=of b] (c) {Emoji Padding, English Lower-case\\Repeated-char + Whitespace Fix};
