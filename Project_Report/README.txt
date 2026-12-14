@@ -8,7 +8,7 @@ CONTENTS
   ABL1_Report.tex        ABL-1 report source (12 pages)
   ABL2_Report.tex        ABL-2 report source (12 pages)
   preamble.tex           ABL-1 Evalora-template formatting (reportpage/TextLine/Image, Times)
-  preamble_abl2.tex      ABL-2 SIT formatting (cover, header, styles, Times)
+  preamble_abl2.tex      Legacy ABL-2 formatting (retained; ABL-2 now also uses preamble.tex)
   references.bib         Verified bibliography (12 genuine references)
   abl1/graphics/         ABL-1 figures (performance graphs)
   abl1/images/           ABL-1 screenshots
@@ -48,7 +48,9 @@ NOTES
   reportpage / \TextLine / \Image fixed-position pages, borders are in
   abl1/graphics/page01.tex..page12.tex and template images are
   abl1/images/img01.png..img06.png (img03 = SIT logo, img06 = diagram).
-  ABL-2 uses the separate preamble_abl2.tex (standard flowing layout).
+  ABL-2 uses the same template format: abl2/graphics/page01.tex..page12.tex
+  borders and abl2/images/img01.png..img11.png (strips, SIT logo, 8 output
+  figures), compiled against the same preamble.tex.
 * The official SIT logo (SIT_Logo.png, included in this folder) is embedded
   on both cover pages. Subject: Natural Language Processing (S7CII01), as
   on the template cover page. NOTE: the original Evalora_Template.zip

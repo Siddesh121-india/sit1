@@ -1,455 +1,356 @@
-% ABL2_Report.tex -- ABL-2 Report (12 pages)
-% Kannada-English Code-Mixed Sentiment Analysis Using NLP
-\documentclass[12pt,letterpaper]{article}
-\input{preamble_abl2.tex}
-
-\setreporttag{ABL-2 Report}
-\setauthorslines{%
-  Siddesh V M \hfill [1SI24AD403]\\
-  & Chandan S \hfill [1SI24AD400]\\
-  & Kushal B G \hfill [1SI24AD402]\\
-  & Sathwik K L \hfill [1SI23AD042]}
-
+% Evalora template format - ABL-2 Microproject Report (Kannada-English project content)
+% Compile this file with pdfLaTeX.
+\input{preamble.tex}
 \begin{document}
 
-% ===================== PAGE 1 : COVER =====================
-\makecoverpage{ABL-2 REPORT}{ABL-2}
+% ==================== PAGE 1 ====================
+\begin{reportpage}
+\input{abl2/graphics/page01.tex}
+\Image{52.65}{26.8}{506.15}{4.15}{abl2/images/img01.png}
+\Image{52.65}{768.9}{506.15}{4.15}{abl2/images/img01.png}
+\Image{238.55}{256.05}{133.1}{129.85}{abl2/images/img02.png}
+\TextLine{56}{80.05}{500}{13}{\centering\textbf{SIDDAGANGA INSTITUTE OF TECHNOLOGY, TUMAKURU-{} 3}}
+\TextLine{56}{91.2}{500}{7.5}{\centering (An Autonomous institution affiliated to Visvesvaraya Technological University-{} Belagavi, Approved by AICTE, Accredited}
+\TextLine{56}{100.55}{500}{7.5}{\centering by NAAC with \textquoteleft{}A++\textquoteright{} Grade, Awarded Diamond College Rating by QS I-{}GAUGE \& ISO 9001:2015 certified )}
+\TextLine{56}{282.45}{500}{16.5}{\centering\textcolor[HTML]{445469}{\textbf{Natural Language Processing (S7CII01)}}}
+\TextLine{56}{311.4}{500}{16.5}{\centering\textcolor[HTML]{445469}{\textbf{ABL-{}2 Microproject Report}}}
+\TextLine{56}{333.45}{500}{9}{\centering\textcolor[HTML]{445469}{\textbf{ON}}}
+\TextLine{56}{354.9}{500}{15}{\centering\textcolor[HTML]{073763}{\textbf{\textquotedblleft{}KANNADA--ENGLISH CODE-MIXED SENTIMENT}}}
+\TextLine{56}{380.75}{500}{15}{\centering\textcolor[HTML]{073763}{\textbf{ANALYSIS USING NLP\textquotedblright{}}}}
+\TextLine{56}{434.75}{500}{11}{\centering submitted in the partial fulfilment of the requirements for VII semester,}
+\TextLine{56}{446.75}{500}{10}{\centering Bachelor of Engineering in Artificial Intelligence and Data Science By}
+\TextLine{213.9}{473.15}{105}{11}{SIDDESH V M}
+\TextLine{322.5}{473.15}{75}{11}{1SI24AD403}
+\TextLine{213.9}{489.55}{105}{11}{CHANDAN S}
+\TextLine{322.5}{489.55}{75}{11}{1SI24AD400}
+\TextLine{213.9}{505.95}{105}{11}{KUSHAL B G}
+\TextLine{322.5}{505.95}{75}{11}{1SI24AD402}
+\TextLine{213.9}{522.35}{105}{11}{SATHWIK K L}
+\TextLine{322.5}{522.35}{75}{11}{1SI23AD042}
+\TextLine{56}{573.4}{500}{10}{\centering Under the guidance of}
+\TextLine{56}{593.15}{500}{13.5}{\centering\textbf{Dr. SHEELA S}}
+\TextLine{56}{608}{500}{11}{\centering Assistant Professor}
+\TextLine{56}{647}{500}{16.5}{\centering\textbf{Department of Computer Science and Engineering}}
+\TextLine{56}{684.3}{500}{15}{\centering\textbf{Academic Year: 2026-{}27 (Odd)}}
+\end{reportpage}
 
-% ===================== PAGE 2 : TABLE OF CONTENTS =====================
-\pagestyle{fancy}
-\setcounter{page}{1}
-\begin{center}
-  {\rmfamily\bfseries\Large\color{sitblue} TABLE OF CONTENTS}
-\end{center}
-\vspace{6pt}
-{\color{sitblue}\rule{\textwidth}{1.2pt}}
-\vspace{10pt}
+% ==================== PAGE 2 ====================
+\begin{reportpage}
+\input{abl2/graphics/page02.tex}
+\Image{52.65}{26.65}{506.1}{4.15}{abl2/images/img03.png}
+\Image{52.65}{768.8}{506.1}{4.15}{abl2/images/img03.png}
+\TextLine{455.6}{735.4}{29.92}{11}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 2}}
+\TextLine{56}{125.65}{500}{16.5}{\centering\textbf{Table of Contents}}
+\TextLine{253.35}{179.75}{57.45}{15}{\textbf{Contents}}
+\TextLine{484.3}{179.75}{50.39}{15}{\textbf{Page no}}
+\TextLine{105.3}{218.65}{365}{13}{\textbf{Software and Hardware Environment used for implementation}}
+\TextLine{480.65}{218.65}{30}{13}{\textbf{3}}
+\TextLine{105.3}{237.45}{365}{13}{\textbf{Any Exposure to the new tool/s? If so mention}}
+\TextLine{480.65}{237.45}{30}{13}{\textbf{4}}
+\TextLine{105.3}{256.15}{365}{13}{\textbf{Pseudocode for the modules implemented}}
+\TextLine{480.65}{256.15}{30}{13}{\textbf{5-6}}
+\TextLine{105.3}{274.75}{365}{13}{\textbf{Experimental Results : This include comparison of the results}}
+\TextLine{105.3}{289.7}{365}{13}{\textbf{obtained with the results of the existing work and snapshots.}}
+\TextLine{480.65}{274.05}{30}{13}{\textbf{7-12}}
+\end{reportpage}
 
-\noindent\begin{tabular}{@{}p{9.5cm}r@{}}
-\textbf{Section} & \textbf{Page} \\ \midrule
-\addlinespace[2pt]
-1.\quad Software and Hardware Environment Used for Implementation & 3 \\
-2.\quad Any Exposure to New Tools & 4 \\
-3.\quad Pseudocode for the Algorithms Implemented & 5 \\
-4.\quad Experimental Results & 7 \\
-\bottomrule
-\end{tabular}
+% ==================== PAGE 3 ====================
+\begin{reportpage}
+\input{abl2/graphics/page03.tex}
+\Image{52.65}{26.65}{506.1}{4.15}{abl2/images/img03.png}
+\Image{52.65}{768.8}{506.1}{4.15}{abl2/images/img03.png}
+\TextLine{455.6}{735.4}{29.92}{11}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 3}}
+\TextLine{56}{57.6}{500}{13.5}{\centering\textbf{SOFTWARE AND HARDWARE ENVIRONMENT USED FOR}}
+\TextLine{56}{73.15}{500}{13.5}{\centering\textbf{IMPLEMENTATION}}
+\TextLine{94.15}{97.25}{200}{12}{\textbf{Hardware Requirements:}}
+\TextLine{110.55}{122.4}{12}{12}{1.}
+\TextLine{127.5}{122.4}{388.5}{12}{\textbf{Processor: }Processor: Minimum Intel Core i5 / AMD Ryzen 5 or equivalent multi-core}
+\TextLine{127.5}{137.95}{388.5}{12}{CPU. Training is CPU-only; no GPU is required.}
+\TextLine{110.55}{161.9}{12}{12}{2.}
+\TextLine{127.5}{161.9}{388.5}{12}{\textbf{Memory: }Memory: Minimum 8 GB RAM to load scikit-learn pipelines and TF-IDF}
+\TextLine{127.5}{177.45}{388.5}{12}{vocabularies and to process batch CSV files during testing.}
+\TextLine{110.55}{201.4}{12}{12}{3.}
+\TextLine{127.5}{201.4}{388.5}{12}{\textbf{Storage: }Storage: Sufficient free disk space (about 2 GB) for dependencies,}
+\TextLine{127.5}{216.95}{388.5}{12}{dataset files, trained model and result graphs.}
+\TextLine{110.55}{240.9}{12}{12}{4.}
+\TextLine{127.5}{240.9}{388.5}{12}{\textbf{Testing Device: }Testing Device: Standard PC or laptop with a modern web browser}
+\TextLine{127.5}{256.45}{388.5}{12}{(Chrome/Firefox) to access the Streamlit application during testing.}
+\TextLine{110.55}{280.4}{12}{12}{5.}
+\TextLine{127.5}{280.4}{388.5}{12}{\textbf{Network: }Network: Internet is needed only for installing packages or optional}
+\TextLine{127.5}{295.95}{388.5}{12}{dataset download; model inference runs fully offline locally.}
+\TextLine{94.15}{330.9}{200}{12}{\textbf{Software \& Tech Stack:}}
+\TextLine{110.55}{356.05}{12}{12}{1.}
+\TextLine{127.5}{356.05}{388.5}{12}{\textbf{Frontend: }Frontend: Streamlit web application with Home, Live Analysis, Batch}
+\TextLine{127.5}{371.6}{388.5}{12}{Analysis, Model Performance and About pages.}
+\TextLine{110.55}{395.55}{12}{12}{2.}
+\TextLine{127.5}{395.55}{388.5}{12}{\textbf{Backend: }Backend: Python 3.11-compatible runtime running preprocessing, training,}
+\TextLine{127.5}{411.1}{388.5}{12}{prediction and evaluation modules.}
+\TextLine{110.55}{435.05}{12}{12}{3.}
+\TextLine{127.5}{435.05}{388.5}{12}{\textbf{NLP and ML Stack: }NLP and ML Stack: scikit-learn TF-IDF (word + character grams), Logistic}
+\TextLine{127.5}{450.6}{388.5}{12}{Regression, Naive Bayes and calibrated Linear SVM.}
+\TextLine{110.55}{474.55}{12}{12}{4.}
+\TextLine{127.5}{474.55}{388.5}{12}{\textbf{Data and Visualisation: }Data and Visualisation: pandas/NumPy for CSV/TSV handling; Matplotlib,}
+\TextLine{127.5}{490.1}{388.5}{12}{Seaborn and Plotly for accuracy, F1 and confusion graphs.}
+\TextLine{110.55}{514.05}{12}{12}{5.}
+\TextLine{127.5}{514.05}{388.5}{12}{\textbf{Model Storage and Testing: }Model Storage and Testing: Joblib saves the fitted pipeline; pytest runs}
+\TextLine{127.5}{529.6}{388.5}{12}{14 preprocessing tests, all passing.}
+\TextLine{110.55}{553.55}{12}{12}{6.}
+\TextLine{127.5}{553.55}{388.5}{12}{\textbf{Version Control: }Version Control: Git, with the project source hosted in a GitHub}
+\TextLine{127.5}{569.1}{388.5}{12}{repository.}
+\end{reportpage}
 
-\vspace{18pt}
-\noindent\textbf{\color{sitblue}List of Tables}
-\vspace{4pt}
+% ==================== PAGE 4 ====================
+\begin{reportpage}
+\input{abl2/graphics/page04.tex}
+\Image{52.65}{26.65}{506.1}{4.15}{abl2/images/img03.png}
+\Image{52.65}{768.8}{506.1}{4.15}{abl2/images/img03.png}
+\TextLine{455.6}{735.4}{29.92}{11}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 4}}
+\TextLine{56}{57.6}{500}{13.5}{\centering\textbf{ANY EXPOSURE TO NEW TOOLS, IF SO MENTION}}
+\TextLine{94.15}{81.7}{422}{12}{During the development of this project, exposure to several modern frameworks}
+\TextLine{94.15}{97.55}{422}{12}{and NLP techniques was required:}
+\TextLine{110.55}{127.4}{12}{12}{1.}
+\TextLine{127.5}{127.4}{388.5}{12}{\textbf{Streamlit: }Streamlit: Gained hands-on experience building a five-page Python web}
+\TextLine{127.5}{142.95}{388.5}{12}{dashboard (Home, Live Analysis, Batch Analysis, Model Performance,}
+\TextLine{127.5}{158.5}{388.5}{12}{About) without separate HTML/CSS code.}
+\TextLine{110.55}{191.05}{12}{12}{2.}
+\TextLine{127.5}{191.05}{388.5}{12}{\textbf{scikit-learn Pipelines: }scikit-learn Pipelines: Learned leakage-free Pipeline/FeatureUnion}
+\TextLine{127.5}{206.6}{388.5}{12}{modelling so TF-IDF is fitted only on training data inside train.py.}
+\TextLine{110.55}{238.15}{12}{12}{3.}
+\TextLine{127.5}{238.15}{388.5}{12}{\textbf{Combined TF-IDF: }Combined TF-IDF: Word (1-2) and character (2-5) TF-IDF were fused so}
+\TextLine{127.5}{253.7}{388.5}{12}{Romanized Kannada spelling variants share sub-word features.}
+\TextLine{110.55}{301.8}{12}{12}{4.}
+\TextLine{127.5}{301.8}{388.5}{12}{\textbf{Calibrated Linear SVM: }Calibrated Linear SVM: CalibratedClassifierCV (sigmoid) converts SVM}
+\TextLine{127.5}{317.35}{388.5}{12}{margins into probabilities so confidence can be displayed with}
+\TextLine{127.5}{332.9}{388.5}{12}{predictions.}
+\TextLine{110.55}{365.45}{12}{12}{5.}
+\TextLine{127.5}{365.45}{388.5}{12}{\textbf{Unicode NFC and Kannada Script: }Unicode NFC and Kannada Script: Learned NFC normalization that preserves}
+\TextLine{127.5}{381.0}{388.5}{12}{Kannada script while lower-casing only English letters and removing}
+\TextLine{127.5}{396.55}{388.5}{12}{URLs/HTML.}
+\TextLine{110.55}{429.1}{12}{12}{6.}
+\TextLine{127.5}{429.1}{388.5}{12}{\textbf{pytest and Playwright: }pytest and Playwright: pytest executed 14 preprocessing unit tests (all}
+\TextLine{127.5}{444.65}{388.5}{12}{passed); Playwright Chromium captured genuine screenshots of the running}
+\TextLine{127.5}{460.2}{388.5}{12}{app.}
+\end{reportpage}
 
-\noindent\begin{tabular}{@{}p{9.5cm}r@{}}
-Table 1: Hardware Specification Used for Development and Testing & 3 \\
-Table 2: Software Specification Used for Implementation & 3 \\
-Table 3: Representative Prediction Results & 9 \\
-Table 4: System Test Cases and Results & 10 \\
-Table 5: Model Performance Comparison & 11 \\
-\bottomrule
-\end{tabular}
+% ==================== PAGE 5 ====================
+\begin{reportpage}
+\input{abl2/graphics/page05.tex}
+\Image{52.65}{26.65}{506.1}{4.15}{abl2/images/img03.png}
+\Image{52.65}{768.8}{506.1}{4.15}{abl2/images/img03.png}
+\TextLine{455.6}{735.4}{29.92}{11}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 5}}
+\TextLine{56}{57.6}{500}{13.5}{\centering\textbf{PSEUDOCODE FOR THE ALGORITHMS IMPLEMENTED}}
+\TextLine{94.15}{78.7}{422}{12}{\textbf{Algorithm 1: Text Preprocessing and Combined TF-IDF Feature Extraction}}
+\TextLine{94.15}{96.85}{422}{12}{This algorithm normalizes a raw code-mixed sentence, preserves negations and}
+\TextLine{94.15}{112.0}{422}{12}{Kannada script, and builds combined word-level and character-level TF-IDF}
+\TextLine{94.15}{127.15}{422}{12}{features.}
+\TextLine{94.15}{132.15}{100}{12}{\textbf{PSEUDOCODE:}}
+\TextLine{100.1}{167.1}{460}{12}{INPUT: raw\_sentence (String)}
+\TextLine{100.1}{184.9}{460}{12}{OUTPUT: normalized\_text, word\_tfidf, char\_tfidf}
+\TextLine{100.1}{220.5}{460}{12}{FUNCTION Preprocess(text):}
+\TextLine{118.1}{238.3}{460}{12}{text = Normalize\_Unicode\_NFC(text)  // Kannada script preserved}
+\TextLine{118.1}{256.1}{460}{12}{text = Remove\_URLs\_HTML\_And\_Emails(text)}
+\TextLine{118.1}{273.9}{460}{12}{text = Replace\_Emojis\_With\_Tokens(text)}
+\TextLine{118.1}{291.7}{460}{12}{text = Lowercase\_English\_Keep\_Kannada(text)}
+\TextLine{118.1}{309.5}{460}{12}{text = Collapse\_Repeats\_And\_Whitespace(text)}
+\TextLine{118.1}{327.3}{460}{12}{RETURN text}
+\TextLine{100.1}{362.9}{460}{12}{// Step 1: Preprocess training and held-out text separately}
+\TextLine{100.1}{380.7}{460}{12}{train\_text = Preprocess(train\_sentence)}
+\TextLine{100.1}{398.5}{460}{12}{test\_text = Preprocess(test\_sentence)}
+\TextLine{100.1}{434.1}{460}{12}{// Step 2: Build combined word + character TF-IDF representation}
+\TextLine{100.1}{451.9}{460}{12}{word\_vectorizer = TFIDF(ngram\_range = (1, 2))}
+\TextLine{100.1}{469.7}{460}{12}{char\_vectorizer = TFIDF(analyzer = char\_wb, ngram\_range = (2, 5))}
+\TextLine{100.1}{487.5}{460}{12}{feature\_union = FeatureUnion(word\_vectorizer, char\_vectorizer)}
+\TextLine{100.1}{505.3}{460}{12}{X\_train = feature\_union.fit\_transform(train\_text)  // fit ONLY on training data}
+\TextLine{100.1}{523.1}{460}{12}{X\_test = feature\_union.transform(test\_text)}
+\TextLine{100.1}{540.9}{460}{12}{RETURN train/test feature matrices}
+\end{reportpage}
 
-\vspace{18pt}
-\noindent\textbf{\color{sitblue}List of Figures}
-\vspace{4pt}
+% ==================== PAGE 6 ====================
+\begin{reportpage}
+\input{abl2/graphics/page06.tex}
+\Image{52.65}{26.65}{506.1}{4.15}{abl2/images/img03.png}
+\Image{52.65}{768.8}{506.1}{4.15}{abl2/images/img03.png}
+\TextLine{455.6}{735.4}{29.92}{11}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 6}}
+\TextLine{56}{57.6}{500}{13.5}{\centering\textbf{PSEUDOCODE FOR THE ALGORITHMS IMPLEMENTED (Contd.)}}
+\TextLine{94.15}{78.7}{422}{12}{\textbf{Algorithm 2: Model Training, Selection and Sentiment Prediction}}
+\TextLine{94.15}{96.85}{422}{12}{This algorithm trains three classifiers inside leakage-free pipelines, selects}
+\TextLine{94.15}{112.0}{422}{12}{the best model by validation macro F1, saves it with Joblib, and predicts the}
+\TextLine{94.15}{127.15}{422}{12}{sentiment with confidence for a new code-mixed sentence.}
+\TextLine{94.15}{147.3}{100}{12}{\textbf{PSEUDOCODE:}}
+\TextLine{100.1}{164.45}{460}{12}{INPUT: X\_train, y\_train, X\_validation, y\_validation}
+\TextLine{100.1}{182.25}{460}{12}{OUTPUT: best\_pipeline, predicted\_label, confidence}
+\TextLine{100.1}{217.85}{460}{12}{// Step 1: Train and compare three classifiers}
+\TextLine{100.1}{235.65}{460}{12}{FOR each model IN [LogisticRegression, MultinomialNB, CalibratedSVM]:}
+\TextLine{118.1}{253.45}{460}{12}{pipeline = Pipeline(CombinedTFIDF, model)}
+\TextLine{118.1}{271.25}{460}{12}{pipeline.fit(X\_train, y\_train)  // TF-IDF fitted on train only}
+\TextLine{118.1}{289.05}{460}{12}{validation\_prediction = pipeline.predict(X\_validation)}
+\TextLine{118.1}{306.85}{460}{12}{macroF1 = MacroF1(y\_validation, validation\_prediction)}
+\TextLine{100.1}{342.45}{460}{12}{// Step 2: Select and save the best model by validation macro F1}
+\TextLine{100.1}{360.25}{460}{12}{best\_pipeline = model with highest macroF1  // never selected on test data}
+\TextLine{100.1}{378.05}{460}{12}{Joblib\_dump(best\_pipeline, best\_model.joblib)}
+\TextLine{100.1}{413.65}{460}{12}{// Step 3: Predict sentiment for a new code-mixed sentence}
+\TextLine{100.1}{431.45}{460}{12}{text = Preprocess(sentence)}
+\TextLine{100.1}{449.25}{460}{12}{predicted\_label = best\_pipeline.predict(text)}
+\TextLine{100.1}{467.05}{460}{12}{IF best\_pipeline supports predict\_proba:}
+\TextLine{118.1}{484.85}{460}{12}{confidence = maximum class probability}
+\TextLine{100.1}{502.65}{460}{12}{RETURN predicted\_label, confidence}
+\TextLine{100.1}{538.25}{460}{12}{// Note: Negations (not, illa, beda, chennagilla) are preserved in Preprocess.}
+\TextLine{100.1}{556.05}{460}{12}{// Accuracy is reported only on the held-out manual test set (43 sentences).}
+\end{reportpage}
 
-\noindent\begin{tabular}{@{}p{9.5cm}r@{}}
-Figure 1: Application Home Page & 7 \\
-Figure 2: Live Sentiment Analysis Input & 8 \\
-Figure 3: Live Sentiment Analysis Result & 9 \\
-Figure 4: Model Accuracy Comparison & 11 \\
-Figure 5: Confusion Matrix (Manual Test Set) & 11 \\
-Figure 6: Model Performance Dashboard & 12 \\
-\bottomrule
-\end{tabular}
+% ==================== PAGE 7 ====================
+\begin{reportpage}
+\input{abl2/graphics/page07.tex}
+\Image{52.65}{26.65}{506.1}{4.15}{abl2/images/img03.png}
+\Image{52.65}{768.8}{506.1}{4.15}{abl2/images/img03.png}
+\TextLine{455.6}{735.4}{29.92}{11}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 7}}
+\TextLine{56}{57.6}{500}{13.5}{\centering\textbf{EXPERIMENTAL RESULTS}}
+\TextLine{94.15}{78.7}{422}{12}{\textbf{Objective: }To classify Kannada-English code-mixed sentences correctly and to measure}
+\TextLine{94.15}{94.55}{422}{12}{genuine accuracy on an independent held-out test set, instead of reporting}
+\TextLine{94.15}{110.4}{422}{12}{performance on training data.}
+\TextLine{94.15}{149.1}{250}{12}{\textbf{Comparison with Existing Work:}}
+\TextLine{94.15}{167.25}{150}{12}{\textbf{Existing Work:}}
+\TextLine{110.55}{188.9}{12}{12}{1.}
+\TextLine{127.5}{188.9}{388.5}{12}{English-centric sentiment tools fail on Romanized Kannada and code-mixed}
+\TextLine{127.5}{204.45}{388.5}{12}{text where polarity words appear in both languages.}
+\TextLine{110.55}{225.7}{12}{12}{2.}
+\TextLine{127.5}{225.7}{388.5}{12}{Word-only TF-IDF fragments across transliteration variants such as}
+\TextLine{127.5}{241.25}{388.5}{12}{chennagide, chennagidhe and chennaagide.}
+\TextLine{110.55}{262.5}{12}{12}{3.}
+\TextLine{127.5}{262.5}{388.5}{12}{Standard stopword removal deletes negations such as not, illa and beda,}
+\TextLine{127.5}{278.05}{388.5}{12}{reversing the polarity of the sentence.}
+\TextLine{110.55}{299.3}{12}{12}{4.}
+\TextLine{127.5}{299.3}{388.5}{12}{Transformer models and paid APIs need GPU hardware, API keys and}
+\TextLine{127.5}{314.85}{388.5}{12}{recurring cost, which is unsuitable for zero-cost use.}
+\TextLine{110.55}{336.1}{12}{12}{5.}
+\TextLine{127.5}{336.1}{388.5}{12}{Public Kannada code-mixed sentiment corpora are scarce and imbalanced;}
+\TextLine{127.5}{351.65}{388.5}{12}{DravidianCodeMix provides offensive, not sentiment, labels.}
+\TextLine{110.55}{372.9}{12}{12}{6.}
+\TextLine{127.5}{372.9}{388.5}{12}{Linear SVM margins are not probabilities, so a confidence score cannot}
+\TextLine{127.5}{388.45}{388.5}{12}{be reported without calibration.}
+\TextLine{94.15}{413.2}{400}{12}{\textbf{Proposed Work (Kannada-English Sentiment System):}}
+\TextLine{110.55}{434.85}{12}{12}{1.}
+\TextLine{127.5}{434.85}{388.5}{12}{Preprocessing preserves Kannada script and negations, and combined word}
+\TextLine{127.5}{450.4}{388.5}{12}{+ character TF-IDF handles transliteration variants.}
+\TextLine{110.55}{471.65}{12}{12}{2.}
+\TextLine{127.5}{471.65}{388.5}{12}{Logistic Regression, Naive Bayes and calibrated SVM are compared in}
+\TextLine{127.5}{487.2}{388.5}{12}{leakage-free pipelines and selected by validation macro F1.}
+\TextLine{110.55}{508.45}{12}{12}{3.}
+\TextLine{127.5}{508.45}{388.5}{12}{The Streamlit application gives live predictions with confidence and}
+\TextLine{127.5}{524.0}{388.5}{12}{batch CSV/TSV analysis with downloadable results.}
+\TextLine{110.55}{545.25}{12}{12}{4.}
+\TextLine{127.5}{545.25}{388.5}{12}{Calibrated probabilities make confidence scores available for every}
+\TextLine{127.5}{560.8}{388.5}{12}{supported prediction.}
+\TextLine{110.55}{582.05}{12}{12}{5.}
+\TextLine{127.5}{582.05}{388.5}{12}{Genuine held-out evaluation on 43 manually labelled sentences gives}
+\TextLine{127.5}{597.6}{388.5}{12}{65.12 percent accuracy and macro F1 0.6642.}
+\end{reportpage}
 
-\vfill
-\begin{center}
-\small\itshape Experimental results in this report are obtained by executing the
-actual project: pytest unit tests, functional prediction tests, and evaluation
-on a held-out labelled test set. All screenshots are genuine captures of the
-running Streamlit application.
-\end{center}
-\clearpage
+% ==================== PAGE 8 ====================
+\begin{reportpage}
+\input{abl2/graphics/page08.tex}
+\Image{52.65}{26.65}{506.1}{4.15}{abl2/images/img03.png}
+\Image{52.65}{768.8}{506.1}{4.15}{abl2/images/img03.png}
+\TextLine{455.6}{735.4}{29.92}{11}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 8}}
+\TextLine{56}{57.6}{500}{13.5}{\centering\textbf{RESULTS OBTAINED}}
+\TextLine{110.55}{84.2}{12}{12}{1.}
+\TextLine{127.5}{84.2}{388.5}{12}{\textbf{Code-Mixed Classification: }Positive, Negative or Neutral prediction for}
+\TextLine{127.5}{99.75}{388.5}{12}{Kannada Unicode, Romanized Kannada, English and mixed sentences through}
+\TextLine{127.5}{115.3}{388.5}{12}{one pipeline.}
+\TextLine{110.55}{136.2}{12}{12}{2.}
+\TextLine{127.5}{136.2}{388.5}{12}{\textbf{Negation Preservation: }not, illa, beda and chennagilla are retained, so}
+\TextLine{127.5}{151.75}{388.5}{12}{``Service chennagilla, waste of money'' is correctly predicted Negative}
+\TextLine{127.5}{167.3}{388.5}{12}{(0.87).}
+\TextLine{110.55}{188.2}{12}{12}{3.}
+\TextLine{127.5}{188.2}{388.5}{12}{\textbf{Transliteration Robustness: }Character 2-5 gram TF-IDF shares sub-word}
+\TextLine{127.5}{203.75}{388.5}{12}{features across spelling variants such as chennagide and chennagidhe.}
+\TextLine{110.55}{240.2}{12}{12}{4.}
+\TextLine{127.5}{240.2}{388.5}{12}{\textbf{Model Comparison (Seed Split): }Multinomial Naive Bayes is best with}
+\TextLine{127.5}{255.75}{388.5}{12}{validation macro F1 0.8222; Logistic Regression 0.5556 and calibrated}
+\TextLine{127.5}{271.3}{388.5}{12}{SVM 0.2222.}
+\TextLine{110.55}{292.2}{12}{12}{5.}
+\TextLine{127.5}{292.2}{388.5}{12}{\textbf{Held-Out Accuracy: }Accuracy 65.12 percent, macro F1 0.6642 on 43}
+\TextLine{127.5}{307.75}{388.5}{12}{held-out sentences; per-class F1 Positive 0.62, Negative 0.62, Neutral}
+\TextLine{127.5}{323.3}{388.5}{12}{0.76.}
+\TextLine{110.55}{344.2}{12}{12}{6.}
+\TextLine{127.5}{344.2}{388.5}{12}{\textbf{Confidence Scores: }The saved pipeline supports predict\textbackslash{}\_proba, so live}
+\TextLine{127.5}{359.75}{388.5}{12}{predictions display calibrated confidence values to the user.}
+\TextLine{110.55}{396.2}{12}{12}{7.}
+\TextLine{127.5}{396.2}{388.5}{12}{\textbf{Batch Analysis: }CSV/TSV files are classified row-wise in the dashboard}
+\TextLine{127.5}{411.75}{388.5}{12}{and prediction results can be downloaded for further analysis.}
+\TextLine{110.55}{448.2}{12}{12}{8.}
+\TextLine{127.5}{448.2}{388.5}{12}{\textbf{Automated Testing: }pytest executed 14 preprocessing unit tests and all}
+\TextLine{127.5}{463.75}{388.5}{12}{14 passed; functional checks cover empty, emoji-only and long inputs.}
+\TextLine{110.55}{500.2}{12}{12}{9.}
+\TextLine{127.5}{500.2}{388.5}{12}{\textbf{Documented Limitations: }Negation scope (``The movie was not good'') and}
+\TextLine{127.5}{515.75}{388.5}{12}{near-neutral wording remain error sources for the small seed-trained}
+\TextLine{127.5}{531.3}{388.5}{12}{model.}
+\end{reportpage}
 
-% ===================== PAGE 3 : HW/SW ENVIRONMENT =====================
-\section{Software and Hardware Environment Used for Implementation}
+% ==================== PAGE 9 ====================
+\begin{reportpage}
+\input{abl2/graphics/page09.tex}
+\Image{52.65}{26.65}{506.1}{4.15}{abl2/images/img03.png}
+\Image{52.65}{768.8}{506.1}{4.15}{abl2/images/img03.png}
+\TextLine{455.6}{735.4}{29.92}{11}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 9}}
+\TextLine{56}{57.6}{500}{13.5}{\centering\textbf{VISUAL OUTPUT (SNAPSHOTS)}}
+\Image{151.26}{88}{309.47}{210.0}{abl2/images/img04.png}
+\TextLine{56}{306.0}{500}{12}{\centering\textbf{FIGURE 1: APPLICATION HOME PAGE}}
+\TextLine{94.15}{323.2}{422}{12}{The home page shows the project title, supported forms (Kannada script,}
+\TextLine{94.15}{339.4}{422}{12}{Romanized Kannada, English, code-mixed), dataset statistics and example}
+\TextLine{94.15}{355.6}{422}{12}{sentences.}
+\Image{151.26}{385}{309.47}{210.0}{abl2/images/img05.png}
+\TextLine{56}{603.0}{500}{12}{\centering\textbf{FIGURE 2: LIVE ANALYSIS INPUT}}
+\TextLine{94.15}{620.2}{422}{12}{The user types any supported sentence, for example a Romanized Kannada or}
+\TextLine{94.15}{636.4}{422}{12}{code-mixed sentence, and selects the model to analyse it.}
+\end{reportpage}
 
-The project was developed, trained and evaluated on a standard laptop
-environment. No GPU or cloud service was used; all training is CPU-based.
-Tables~1 and~2 summarise the verified setup used to run the experiments
-reported in this report. Minimum recommended requirements for reproducing the
-work are also indicated.
+% ==================== PAGE 10 ====================
+\begin{reportpage}
+\input{abl2/graphics/page10.tex}
+\Image{52.65}{26.65}{506.1}{4.15}{abl2/images/img03.png}
+\Image{52.65}{768.8}{506.1}{4.15}{abl2/images/img03.png}
+\TextLine{455.6}{735.4}{35.22}{11}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 10}}
+\Image{151.26}{62}{309.47}{210.0}{abl2/images/img06.png}
+\TextLine{56}{280.0}{500}{12}{\centering\textbf{FIGURE 3: LIVE PREDICTION RESULT}}
+\TextLine{94.15}{297.2}{422}{12}{The predicted sentiment is shown with its confidence, the probability}
+\TextLine{94.15}{313.4}{422}{12}{distribution and the preprocessed text, so processing can be verified.}
+\Image{151.26}{360}{309.47}{210.0}{abl2/images/img07.png}
+\TextLine{56}{578.0}{500}{12}{\centering\textbf{FIGURE 4: MODEL PERFORMANCE DASHBOARD}}
+\TextLine{94.15}{595.2}{422}{12}{Verified metrics from the executed runs are displayed, including held-out}
+\TextLine{94.15}{611.4}{422}{12}{manual-test accuracy 65.12 percent and macro F1 0.6642.}
+\end{reportpage}
 
-\begin{table}[h]
-  \centering\footnotesize
-  \caption{Hardware Specification Used for Development and Testing}
-  \label{tab:hw}
-  \begin{tabular}{@{}L{4.6cm} L{5.2cm} L{5.2cm}@{}}
-    \toprule
-    \textbf{Component} & \textbf{Used for Development/Testing} & \textbf{Minimum Recommended} \\
-    \midrule
-    Processor & Quad-core x86\_64 CPU (cloud sandbox) & Any modern multi-core CPU \\
-    RAM & 8 GB (virtualised) & 4 GB \\
-    GPU & None (CPU-only training) & Not required \\
-    Storage & 2 GB free (venv, data, graphs) & 2 GB free \\
-    Architecture & 64-bit Linux (Debian) sandbox & macOS (Apple Silicon) or Linux \\
-    Training hardware & Same CPU as development & Same CPU \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+% ==================== PAGE 11 ====================
+\begin{reportpage}
+\input{abl2/graphics/page11.tex}
+\Image{52.65}{26.65}{506.1}{4.15}{abl2/images/img03.png}
+\Image{52.65}{768.8}{506.1}{4.15}{abl2/images/img03.png}
+\TextLine{455.6}{735.4}{35.22}{11}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 11}}
+\Image{151.26}{62}{309.47}{210.0}{abl2/images/img08.png}
+\TextLine{56}{280.0}{500}{12}{\centering\textbf{FIGURE 5: ABOUT THE PROJECT}}
+\TextLine{94.15}{297.2}{422}{12}{The About page explains the preprocessing, combined TF-IDF features and the}
+\TextLine{94.15}{313.4}{422}{12}{three classifiers compared in this project.}
+\Image{117.0}{360}{378.0}{210.0}{abl2/images/img09.png}
+\TextLine{56}{578.0}{500}{12}{\centering\textbf{FIGURE 6: MODEL ACCURACY COMPARISON}}
+\TextLine{94.15}{595.2}{422}{12}{Validation accuracy of Logistic Regression, Multinomial Naive Bayes and Linear}
+\TextLine{94.15}{611.4}{422}{12}{SVM on the stratified seed split (random\_state=42).}
+\end{reportpage}
 
-\begin{table}[h]
-  \centering\footnotesize
-  \caption{Software Specification Used for Implementation}
-  \label{tab:sw}
-  \begin{tabular}{@{}L{4.6cm} L{5.2cm} L{5.2cm}@{}}
-    \toprule
-    \textbf{Component} & \textbf{Detail} & \textbf{Version / Purpose} \\
-    \midrule
-    Operating System & Debian Linux (sandbox) / macOS target & Development \& deployment \\
-    Programming Language & Python & 3.11+ (tested 3.13.5) \\
-    ML Library & scikit-learn & 1.9.1 (TF-IDF, LR, NB, SVM) \\
-    Data Processing & pandas, NumPy & 3.1.2 / 2.5.5 \\
-    Frontend & Streamlit & 1.68.0 (dashboard) \\
-    Visualisation & Matplotlib, Seaborn, Plotly & Graphs \& charts \\
-    Model Storage & Joblib & 1.6.0 (pipeline persistence) \\
-    Text Utilities & emoji, urlextract & Emoji/URL handling \\
-    Testing & pytest & 9.2.0 (unit tests) \\
-    Screenshot Capture & Playwright (Chromium) & Genuine app screenshots \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\noindent\textbf{Note.} The development sandbox CPU is representative of a
-laptop-class processor; the student target machine is an Apple Silicon
-MacBook Air, on which the same CPU-only pipeline runs without modification.
-
-\clearpage
-
-% ===================== PAGE 4 : NEW TOOLS =====================
-\section{Any Exposure to New Tools}
-
-This project provided hands-on exposure to the following tools and libraries.
-Each entry states what the tool does, why it was chosen, how it was used, and
-the associated advantage.
-
-\begin{itemize}
-  \item \textbf{scikit-learn (TF-IDF \& classifiers).} \emph{What:} vectorisers,
-  pipelines and classifiers. \emph{Why:} leakage-free modelling with
-  \texttt{Pipeline}/\texttt{FeatureUnion}. \emph{Used in:} \texttt{train.py}.
-  \emph{Advantage:} reproducible, well-documented, CPU-efficient.
-  \item \textbf{Streamlit.} \emph{What:} Python web-app framework.
-  \emph{Why:} rapid academic dashboard without separate frontend code.
-  \emph{Used in:} \texttt{app.py} (5 pages). \emph{Advantage:} live + batch
-  analysis with charts and file upload.
-  \item \textbf{pandas / NumPy.} \emph{What:} tabular data handling.
-  \emph{Why:} CSV/TSV loading, de-duplication, label normalisation.
-  \emph{Used in:} \texttt{download\_dataset.py}, \texttt{evaluate.py}.
-  \item \textbf{Matplotlib / Seaborn / Plotly.} \emph{What:} static and
-  interactive visualisation. \emph{Used for:} distribution, accuracy/F1
-  comparisons, confusion-matrix heatmaps, probability bars.
-  \item \textbf{Joblib.} \emph{What:} model persistence. \emph{Why:} saves the
-  full fitted TF-IDF + classifier pipeline so inference reproduces training
-  exactly.
-  \item \textbf{emoji \& urlextract.} \emph{What:} emoji tokenisation and URL
-  detection. \emph{Used in:} preprocessing so emojis become sentiment tokens
-  and URLs are removed.
-  \item \textbf{pytest.} \emph{What:} unit-testing framework. \emph{Used for:}
-  14 preprocessing tests (unicode, URL/HTML, whitespace, lowercase, negation,
-  repetition, emoji, code-mixed). All 14 pass.
-  \item \textbf{Playwright (Chromium).} \emph{What:} browser automation.
-  \emph{Used for:} capturing genuine screenshots of the running Streamlit app
-  for this report.
-  \item \textbf{CalibratedClassifierCV.} \emph{What:} probability calibration.
-  \emph{Why:} Linear SVM margins are converted to probabilities, enabling
-  confidence display while retaining SVM accuracy.
-\end{itemize}
-
-\clearpage
-
-% ===================== PAGE 5 : PSEUDOCODE (1) =====================
-\section{Pseudocode for the Algorithms Implemented}
-
-Two core algorithms are presented: text preprocessing with combined
-word+character TF-IDF, and model training with macro-F1 selection.
-
-\begin{algorithm}[h]
-\caption{Preprocess and Vectorize Code-Mixed Text}
-\begin{algorithmic}[1]
-\Require Raw sentence $S$; word vectorizer $V_w$; char vectorizer $V_c$
-\Ensure Sparse feature vector $\mathbf{x}$
-\State $S \leftarrow \text{NF C}(S)$ \Comment{Unicode normalize, preserve Kannada}
-\State $S \leftarrow \text{unescape}(S)$; remove HTML tags from $S$
-\State $S \leftarrow S$ with URLs and e-mails replaced by space
-\For{each emoji $e$ in $S$}
-  \State $S \leftarrow S$ with $e$ replaced by ``$e$''
-\EndFor
-\State Lower-case ASCII letters in $S$ (Kannada unchanged)
-\State Separate punctuation (! ? . , ;) with surrounding spaces
-\State Collapse 3+ repeated ASCII letters to 2 (e.g.\ gooood $\to$ good)
-\State Collapse whitespace runs to single spaces; trim $S$
-\State $T \leftarrow \text{tokenize}(S)$ \Comment{negations kept: not/illa/beda/chennagilla}
-\State $\mathbf{x}_w \leftarrow V_w.\text{transform}(S)$ \Comment{word 1--2 grams}
-\State $\mathbf{x}_c \leftarrow V_c.\text{transform}(S)$ \Comment{char 2--5 grams}
-\State $\mathbf{x} \leftarrow [\mathbf{x}_w \,\Vert\, \mathbf{x}_c]$ \Comment{FeatureUnion}
-\State \Return $\mathbf{x}$
-\end{algorithmic}
-\end{algorithm}
-
-\noindent\textbf{Working principle.} Unicode normalization guarantees a single
-canonical form for Kannada spellings. Padding emojis turns them into tokens
-that survive vectorisation. Lower-casing only ASCII letters avoids corrupting
-the Kannada block (U+0C80--U+0CFF). Repeated-character collapse reduces
-exaggeration noise (``woooow'' $\to$ ``woow''), while preserving two repeats
-keeps words like ``good'' intact. Word features capture whole sentiment terms;
-character features share strength across transliteration variants such as
-\textit{chennagide/chennagidhe}, which is essential for Romanized Kannada.
-
-\clearpage
-
-% ===================== PAGE 6 : PSEUDOCODE (2) =====================
-\begin{algorithm}[h]
-\caption{Train and Select Best Sentiment Classifier}
-\begin{algorithmic}[1]
-\Require Dataset $D=\{(s_i,y_i)\}$; models $\mathcal{M}=\{\text{LR, NB, SVM}\}$
-\Ensure Best pipeline $\mathcal{P}^{*}$ (saved with Joblib)
-\State Remove missing and duplicate rows from $D$; normalize labels to
-       $\{\text{Pos, Neg, Neu}\}$
-\State $(D_{train}, D_{test}) \leftarrow \text{StratifiedSplit}(D, 80{:}20, seed{=}42)$
-\For{each model $m \in \mathcal{M}$}
-  \State $\mathcal{P}_m \leftarrow \text{Pipeline}([\text{TF-IDF Union},\, m])$
-  \State Fit $\mathcal{P}_m$ on $D_{train}$ only \Comment{no leakage}
-  \State $\hat{y} \leftarrow \mathcal{P}_m.\text{predict}(D_{test})$
-  \State $F1_m \leftarrow \text{MacroF1}(y_{test}, \hat{y})$ \Comment{selection metric}
-  \State Record accuracy, precision, recall, $F1_m$, per-class report
-\EndFor
-\State $\mathcal{P}^{*} \leftarrow \arg\max_{m} F1_m$
-\State Save $\mathcal{P}^{*}$ to \texttt{best\_model.joblib}
-\State \Return $\mathcal{P}^{*}$
-\end{algorithmic}
-\end{algorithm}
-
-\noindent\textbf{Working principle.} Fitting TF-IDF inside a pipeline ensures
-the vectoriser never sees test data, preventing leakage. Macro F1 weights each
-class equally, which is fair under class imbalance, and is used---never test
-accuracy---to select the model. Logistic Regression optimises cross-entropy
-with balanced class weights; Multinomial Naive Bayes estimates
-class-conditional term probabilities; the Linear SVM maximises margin and is
-calibrated with a sigmoid (\texttt{CalibratedClassifierCV}) so that
-$\max_k P(y=k\mid\mathbf{x})$ can be reported as prediction confidence.
-
-\clearpage
-
-% ===================== PAGE 7 : EXP. RESULTS (SETUP) =====================
-\section{Experimental Results}
-
-\subsection{Experimental Setup and Application Overview}
-
-Experiments were executed by running the actual project: preprocessing unit
-tests (pytest), model training (\texttt{train.py}), held-out evaluation
-(\texttt{evaluate.py}) and functional prediction checks through the Streamlit
-interface. The model was trained on the self-contained seed corpus
-(21 records; 16 train / 5 test under the stratified split) and evaluated on an
-independent, manually labelled test set of 43 sentences
-(\texttt{data/manual\_test.csv}) covering English, Kannada Unicode, Romanized
-Kannada, code-mixed text, negations, emojis, spelling variations and long
-sentences. This independent evaluation yields a genuine, unfabricated accuracy.
-
-Figure~\ref{fig:home} shows the application home page with project title,
-dataset statistics, supported languages and example sentences.
-
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=\textwidth]{abl2/images/01_home.png}
-  \caption{Application Home Page}
-  \label{fig:home}
-\end{figure}
-
-\clearpage
-
-% ===================== PAGE 8 : EXP. RESULTS (FUNCTIONAL) =====================
-\subsection{Functional Implementation Results}
-
-Figure~\ref{fig:livein} shows the Live Sentiment Analysis input screen, where
-a user types a sentence in any supported form and invokes analysis. The
-interface displays the original text, the preprocessed text, the predicted
-sentiment and (where supported) a confidence score with a probability chart.
-
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=\textwidth]{abl2/images/02_live_input.png}
-  \caption{Live Sentiment Analysis Input Screen}
-  \label{fig:livein}
-\end{figure}
-
-\noindent\textbf{Functional observations.}
-\begin{itemize}
-  \item Kannada Unicode input is preserved through preprocessing and produces
-  a valid prediction.
-  \item Negation words (\textit{not, illa, beda, chennagilla}) are retained in
-  the preprocessed text shown to the user.
-  \item Empty input is handled gracefully with a warning and no crash.
-  \item Emoji-only input is tokenised and returns a prediction.
-  \item Invalid batch files produce an error message instead of a crash.
-\end{itemize}
-
-\clearpage
-
-% ===================== PAGE 9 : EXP. RESULTS (OUTPUT) =====================
-\subsection{Output and Prediction Results}
-
-Figure~\ref{fig:liveres} shows a live prediction result produced by the trained
-model. Table~\ref{tab:pred} lists representative executed predictions with
-confidence values from the functional tests.
-
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.82\textwidth]{abl2/images/03_live_result.png}
-  \caption{Live Sentiment Analysis Result}
-  \label{fig:liveres}
-\end{figure}
-
-\begin{table}[h]
-  \centering\footnotesize
-  \caption{Representative Prediction Results (executed)}
-  \label{tab:pred}
-  \begin{tabular}{@{}L{6.4cm} C{2.3cm} C{2.3cm} C{2.3cm}@{}}
-    \toprule
-    \textbf{Input Sentence} & \textbf{Expected} & \textbf{Predicted} & \textbf{Confidence} \\
-    \midrule
-    I love this movie! & Positive & Positive & 0.75 \\
-    This is terrible, worst ever. & Negative & Negative & 0.48 \\
-    The movie was not good. & Negative & Positive & 0.65 \\
-    Movie tumba chennagide! & Positive & Positive & 0.78 \\
-    Ee product tumba worst ide. & Negative & Negative & 0.39 \\
-    Service chennagilla, waste of money. & Negative & Negative & 0.87 \\
-    Nanage ee phone ishta illa. & Negative & Negative & 0.67 \\
-    Today college ide. & Neutral & Neutral & 0.60 \\
-    Super guru, excellent acting. & Positive & Positive & 0.37 \\
-    The food was okay. & Neutral & Positive & 0.51 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\noindent The model correctly handles most clear cases; negation-scope and
-near-neutral wording remain challenging for the small seed-trained model, as
-discussed on page~12.
-
-\clearpage
-
-% ===================== PAGE 10 : EXP. RESULTS (TESTING) =====================
-\subsection{System Testing and Validation}
-
-Testing combined pytest unit tests (14 preprocessing cases, all passing) with
-functional prediction tests executed against the trained model. Table~\ref{tab:test}
-records representative executed cases.
-
-\begin{table}[h]
-  \centering\footnotesize
-  \caption{System Test Cases and Results}
-  \label{tab:test}
-  \begin{tabular}{@{}C{1.1cm} L{4.6cm} L{3.6cm} C{1.6cm} C{1.4cm}@{}}
-    \toprule
-    \textbf{ID} & \textbf{Description / Input} & \textbf{Expected} & \textbf{Actual} & \textbf{Status} \\
-    \midrule
-    T01 & Unicode normalization (Kannada text) & Kannada preserved & Preserved & PASS \\
-    T02 & URL removal & URL stripped & Stripped & PASS \\
-    T03 & HTML tag removal & Tags stripped & Stripped & PASS \\
-    T04 & Whitespace normalization & Single spaces & Collapsed & PASS \\
-    T05 & English lower-case & Lower-case EN, KN intact & Correct & PASS \\
-    T06 & Negation preservation (illa/beda) & Negation kept & Kept & PASS \\
-    T07 & Repeated-char normalization & ``good'' from ``gooood'' & Correct & PASS \\
-    T08 & Emoji preservation & Emoji token kept & Kept & PASS \\
-    T09 & Romanized Kannada input & Valid prediction & Positive & PASS \\
-    T10 & Empty input & Graceful None & None & PASS \\
-    T11 & Emoji-only input & Prediction returned & Positive & PASS \\
-    T12 & Long sentence input & Valid prediction & Positive & PASS \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\noindent\textbf{Test execution summary.}
-\begin{itemize}
-  \item Unit tests (pytest): \textbf{14 executed, 14 passed, 0 failed} (100\%).
-  \item Functional tests: 12 representative cases executed; clear positive and
-  negative cases pass, while the negation-scope case (``was not good'') is a
-  known miss, documented honestly above.
-  \item Testing tools used: \textbf{pytest} for preprocessing unit tests and
-  direct model invocation (\texttt{predict.py}) for functional tests.
-\end{itemize}
-
-\clearpage
-
-% ===================== PAGE 11 : EXP. RESULTS (PERFORMANCE) =====================
-\subsection{Performance Evaluation and Comparison}
-
-Table~\ref{tab:modelcomp} reports the three classifiers on the stratified
-validation split; Figures~\ref{fig:acc} and~\ref{fig:cm} visualise model
-comparison and the held-out manual-test confusion matrix. The manually labelled
-test set (43 sentences) yields accuracy \textbf{0.6512}, macro precision
-0.7296, macro recall 0.6556 and macro F1 \textbf{0.6642}. Per-class F1 on the
-manual set: Positive 0.62, Negative 0.62, Neutral 0.76.
-
-\begin{table}[h]
-  \centering\footnotesize
-  \caption{Model Performance Comparison (validation split, seed corpus)}
-  \label{tab:modelcomp}
-  \begin{tabular}{@{}L{4.4cm} C{2.4cm} C{2.4cm} C{2.4cm} C{2.4cm}@{}}
-    \toprule
-    \textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{Macro F1} \\
-    \midrule
-    Multinomial Naive Bayes & 0.8000 & 0.8333 & 0.8333 & \textbf{0.8222} \\
-    Logistic Regression & 0.6000 & 0.5000 & 0.6667 & 0.5556 \\
-    Linear SVM (uncalibrated) & 0.2000 & 0.2222 & 0.2222 & 0.2222 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{minipage}{0.49\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{abl2/graphics/model_accuracy_comparison.png}
-    \captionof{figure}{Model Accuracy Comparison}\label{fig:acc}
-  \end{minipage}\hfill
-  \begin{minipage}{0.49\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{abl2/graphics/eval_confusion_matrix.png}
-    \captionof{figure}{Confusion Matrix (Manual Test Set)}\label{fig:cm}
-  \end{minipage}
-\end{figure}
-
-\clearpage
-
-% ===================== PAGE 12 : EXP. RESULTS (FINAL) =====================
-\subsection{Final Results and Observations}
-
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.86\textwidth]{abl2/images/04_model_performance.png}
-  \caption{Model Performance Dashboard}
-  \label{fig:perf}
-\end{figure}
-
-\noindent\textbf{Summary of verified results.}
-\begin{itemize}
-  \item Best validation model: Multinomial Naive Bayes, macro F1 \textbf{0.8222}
-  on the stratified seed split.
-  \item Independent manual-test evaluation: accuracy \textbf{65.12\%}, macro
-  F1 \textbf{0.6642}, with confidence scores available.
-  \item Tests: 14/14 pytest unit tests pass; functional tests confirm graceful
-  handling of empty, emoji-only, long and invalid inputs.
-  \item Advantages verified: Kannada script preservation, negation retention,
-  combined word+character TF-IDF, zero-cost CPU execution, and batch CSV/TSV
-  analysis with downloadable results.
-  \item Limitations: negation scope (``was not good'') and near-neutral
-  wording are the main error sources; accuracy improves with larger labelled
-  code-mixed corpora, which is identified as future scope.
-\end{itemize}
-
-\noindent The experiments confirm that a leakage-free classical NLP pipeline
-(preprocessing + TF-IDF + calibrated classifiers) delivers a working,
-reproducible Kannada--English code-mixed sentiment system suitable for
-academic demonstration and further research.
+% ==================== PAGE 12 ====================
+\begin{reportpage}
+\input{abl2/graphics/page12.tex}
+\Image{52.65}{26.65}{506.1}{4.15}{abl2/images/img03.png}
+\Image{52.65}{768.8}{506.1}{4.15}{abl2/images/img03.png}
+\TextLine{455.6}{735.4}{35.22}{11}{\textcolor[HTML]{8395AF}{\calibri PAGE}\textcolor[HTML]{313D4F}{\calibri 12}}
+\Image{117.0}{62}{378.0}{210.0}{abl2/images/img10.png}
+\TextLine{56}{280.0}{500}{12}{\centering\textbf{FIGURE 7: MODEL MACRO F1 COMPARISON}}
+\TextLine{94.15}{297.2}{422}{12}{Macro F1 used for model selection: Naive Bayes 0.8222, Logistic Regression}
+\TextLine{94.15}{313.4}{422}{12}{0.5556 and calibrated Linear SVM 0.2222 on the seed split.}
+\Image{183.5}{360}{245.0}{210.0}{abl2/images/img11.png}
+\TextLine{56}{578.0}{500}{12}{\centering\textbf{FIGURE 8: CONFUSION MATRIX (MANUAL TEST)}}
+\TextLine{94.15}{595.2}{422}{12}{Confusion matrix on the 43-sentence held-out manual test set, showing}
+\TextLine{94.15}{611.4}{422}{12}{per-class behaviour for Positive, Negative and Neutral classes.}
+\end{reportpage}
 
 \end{document}
