@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.12.13)  14 DEC 2026 06:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.12.13)  14 DEC 2026 07:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -136,6 +136,56 @@ Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 Package: eso-pic 2023/05/03 v3.0c eso-pic (RN)
 \ESO@tempdima=\dimen152
 \ESO@tempdimb=\dimen153
+)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen154
+\lightrulewidth=\dimen155
+\cmidrulewidth=\dimen156
+\belowrulesep=\dimen157
+\belowbottomsep=\dimen158
+\aboverulesep=\dimen159
+\abovetopsep=\dimen160
+\cmidrulesep=\dimen161
+\cmidrulekern=\dimen162
+\defaultaddspace=\dimen163
+\@cmidla=\count273
+\@cmidlb=\count274
+\@aboverulesep=\dimen164
+\@belowrulesep=\dimen165
+\@thisruleclass=\count275
+\@lastruleclass=\count276
+\@thisrulewidth=\dimen166
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2024/10/17 v2.6g Tabular extension package (FMi)
+\col@sep=\dimen167
+\ar@mcellbox=\box52
+\extrarowheight=\dimen168
+\NC@list=\toks21
+\extratabsurround=\skip51
+\backup@length=\skip52
+\ar@cellbox=\box53
+)
+\TX@col@width=\dimen169
+\TX@old@table=\dimen170
+\TX@old@col=\dimen171
+\TX@target=\dimen172
+\TX@delta=\dimen173
+\TX@cols=\count277
+\TX@ftn=\toks22
+)
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip53
+\enit@outerparindent=\dimen174
+\enit@toks=\toks23
+\enit@inbox=\box54
+\enit@count@id=\count278
+\enitdp@description=\count279
 ))
 LaTeX Font Info:    Trying to load font information for T1+ptm on input line 4.
 
@@ -145,8 +195,8 @@ File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 )
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count273
-\l__pdf_internal_box=\box52
+\l__color_backend_stack_int=\count280
+\l__pdf_internal_box=\box55
 )
 (./ABL2_Report.aux)
 \openout1 = `ABL2_Report.aux'.
@@ -200,20 +250,20 @@ LaTeX Font Info:    ... okay on input line 4.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-\big@size=\dimen154
+\big@size=\dimen175
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count274
-\scratchdimen=\dimen155
-\scratchbox=\box53
-\nofMPsegments=\count275
-\nofMParguments=\count276
-\everyMPshowfont=\toks21
-\MPscratchCnt=\count277
-\MPscratchDim=\dimen156
-\MPnumerator=\count278
-\makeMPintoPDFobject=\count279
-\everyMPtoPDFconversion=\toks22
+\scratchcounter=\count281
+\scratchdimen=\dimen176
+\scratchbox=\box56
+\nofMPsegments=\count282
+\nofMParguments=\count283
+\everyMPshowfont=\toks24
+\MPscratchCnt=\count284
+\MPscratchDim=\dimen177
+\MPnumerator=\count285
+\makeMPintoPDFobject=\count286
+\everyMPtoPDFconversion=\toks25
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -306,11 +356,11 @@ Overfull \hbox (5.11469pt too wide) has occurred while \output is active
 
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 100.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 109.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 100.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 109.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 
 Overfull \hbox (5.11469pt too wide) has occurred while \output is active
@@ -324,35 +374,46 @@ Overfull \hbox (5.11469pt too wide) has occurred while \output is active
 
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 133.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 137.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 133.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 137.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 
 Overfull \hbox (5.11469pt too wide) has occurred while \output is active
 [][]\T1/phv/m/n/11 PAGE[][]4[]  
  []
 
-[4
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
+37.
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+) [4
 
 
-] (./abl2/graphics/page05.tex)
+]
+(./abl2/graphics/page05.tex)
 
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 166.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 181.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 166.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 181.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 
 Overfull \hbox (5.11469pt too wide) has occurred while \output is active
 [][]\T1/phv/m/n/11 PAGE[][]5[]  
  []
 
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 181.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.95> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 181.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 181.
 [5
 
 
@@ -360,17 +421,42 @@ Overfull \hbox (5.11469pt too wide) has occurred while \output is active
 
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 199.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 227.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 199.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 227.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 
 Overfull \hbox (5.11469pt too wide) has occurred while \output is active
 [][]\T1/phv/m/n/11 PAGE[][]6[]  
  []
 
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/m/n/10.95 (\T1/cmtt/m/n/10.95 X_train\T1/ptm/m/n/10.95 , \T1/cmtt/m/n/1
+0.95 X_val\T1/ptm/m/n/10.95 , \T1/cmtt/m/n/10.95 y_train\T1/ptm/m/n/10.95 , \T1
+/cmtt/m/n/10.95 y_val\T1/ptm/m/n/10.95 ) = Strat-i-fied-Split(\T1/cmtt/m/n/10.9
+5 texts\T1/ptm/m/n/10.95 , \T1/cmtt/m/n/10.95 sentiment\T1/ptm/m/n/10.95 , test
+_size=0.2,
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/b/n/10.95 FOR EACH \T1/cmtt/m/n/10.95 clf \T1/ptm/b/n/10.95 IN \T1/ptm/
+m/n/10.95 [Lo-gis-ti-cRe-gres-sion(max_iter=2000, class_weight=balanced), Multi
+-no-mi-
+ []
+
+
+Underfull \hbox (badness 2213) has occurred while \output is active
+|  \T1/ptm/b/n/10.95 IF \T1/ptm/m/n/10.95 pipeline sup-ports \T1/cmtt/m/n/10.95
+ predict_proba \T1/ptm/b/n/10.95 THEN \T1/cmtt/m/n/10.95 proba \T1/ptm/m/n/10.9
+5 = \T1/cmtt/m/n/10.95 pipeline.predict_proba([text])\T1/ptm/m/n/10.95 ;
+ []
+
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10.95> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 227.
 [6
 
 
@@ -378,11 +464,11 @@ Overfull \hbox (5.11469pt too wide) has occurred while \output is active
 
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 247.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 294.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 247.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 294.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 
 Overfull \hbox (5.11469pt too wide) has occurred while \output is active
@@ -396,15 +482,96 @@ Overfull \hbox (5.11469pt too wide) has occurred while \output is active
 
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 288.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 333.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 288.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 333.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 
 Overfull \hbox (5.11469pt too wide) has occurred while \output is active
 [][]\T1/phv/m/n/11 PAGE[][]8[]  
+ []
+
+
+Underfull \hbox (badness 1199) has occurred while \output is active
+[]\T1/ptm/b/n/10.95 Graphs: \T1/ptm/m/n/10.95 ac-cu-racy, F1, dataset-distribut
+ion and confusion-matrix charts were re-gen-er-ated from
+ []
+
+
+Overfull \hbox (4.25266pt too wide) has occurred while \output is active
+[]|\T1/ptm/b/n/8 Comparison
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/b/n/8 Lim-i-ta-
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]|\T1/ptm/m/n/8 Different
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/m/n/8 task; not
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/m/n/8 com-pet-ing
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/m/n/8 not sen-
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/m/n/8 ti-ment;
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/m/n/8 in-com-pa-ra-
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]|\T1/ptm/m/n/8 English
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/m/n/8 GPU pre-
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/m/n/8 tiny CPU
+ []
+
+
+Overfull \hbox (3.36465pt too wide) has occurred while \output is active
+[]|\T1/ptm/m/n/8 Monolingual
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/m/n/8 Kan-nada
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/m/n/8 vs. code-
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+\T1/ptm/m/n/8 mixing;
  []
 
 [8
@@ -414,27 +581,27 @@ Overfull \hbox (5.11469pt too wide) has occurred while \output is active
 
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 306.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 352.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 306.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 352.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 
 Overfull \hbox (5.11469pt too wide) has occurred while \output is active
 [][]\T1/phv/m/n/11 PAGE[][]9[]  
  []
 
-<abl2/images/img04.png, id=36, 1405.25pt x 953.5625pt>
+<abl2/images/img04.png, id=42, 1405.25pt x 953.5625pt>
 File: abl2/images/img04.png Graphic file (type png)
 <use abl2/images/img04.png>
-Package pdftex.def Info: abl2/images/img04.png  used on input line 306.
-(pdftex.def)             Requested size: 309.45615pt x 209.9881pt.
-<abl2/images/img05.png, id=37, 1405.25pt x 953.5625pt>
+Package pdftex.def Info: abl2/images/img04.png  used on input line 352.
+(pdftex.def)             Requested size: 294.72525pt x 199.99213pt.
+<abl2/images/img05.png, id=43, 1405.25pt x 953.5625pt>
 File: abl2/images/img05.png Graphic file (type png)
 <use abl2/images/img05.png>
-Package pdftex.def Info: abl2/images/img05.png  used on input line 306.
-(pdftex.def)             Requested size: 309.45615pt x 209.9881pt.
+Package pdftex.def Info: abl2/images/img05.png  used on input line 352.
+(pdftex.def)             Requested size: 294.72525pt x 199.99213pt.
 [9
 
 
@@ -443,27 +610,27 @@ Package pdftex.def Info: abl2/images/img05.png  used on input line 306.
 
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 322.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 370.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 322.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 370.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 
 Overfull \hbox (5.9306pt too wide) has occurred while \output is active
 [][]\T1/phv/m/n/11 PAGE[][]10[]  
  []
 
-<abl2/images/img06.png, id=41, 1405.25pt x 953.5625pt>
+<abl2/images/img06.png, id=47, 1405.25pt x 953.5625pt>
 File: abl2/images/img06.png Graphic file (type png)
 <use abl2/images/img06.png>
-Package pdftex.def Info: abl2/images/img06.png  used on input line 322.
-(pdftex.def)             Requested size: 309.45615pt x 209.9881pt.
-<abl2/images/img07.png, id=42, 1405.25pt x 953.5625pt>
+Package pdftex.def Info: abl2/images/img06.png  used on input line 370.
+(pdftex.def)             Requested size: 294.72525pt x 199.99213pt.
+<abl2/images/img07.png, id=48, 1405.25pt x 953.5625pt>
 File: abl2/images/img07.png Graphic file (type png)
 <use abl2/images/img07.png>
-Package pdftex.def Info: abl2/images/img07.png  used on input line 322.
-(pdftex.def)             Requested size: 309.45615pt x 209.9881pt.
+Package pdftex.def Info: abl2/images/img07.png  used on input line 370.
+(pdftex.def)             Requested size: 294.72525pt x 199.99213pt.
 [10
 
 
@@ -472,80 +639,96 @@ Package pdftex.def Info: abl2/images/img07.png  used on input line 322.
 
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 338.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 418.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 338.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 418.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 
 Overfull \hbox (5.9306pt too wide) has occurred while \output is active
 [][]\T1/phv/m/n/11 PAGE[][]11[]  
  []
 
-<abl2/images/img08.png, id=46, 1405.25pt x 953.5625pt>
-File: abl2/images/img08.png Graphic file (type png)
-<use abl2/images/img08.png>
-Package pdftex.def Info: abl2/images/img08.png  used on input line 338.
-(pdftex.def)             Requested size: 309.45615pt x 209.9881pt.
-<abl2/images/img09.png, id=47, 650.43pt x 361.35pt>
-File: abl2/images/img09.png Graphic file (type png)
-<use abl2/images/img09.png>
-Package pdftex.def Info: abl2/images/img09.png  used on input line 338.
-(pdftex.def)             Requested size: 378.00394pt x 210.00218pt.
+
+Overfull \hbox (0.51613pt too wide) has occurred while \output is active
+ []|\T1/ptm/b/n/8 Pass/Fail| 
+ []
+
+
+Overfull \hbox (13.55357pt too wide) has occurred while \output is active
+[][][][][][][] 
+ []
+
+<abl2/images/img11.png, id=52, 1505.625pt x 690.58pt>
+File: abl2/images/img11.png Graphic file (type png)
+<use abl2/images/img11.png>
+Package pdftex.def Info: abl2/images/img11.png  used on input line 418.
+(pdftex.def)             Requested size: 261.62743pt x 119.99977pt.
 [11
 
 
- <./abl2/images/img08.png (PNG copy)> <./abl2/images/img09.png>]
-(./abl2/graphics/page12.tex)
+ <./abl2/images/img11.png (PNG copy)>] (./abl2/graphics/page12.tex)
 
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 354.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 436.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 File: abl2/images/img03.png Graphic file (type png)
 <use abl2/images/img03.png>
-Package pdftex.def Info: abl2/images/img03.png  used on input line 354.
+Package pdftex.def Info: abl2/images/img03.png  used on input line 436.
 (pdftex.def)             Requested size: 506.0777pt x 4.14816pt.
 
 Overfull \hbox (5.9306pt too wide) has occurred while \output is active
 [][]\T1/phv/m/n/11 PAGE[][]12[]  
  []
 
-<abl2/images/img10.png, id=52, 650.43pt x 361.35pt>
-File: abl2/images/img10.png Graphic file (type png)
-<use abl2/images/img10.png>
-Package pdftex.def Info: abl2/images/img10.png  used on input line 354.
-(pdftex.def)             Requested size: 378.00394pt x 210.00218pt.
-<abl2/images/img11.png, id=53, 505.89pt x 433.62pt>
-File: abl2/images/img11.png Graphic file (type png)
-<use abl2/images/img11.png>
-Package pdftex.def Info: abl2/images/img11.png  used on input line 354.
-(pdftex.def)             Requested size: 245.00125pt x 210.00108pt.
+<abl2/images/img08.png, id=57, 1405.25pt x 953.5625pt>
+File: abl2/images/img08.png Graphic file (type png)
+<use abl2/images/img08.png>
+Package pdftex.def Info: abl2/images/img08.png  used on input line 436.
+(pdftex.def)             Requested size: 294.72525pt x 199.99213pt.
+<abl2/images/img09.png, id=58, 505.89pt x 433.62pt>
+File: abl2/images/img09.png Graphic file (type png)
+<use abl2/images/img09.png>
+Package pdftex.def Info: abl2/images/img09.png  used on input line 436.
+(pdftex.def)             Requested size: 233.32976pt x 199.99693pt.
 [12
 
 
- <./abl2/images/img10.png> <./abl2/images/img11.png>] (./ABL2_Report.aux)
+ <./abl2/images/img08.png (PNG copy)> <./abl2/images/img09.png>]
+(./ABL2_Report.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 3127 strings out of 475102
- 48807 string characters out of 5764876
- 448641 words of memory out of 5000000
- 26060 multiletter control sequences out of 15000+600000
- 606845 words of font info for 83 fonts, out of 8000000 for 9000
+ 3768 strings out of 475102
+ 59146 string characters out of 5764876
+ 494536 words of memory out of 5000000
+ 26665 multiletter control sequences out of 15000+600000
+ 645823 words of font info for 144 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 62i,13n,95p,228b,348s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/shar
-e/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf
--dist/fonts/type1/urw/times/utmr8a.pfb>
-Output written on ABL2_Report.pdf (12 pages, 840691 bytes).
+ 62i,20n,95p,745b,532s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </home/af7e243d70b1613d780683967f922c564c184de46ee2602f376510d67458f427/.tex
+live2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss1000.600pk> </home/af7e243d7
+0b1613d780683967f922c564c184de46ee2602f376510d67458f427/.texlive2025/texmf-var/
+fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </home/af7e243d70b1613d780683967f92
+2c564c184de46ee2602f376510d67458f427/.texlive2025/texmf-var/fonts/pk/ljfour/jkn
+appen/ec/ectt1095.600pk> </home/af7e243d70b1613d780683967f922c564c184de46ee2602
+f376510d67458f427/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss1095.6
+00pk> </home/af7e243d70b1613d780683967f922c564c184de46ee2602f376510d67458f427/.
+texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/f
+onts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
+times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.p
+fb>
+Output written on ABL2_Report.pdf (12 pages, 916790 bytes).
 PDF statistics:
- 75 PDF objects out of 1000 (max. 8388607)
- 39 compressed objects within 1 object stream
+ 243 PDF objects out of 1000 (max. 8388607)
+ 65 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 56 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 51 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -70,15 +70,15 @@ def save_confusion_matrix(y_true, y_pred, labels: List[str]) -> None:
                 xticklabels=labels, yticklabels=labels,
                 cbar_kws={"label": "Count"})
     plt.title("Confusion Matrix - Manual Test Set", fontsize=14,
-              fontweight="bold", color="#f8fafc")
-    plt.xlabel("Predicted", color="#f8fafc")
-    plt.ylabel("Actual", color="#f8fafc")
-    plt.gca().set_facecolor("#1e293b")
-    plt.gcf().patch.set_facecolor("#0f172a")
-    plt.tick_params(colors="#f8fafc")
+              fontweight="bold", color="#111827")
+    plt.xlabel("Predicted", color="#111827")
+    plt.ylabel("Actual", color="#111827")
+    plt.gca().set_facecolor("#ffffff")
+    plt.gcf().patch.set_facecolor("#ffffff")
+    plt.tick_params(colors="#111827")
     plt.tight_layout()
     plt.savefig(GRAPHS_DIR / "eval_confusion_matrix.png", dpi=150,
-                facecolor="#0f172a")
+                facecolor="white")
     plt.close()
 
 
@@ -98,15 +98,15 @@ def save_metric_bar_chart(metrics: Dict[str, float]) -> None:
         plt.text(bar.get_x() + bar.get_width() / 2, height + 0.01,
                  f"{height:.3f}", ha="center", va="bottom", fontweight="bold")
     plt.title("Evaluation Metrics - Manual Test Set", fontsize=14,
-              fontweight="bold", color="#f8fafc")
-    plt.ylabel("Score", color="#f8fafc")
+              fontweight="bold", color="#111827")
+    plt.ylabel("Score", color="#111827")
     plt.ylim(0, 1.05)
-    plt.gca().set_facecolor("#1e293b")
-    plt.gcf().patch.set_facecolor("#0f172a")
-    plt.tick_params(colors="#f8fafc")
+    plt.gca().set_facecolor("#ffffff")
+    plt.gcf().patch.set_facecolor("#ffffff")
+    plt.tick_params(colors="#111827")
     plt.xticks(rotation=15, ha="right")
     plt.tight_layout()
-    plt.savefig(GRAPHS_DIR / "eval_metrics.png", dpi=150, facecolor="#0f172a")
+    plt.savefig(GRAPHS_DIR / "eval_metrics.png", dpi=150, facecolor="white")
     plt.close()
 
 

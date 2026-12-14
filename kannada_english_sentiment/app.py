@@ -159,20 +159,56 @@ def load_predictor() -> Optional[SentimentPredictor]:
         return None
 
 
+MODEL_DISPLAY_NAMES = {
+    "logistic_regression": "Logistic Regression",
+    "multinomial_nb": "Multinomial Naive Bayes",
+    "linear_svm": "Linear SVM (Calibrated)",
+}
+
+
+def pretty_model_name(metrics: Optional[Dict]) -> str:
+    """Human-readable best-model name from training metrics (never 'N/A' when
+    training metrics are present; eval_metrics.json has no best-model field)."""
+    if not metrics:
+        return "N/A"
+    key = metrics.get("best_model", "")
+    if key in MODEL_DISPLAY_NAMES:
+        return MODEL_DISPLAY_NAMES[key]
+    return metrics.get("best_algorithm", "N/A")
+
+
+def _load_json_metrics(cache_key: str, metrics_file: Path) -> Optional[Dict]:
+    cached = st.session_state.get(cache_key)
+    if cached is not None:
+        return cached
+    try:
+        if metrics_file.exists():
+            with open(metrics_file, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            data["_metrics_source"] = str(metrics_file.name)
+            st.session_state[cache_key] = data
+            return data
+    except Exception as exc:  # noqa: BLE001
+        st.warning(f"Could not load metrics: {exc}")
+    return None
+
+
+def load_training_metrics() -> Optional[Dict]:
+    """Training/validation metrics (results/metrics.json): best model + table."""
+    return _load_json_metrics("train_metrics", METRICS_FILE)
+
+
+def load_eval_metrics() -> Optional[Dict]:
+    """Held-out manual-test metrics (results/eval_metrics.json): test accuracy."""
+    return _load_json_metrics("eval_metrics", EVAL_METRICS_FILE)
+
+
 def load_metrics() -> Optional[Dict]:
+    # Backward-compatible: training metrics (best model, comparison table).
     if st.session_state.metrics is not None:
         return st.session_state.metrics
-    # Prefer real evaluation metrics (manual test set) over training metrics
-    for metrics_file in [EVAL_METRICS_FILE, METRICS_FILE]:
-        try:
-            if metrics_file.exists():
-                with open(metrics_file, "r", encoding="utf-8") as f:
-                    st.session_state.metrics = json.load(f)
-                st.session_state.metrics["_metrics_source"] = str(metrics_file.name)
-                return st.session_state.metrics
-        except Exception as exc:  # noqa: BLE001
-            st.warning(f"Could not load metrics: {exc}")
-    return None
+    st.session_state.metrics = load_training_metrics()
+    return st.session_state.metrics
 
 
 def load_data() -> Optional[pd.DataFrame]:
@@ -287,31 +323,32 @@ def page_home() -> None:
             unsafe_allow_html=True,
         )
 
+    train_metrics = load_training_metrics()
+    eval_metrics = load_eval_metrics()
+
     with col3:
-        best_model = ""
-        best_acc = ""
-        metric_label = "Best Algorithm"
-        if metrics:
-            best_model = metrics.get("best_algorithm", "N/A")
-            if "accuracy" in metrics:
-                best_acc = f"{metrics.get('accuracy', 0):.3f}"
-                metric_label = "Test Accuracy"
-            else:
-                best_acc = f"{metrics.get('best_val_macro_f1', 0):.3f}"
-                metric_label = "Val. Macro F1"
         st.markdown(
             f'<div class="metric-card">'
-            f'<div class="metric-value">{best_model}</div>'
-            f'<div class="metric-label">{metric_label}</div>'
+            f'<div class="metric-value">{pretty_model_name(train_metrics)}</div>'
+            f'<div class="metric-label">Best Model</div>'
             f'</div>',
             unsafe_allow_html=True,
         )
 
     with col4:
+        if eval_metrics and "accuracy" in eval_metrics:
+            acc_value = f"{eval_metrics.get('accuracy', 0):.3f}"
+            acc_label = "Test Accuracy"
+        elif train_metrics:
+            acc_value = f"{train_metrics.get('best_val_macro_f1', 0):.3f}"
+            acc_label = "Val. Macro F1"
+        else:
+            acc_value = "N/A"
+            acc_label = "Test Accuracy"
         st.markdown(
             f'<div class="metric-card">'
-            f'<div class="metric-value">{best_acc}</div>'
-            f'<div class="metric-label">{metric_label}</div>'
+            f'<div class="metric-value">{acc_value}</div>'
+            f'<div class="metric-label">{acc_label}</div>'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -471,7 +508,8 @@ def page_live() -> None:
                         plot_bgcolor="#0f172a",
                         paper_bgcolor="#0f172a",
                         font_color="#f8fafc",
-                        height=400,
+                        height=340,
+                        margin=dict(l=40, r=20, t=30, b=40),
                     )
                     st.plotly_chart(fig, use_container_width=True)
 
@@ -506,8 +544,11 @@ def page_batch() -> None:
             df = pd.read_csv(uploaded, sep=sep, encoding="utf-8", on_bad_lines="skip")
             st.success(f"Loaded {len(df)} rows and {len(df.columns)} columns.")
 
-            # Column selection
-            text_columns = [c for c in df.columns if df[c].dtype == object]
+            # Column selection (pandas >=3 may infer a string dtype instead of object)
+            text_columns = [
+                c for c in df.columns
+                if df[c].dtype == object or pd.api.types.is_string_dtype(df[c])
+            ]
             if not text_columns:
                 st.error("No text columns found in the file.")
                 return
@@ -585,44 +626,38 @@ def page_batch() -> None:
 def page_model_performance() -> None:
     st.title("📊 Model Performance")
 
-    metrics = load_metrics()
-    if metrics is None:
+    metrics = load_training_metrics()
+    eval_metrics = load_eval_metrics()
+    if metrics is None and eval_metrics is None:
         st.warning("No metrics found. Run `python train.py` to generate results.")
         return
+    metrics = metrics or {}
 
-    # Best model summary
+    # Best model summary (training metrics for best model/val F1,
+    # held-out evaluation metrics for test accuracy — kept consistent)
     col1, col2, col3 = st.columns(3)
     with col1:
         st.markdown(
             f'<div class="metric-card">'
-            f'<div class="metric-value">{metrics.get("best_algorithm", "N/A")}</div>'
+            f'<div class="metric-value">{pretty_model_name(metrics)}</div>'
             f'<div class="metric-label">Best Model</div>'
             f'</div>',
             unsafe_allow_html=True,
         )
     with col2:
-        if "accuracy" in metrics:
-            st.markdown(
-                f'<div class="metric-card">'
-                f'<div class="metric-value">{metrics.get("accuracy", 0):.4f}</div>'
-                f'<div class="metric-label">Test Accuracy</div>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
-        else:
-            st.markdown(
-                f'<div class="metric-card">'
-                f'<div class="metric-value">{metrics.get("best_val_macro_f1", 0):.4f}</div>'
-                f'<div class="metric-label">Validation Macro F1</div>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
+        st.markdown(
+            f'<div class="metric-card">'
+            f'<div class="metric-value">{metrics.get("best_val_macro_f1", 0):.4f}</div>'
+            f'<div class="metric-label">Validation Macro F1</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
     with col3:
-        if "test_records" in metrics:
+        if eval_metrics and "accuracy" in eval_metrics:
             st.markdown(
                 f'<div class="metric-card">'
-                f'<div class="metric-value">{metrics.get("test_records", "N/A")}</div>'
-                f'<div class="metric-label">Test Records</div>'
+                f'<div class="metric-value">{eval_metrics.get("accuracy", 0):.4f}</div>'
+                f'<div class="metric-label">Held-out Test Accuracy</div>'
                 f'</div>',
                 unsafe_allow_html=True,
             )
@@ -630,7 +665,7 @@ def page_model_performance() -> None:
             st.markdown(
                 f'<div class="metric-card">'
                 f'<div class="metric-value">{metrics.get("test_size", "N/A")}</div>'
-                f'<div class="metric-label">Test Records</div>'
+                f'<div class="metric-label">Validation Records</div>'
                 f'</div>',
                 unsafe_allow_html=True,
             )
@@ -644,7 +679,7 @@ def page_model_performance() -> None:
         table_data = []
         for r in results:
             table_data.append({
-                "Model": r.get("algorithm", r.get("model", "N/A")),
+                "Model": MODEL_DISPLAY_NAMES.get(r.get("model", ""), r.get("algorithm", r.get("model", "N/A"))),
                 "Accuracy": f"{r.get('accuracy', 0):.4f}",
                 "Precision (Macro)": f"{r.get('precision_macro', 0):.4f}",
                 "Recall (Macro)": f"{r.get('recall_macro', 0):.4f}",
@@ -673,7 +708,7 @@ def page_model_performance() -> None:
 
     col_c, col_d = st.columns(2)
     with col_c:
-        if "accuracy" in metrics:
+        if eval_metrics and "accuracy" in eval_metrics:
             st.subheader("Confusion Matrix (Manual Test Set)")
             cm_path = GRAPHS_DIR / "eval_confusion_matrix.png"
         else:
@@ -685,7 +720,7 @@ def page_model_performance() -> None:
             st.info("Confusion matrix not found.")
 
     with col_d:
-        if "accuracy" in metrics:
+        if eval_metrics and "accuracy" in eval_metrics:
             st.subheader("Evaluation Metrics")
             mc_path = GRAPHS_DIR / "eval_metrics.png"
         else:
@@ -696,9 +731,11 @@ def page_model_performance() -> None:
         else:
             st.info("Metrics chart not found.")
 
-    # Classification report
-    st.subheader("Classification Report (Best Model)")
-    if "classification_report" in metrics:
+    # Classification report (held-out manual test when available)
+    st.subheader("Classification Report (Held-out Manual Test Set)")
+    if eval_metrics and "classification_report" in eval_metrics:
+        st.text(eval_metrics["classification_report"])
+    elif "classification_report" in metrics:
         st.text(metrics["classification_report"])
     else:
         best_model = metrics.get("best_model", "")
@@ -708,9 +745,22 @@ def page_model_performance() -> None:
                 st.text(report_text)
                 break
 
-    # Per-class performance
+    # Per-class performance (held-out manual test when available)
     st.subheader("Per-Class Performance")
-    if "per_class" in metrics:
+    if eval_metrics and "per_class" in eval_metrics:
+        per_class = eval_metrics["per_class"]
+        if per_class:
+            pc_rows = []
+            for label, vals in per_class.items():
+                pc_rows.append({
+                    "Sentiment": label,
+                    "Precision": f"{vals.get('precision', 0):.4f}",
+                    "Recall": f"{vals.get('recall', 0):.4f}",
+                    "F1-Score": f"{vals.get('f1', 0):.4f}",
+                    "Support": vals.get("support", 0),
+                })
+            st.dataframe(pd.DataFrame(pc_rows), use_container_width=True)
+    elif "per_class" in metrics:
         per_class = metrics["per_class"]
         if per_class:
             pc_rows = []
